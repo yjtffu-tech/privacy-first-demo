@@ -46,12 +46,13 @@ export const metadata: Metadata = {
     images: [`${BASE_URL}/api/og?home=true&title=${encodeURIComponent(`Privacy-First Toolbox (${toolsConfig.length}+ Tools)`)}&description=${encodeURIComponent('Free online tools that never upload your files. 100% browser-based.')}`],
   },
 
+  // TEMPORARY noindex during migration preview. Restore before production launch.
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
     googleBot: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       'max-video-preview': -1,
       'max-image-preview': 'large',
       'max-snippet': -1,

@@ -70,9 +70,12 @@ export const metadata: Metadata = {
     title: 'Privacy-First Toolbox',
     description: 'Free online tools that never upload your files. 100% browser-based.',
   },
+  // TEMPORARY: noindex while this is a Vercel preview copy during the merge.
+  // Restore to { index: true, follow: true } before launching the real domain.
   robots: {
-    index: true,
-    follow: true,
+    index: false,
+    follow: false,
+    nocache: true,
   },
 }
 

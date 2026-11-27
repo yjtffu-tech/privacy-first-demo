@@ -62,13 +62,13 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       description: tool.description,
       images: [`${BASE_URL}/api/og?title=${encodeURIComponent(tool.name)}&description=${encodeURIComponent(tool.description)}&category=${tool.category}&categoryLabel=${encodeURIComponent(tool.categoryLabel)}`],
     },
-    // Robots
+    // TEMPORARY noindex during migration preview. Restore before production launch.
     robots: {
-      index: true,
-      follow: true,
+      index: false,
+      follow: false,
       googleBot: {
-        index: true,
-        follow: true,
+        index: false,
+        follow: false,
       },
     },
 

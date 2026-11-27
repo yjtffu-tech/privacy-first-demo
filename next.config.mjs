@@ -21,6 +21,18 @@ const nextConfig = {
   async headers() {
     return [
       {
+        // TEMPORARY: both Vercel preview copies must stay unindexed while the
+        // merge is in progress. Remove this entry before pointing a production
+        // domain at this project.
+        source: '/:path*',
+        headers: [
+          {
+            key: 'X-Robots-Tag',
+            value: 'noindex, nofollow, noarchive, nosnippet',
+          },
+        ],
+      },
+      {
         // Apply caching to static images
         source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif)',
         headers: [
