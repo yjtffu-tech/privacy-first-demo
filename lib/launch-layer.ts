@@ -5,7 +5,7 @@
  */
 export const A_LAYER_HOST_SLUGS = [
   'pdf-merge',
-  'pdf-compress',
+  // pdf-compress stays online with noindex until three PDF types are verified.
   'pdf-split',
   'word-counter',
   'json-formatter',

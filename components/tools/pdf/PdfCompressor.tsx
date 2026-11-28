@@ -15,12 +15,12 @@ import {
   Sparkles,
 } from 'lucide-react';
 import { ProcessingStatus } from '../shared/ProcessingStatus';
-import { compressPdf, type CompressionPreset } from '@/lib/workers/pdf-compress';
+import { compressPdf, getTextSamplePages, type CompressionPreset } from '@/lib/workers/pdf-compress';
 import { formatFileSize, type ProgressUpdate } from '@/lib/workers/types';
 import { PdfVisualComparison } from './PdfVisualComparison';
 import { Info, TriangleAlert } from 'lucide-react';
 
-/** Sample up to 3 pages for a selectable text layer so we can warn before flattening. */
+/** Sample pages across the start, middle and end for a selectable text layer. */
 async function detectTextLayer(file: File): Promise<boolean> {
   try {
     const pdfjs = await import('pdfjs-dist');
@@ -29,9 +29,8 @@ async function detectTextLayer(file: File): Promise<boolean> {
       import.meta.url
     ).toString();
     const doc = await pdfjs.getDocument({ data: await file.arrayBuffer() }).promise;
-    const sample = Math.min(doc.numPages, 3);
-    for (let i = 1; i <= sample; i++) {
-      const page = await doc.getPage(i);
+    for (const pageNumber of getTextSamplePages(doc.numPages)) {
+      const page = await doc.getPage(pageNumber);
       const text = await page.getTextContent();
       if (text.items.some((item) => 'str' in item && typeof item.str === 'string' && item.str.trim())) {
         return true;
@@ -270,7 +269,7 @@ export function PdfCompressor({ file, onReset }: PdfCompressorProps) {
               <p className="font-semibold text-amber-800 dark:text-amber-300">This PDF has selectable text</p>
               <p className="text-amber-700 dark:text-amber-400 mt-1">
                 Compression flattens each page into an image. Selectable text, bookmarks, and links will not be preserved.
-                If the result is larger than the original, the original file will be kept instead.
+                If the result is within 10% of the original size or larger, the original file is kept instead.
               </p>
             </div>
           </div>
@@ -279,7 +278,7 @@ export function PdfCompressor({ file, onReset }: PdfCompressorProps) {
           <div className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/30 p-4">
             <Info className="h-5 w-5 text-blue-600 dark:text-blue-400 flex-shrink-0 mt-0.5" />
             <div className="text-sm text-blue-700 dark:text-blue-400">
-              No selectable text was detected on the sampled pages. If compression makes the file larger, the original is kept.
+              No selectable text was detected on the sampled pages. If compression saves less than 10%, the original is kept.
             </div>
           </div>
         )}
@@ -401,7 +400,7 @@ export function PdfCompressor({ file, onReset }: PdfCompressorProps) {
         <div className="flex items-start gap-3 rounded-lg border border-blue-200 bg-blue-50 dark:border-blue-800 dark:bg-blue-950/30 p-4 text-sm text-blue-800 dark:text-blue-300">
           <Info className="h-5 w-5 flex-shrink-0 mt-0.5" />
           <p>
-            Compression did not reduce this file. The original was kept unchanged and is offered for download below.
+            Compression saved less than 10%. The original was kept unchanged and is offered for download below.
           </p>
         </div>
       )}
@@ -422,7 +421,7 @@ export function PdfCompressor({ file, onReset }: PdfCompressorProps) {
               <h3 className="text-xl font-bold">{result.keptOriginal ? 'Original Kept' : 'Compression Complete!'}</h3>
               <p className="text-white/90">
                 {result.keptOriginal
-                  ? 'Compression did not reduce the file size.'
+                  ? 'Compression saved less than 10% of the file size.'
                   : `Your PDF is now ${savingsPercent}% smaller`}
               </p>
             </div>

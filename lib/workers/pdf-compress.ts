@@ -15,6 +15,24 @@ import type { ProgressUpdate } from './types';
 
 export type CompressionPreset = 'extreme' | 'high' | 'standard' | 'medium' | 'low';
 
+/** Sample text across the beginning, middle and end of a document. */
+export const TEXT_SAMPLE_MAX_PAGES = 9;
+
+/** Keep the original when the compressed file is at least this fraction of the source. */
+export const KEEP_ORIGINAL_RATIO = 0.9;
+
+export function getTextSamplePages(pageCount: number, maxSamples = TEXT_SAMPLE_MAX_PAGES): number[] {
+    if (pageCount <= 0) return [];
+    if (pageCount <= maxSamples) return Array.from({ length: pageCount }, (_, i) => i + 1);
+
+    const pages = new Set<number>([1, pageCount]);
+    const lastIndex = maxSamples - 1;
+    for (let i = 1; i < lastIndex; i++) {
+        pages.add(Math.round(1 + (i * (pageCount - 1)) / lastIndex));
+    }
+    return [...pages].sort((a, b) => a - b);
+}
+
 export interface PdfCompressionOptions {
     preset: CompressionPreset;
     onProgress?: (progress: ProgressUpdate) => void;
@@ -131,17 +149,19 @@ export async function compressPdf(
             message: 'Parsing PDF document...',
         });
 
-        // Load with pdfjs for rendering
-        const pdfDoc = await pdfjs.getDocument({ data: arrayBuffer }).promise;
+        // pdfjs can transfer/detach the buffer it receives. Give it a copy so the
+        // original stays available for the keep-original path and for previews.
+        const pdfDoc = await pdfjs.getDocument({ data: new Uint8Array(arrayBuffer.slice(0)) }).promise;
         const pageCount = pdfDoc.numPages;
 
-        // Detect a selectable text layer on a sample of pages. Compression
-        // rasterizes pages, so any text layer/bookmarks/links are lost.
+        // Detect a selectable text layer across the beginning, middle and end.
+        // Compression rasterizes pages, so any text layer/bookmarks/links are lost.
         let hasTextLayer = false;
-        const sampleCount = Math.min(pageCount, 3);
-        for (let i = 1; i <= sampleCount && !hasTextLayer; i++) {
+        const samplePages = getTextSamplePages(pageCount);
+        for (const pageNumber of samplePages) {
+            if (hasTextLayer) break;
             try {
-                const samplePage = await pdfDoc.getPage(i);
+                const samplePage = await pdfDoc.getPage(pageNumber);
                 const textContent = await samplePage.getTextContent();
                 hasTextLayer = textContent.items.some(
                     (item) => 'str' in item && typeof item.str === 'string' && item.str.trim().length > 0
@@ -289,8 +309,8 @@ export async function compressPdf(
         const baseName = file.name.replace(/\.pdf$/i, '');
         const presetSuffix = preset === 'medium' ? '' : `_${preset}`;
 
-        // If compression made the file larger, keep the original untouched.
-        const keptOriginal = compressedSize >= originalSize;
+        // Keep the original when saving is under 10% (or the output grew).
+        const keptOriginal = compressedSize >= originalSize * KEEP_ORIGINAL_RATIO;
         const outputBytes = keptOriginal ? new Uint8Array(arrayBuffer) : compressedBytes;
         const outputSize = outputBytes.byteLength;
         const fileName = keptOriginal
@@ -301,7 +321,7 @@ export async function compressPdf(
             percent: 100,
             stage: 'complete',
             message: keptOriginal
-                ? 'Compression did not reduce the file; the original is kept.'
+                ? 'Compression saved less than 10%; the original is kept.'
                 : 'Compression complete!',
         });
 
