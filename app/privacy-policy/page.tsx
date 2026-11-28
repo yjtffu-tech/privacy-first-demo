@@ -83,7 +83,10 @@ export default function PrivacyPolicyPage() {
 
             <h2>5. Third-Party Assets</h2>
             <p>
-              The first-launch tool set runs in your browser without a server-side processing step. If a video tool that uses the FFmpeg WebAssembly engine is enabled in a future release, that engine will be downloaded from <code>unpkg.com</code> on first use. That request reveals your IP address and a standard request log to unpkg / Cloudflare. No file content is sent at that stage — the engine is downloaded to your browser, and processing then happens locally. Audio, image, PDF and text tools in the current release do not make this request.
+              The first-launch tool set runs in your browser without a server-side processing step. If a video tool that uses the FFmpeg WebAssembly engine is enabled in a future release, that engine will be downloaded from <code>unpkg.com</code> on first use. That request reveals your IP address and a standard request log to unpkg / Cloudflare. No file content is sent at that stage — the engine is downloaded to your browser, and processing then happens locally.
+            </p>
+            <p>
+              The JSON tools load the Monaco editor from <code>cdn.jsdelivr.net</code> the first time you open one. That request reveals your IP address, user agent and the requested URL to jsDelivr&apos;s CDN, and no file or pasted content is sent with it. Cached copies are served from your browser afterwards. No other tool in the current release loads a third-party script or stylesheet.
             </p>
 
             <h2>6. Local Storage</h2>
