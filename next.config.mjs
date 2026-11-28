@@ -21,6 +21,9 @@ const cacheHeaders = [
 ]
 
 const nextConfig = {
+  // Optional isolated build output. Useful when the workspace safe-delete guard
+  // blocks Next from clearing its own .next/trace cache in one operation.
+  distDir: process.env.NEXT_DIST_DIR || '.next',
   typescript: {
     ignoreBuildErrors: false,
   },

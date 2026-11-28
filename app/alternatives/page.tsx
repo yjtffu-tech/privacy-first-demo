@@ -1,5 +1,6 @@
 import type { Metadata } from 'next';
-import { SITE_URL } from '@/lib/site-config';
+import { notFound } from 'next/navigation';
+import { ALTERNATIVES_ENABLED, ALTERNATIVES_NOINDEX, SITE_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
@@ -12,8 +13,8 @@ export const metadata: Metadata = {
   title: 'Free & Private Alternatives to Popular Online Converters | Leyun Tools',
   description:
     'Compare private by design browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG. Zero file uploads, unlimited usage, and complete confidentiality.',
-  // Unverified comparison copy: hidden until each page is fact-checked and rewritten.
-  robots: { index: false, follow: false },
+  // Only indexable after ENABLE_ALTERNATIVES=1 and a fact-check pass.
+  robots: ALTERNATIVES_NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
   alternates: {
     canonical: '/alternatives',
   },
@@ -28,6 +29,8 @@ export const metadata: Metadata = {
 };
 
 export default function AlternativesIndexPage() {
+  if (!ALTERNATIVES_ENABLED) notFound();
+
   const competitors = Object.values(competitorsData);
 
   return (

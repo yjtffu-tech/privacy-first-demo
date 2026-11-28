@@ -3,12 +3,6 @@
 > Your files are processed in your browser and are not uploaded to our servers.
 > Only A-layer tools are listed here. Other tools on the site are hidden from search engines.
 
-## PDF Compressor
-- URL: https://privacy-first-demo.vercel.app/tools/pdf/pdf-compress
-- Category: pdf
-- Description: Compress PDF files to reduce file size with customizable quality presets
-- Privacy: Your files are processed in your browser and are not uploaded to our servers.
-
 ## Split PDF
 - URL: https://privacy-first-demo.vercel.app/tools/pdf/pdf-split
 - Category: pdf

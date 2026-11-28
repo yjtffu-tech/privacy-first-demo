@@ -1,10 +1,9 @@
 import React from "react"
 import type { Metadata, Viewport } from 'next'
-import { Geist, Geist_Mono } from 'next/font/google'
+import localFont from 'next/font/local'
 import { ThemeProvider } from '@/components/theme-provider'
 import { Header } from '@/components/layout'
 import { Footer } from '@/components/layout'
-import { GoogleAnalytics } from 'react-next-google-tools'
 import {
   GOOGLE_SITE_VERIFICATION,
   SITE_NAME,
@@ -13,14 +12,17 @@ import {
 } from '@/lib/site-config'
 import './globals.css'
 
-const geist = Geist({
-  subsets: ["latin"],
+// Local font files avoid a network dependency during builds and page loads.
+const geist = localFont({
+  src: './fonts/geist-latin.woff2',
   variable: '--font-geist-sans',
+  display: 'swap',
 });
 
-const geistMono = Geist_Mono({
-  subsets: ["latin"],
+const geistMono = localFont({
+  src: './fonts/geist-mono-latin.woff2',
   variable: '--font-geist-mono',
+  display: 'swap',
 });
 
 export const viewport: Viewport = {
@@ -28,9 +30,6 @@ export const viewport: Viewport = {
   width: 'device-width',
   initialScale: 1,
 }
-
-const adsenseId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ACCOUNT_ID
-const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
 
 export const metadata: Metadata = {
   title: {
@@ -96,20 +95,6 @@ export default function RootLayout({
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
-        {adsenseId && (
-          <meta name="google-adsense-account" content={adsenseId} />
-        )}
-        {process.env.NODE_ENV === 'production' && gaId && (
-          <GoogleAnalytics id={gaId} isNextJs />
-        )}
-        {adsenseId && (
-          <script
-            async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
-            crossOrigin="anonymous"
-          />
-        )}
-
         <ThemeProvider
           attribute="class"
           defaultTheme="system"

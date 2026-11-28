@@ -7,7 +7,8 @@ import path from 'node:path'
 import zlib from 'node:zlib'
 
 const root = path.resolve(import.meta.dirname, '..')
-const appDir = path.join(root, '.next/server/app')
+const distDir = process.env.NEXT_DIST_DIR || '.next'
+const appDir = path.join(root, distDir, 'server/app')
 const budgets = { home: 250, tool: 350, video: 500 }
 const failures = []
 

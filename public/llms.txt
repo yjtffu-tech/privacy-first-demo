@@ -6,7 +6,7 @@ Leyun Tools is a collection of browser-based file, text and developer tools. You
 The page needs an internet connection to load. File processing itself runs locally in the browser.
 
 ## Tool Categories
-- [PDF Tools](https://privacy-first-demo.vercel.app/tools/pdf): PDF Compressor, Split PDF, Merge PDF, Protect PDF, Extract Images from PDF.
+- [PDF Tools](https://privacy-first-demo.vercel.app/tools/pdf): Split PDF, Merge PDF, Protect PDF, Extract Images from PDF.
 - [Text Tools](https://privacy-first-demo.vercel.app/tools/text): Word Counter.
 - [JSON Tools](https://privacy-first-demo.vercel.app/tools/json): JSON Formatter.
 - [Image Tools](https://privacy-first-demo.vercel.app/tools/image): Compress Image Size, Image Cropper, EXIF Remover.
@@ -16,7 +16,6 @@ The page needs an internet connection to load. File processing itself runs local
 - [Video Tools](https://privacy-first-demo.vercel.app/tools/video): Change GIF Speed.
 
 ## Indexed Tools
-- [PDF Compressor](https://privacy-first-demo.vercel.app/tools/pdf/pdf-compress): Compress PDF files to reduce file size with customizable quality presets.
 - [Split PDF](https://privacy-first-demo.vercel.app/tools/pdf/pdf-split): Split PDF files and extract pages.
 - [Merge PDF](https://privacy-first-demo.vercel.app/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
 - [Word Counter](https://privacy-first-demo.vercel.app/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.

@@ -33,7 +33,8 @@ export const SHOULD_NOINDEX =
   FORCE_NOINDEX ||
   (Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production')
 
-/** The legacy /alternatives pages are unverified and always hidden. */
-export const ALTERNATIVES_NOINDEX = true
+/** Legacy comparison copy is unverified: opt in only after fact-check and rewrite. */
+export const ALTERNATIVES_ENABLED = process.env.ENABLE_ALTERNATIVES === '1'
+export const ALTERNATIVES_NOINDEX = !ALTERNATIVES_ENABLED
 
 export const GOOGLE_SITE_VERIFICATION = process.env.NEXT_PUBLIC_GOOGLE_SITE_VERIFICATION || ''

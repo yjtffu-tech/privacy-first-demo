@@ -1,5 +1,5 @@
 import { notFound } from 'next/navigation';
-import { SITE_URL } from '@/lib/site-config';
+import { ALTERNATIVES_ENABLED, ALTERNATIVES_NOINDEX, SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
@@ -80,7 +80,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       images: [`${BASE_URL}/api/og?title=${encodeURIComponent(`${data.name} Alternative`)}&description=${encodeURIComponent(data.tagline)}&category=web`],
     },
     // Hidden until the comparison has been fact-checked and rewritten.
-    robots: { index: false, follow: false },
+    robots: ALTERNATIVES_NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
     alternates: {
       canonical: `/alternatives/${data.slug}`,
     },
@@ -88,6 +88,8 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
 }
 
 export default async function AlternativePage(props: PageProps) {
+  if (!ALTERNATIVES_ENABLED) notFound();
+
   const params = await props.params;
   const data = competitorsData[params.competitor];
 

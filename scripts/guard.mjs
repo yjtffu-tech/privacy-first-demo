@@ -6,6 +6,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
+const distDir = process.env.NEXT_DIST_DIR || '.next'
 const failures = []
 const warnings = []
 
@@ -33,7 +34,7 @@ function walk(dir, out = []) {
   for (const entry of fs.readdirSync(full, { withFileTypes: true })) {
     const rel = path.join(dir, entry.name)
     if (entry.isDirectory()) {
-      if (entry.name === 'node_modules' || entry.name === '.next') continue
+      if (entry.name === 'node_modules' || entry.name === distDir) continue
       walk(rel, out)
     } else if (sourceExts.has(path.extname(entry.name))) {
       out.push(rel)
@@ -69,7 +70,7 @@ if (forceNoindex && expectIndexable) {
 
 if (expectIndexable) {
   if (forceNoindex) failures.push('Production build must not be forced to noindex')
-  const htmlRoots = ['.next/server/app', '.next/server/pages']
+  const htmlRoots = [`${distDir}/server/app`, `${distDir}/server/pages`]
   const rendered = []
   for (const rel of htmlRoots) {
     const full = path.join(root, rel)
