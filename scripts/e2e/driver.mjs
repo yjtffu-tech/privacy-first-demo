@@ -16,6 +16,8 @@ async (page) => {
   const results = []
   const errors = []
   const ONLY = null
+  // Optional hooks let an outer runner attribute network traffic to a single case.
+  const hooks = (typeof globalThis !== 'undefined' && globalThis.__E2E_HOOKS) || {}
   page.on('pageerror', (e) => errors.push(String(e.message || e)))
 
   const open = async (path) => {
@@ -43,6 +45,7 @@ async (page) => {
   const run = async (id, path, fn) => {
     if (ONLY && !ONLY.includes(id)) return
     const start = errors.length
+    hooks.start?.(id, path)
     try {
       await open(path)
       const detail = await fn()
@@ -50,6 +53,7 @@ async (page) => {
     } catch (e) {
       results.push({ id, path, pass: false, error: String(e.message || e).slice(0, 400), pageErrors: errors.slice(start) })
     }
+    hooks.end?.(id)
   }
 
   // --- image tools ---
@@ -226,7 +230,7 @@ async (page) => {
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     await setRange('#band-60', 6)
     const dl = await download('audio-equalizer.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~2s, 44.1kHz mono' }
+    return { ...dl, assertion: 'WAV duration ~2s (input 44.1kHz, output 48kHz mono)' }
   })
 
   await run('reverse-audio', '/tools/audio/reverse-audio', async () => {
@@ -242,7 +246,7 @@ async (page) => {
     const btn = page.getByRole('button', { name: /download mix\.wav/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     const dl = await download('audio-mixer.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~2s, 44.1kHz' }
+    return { ...dl, assertion: 'WAV duration ~2s (input 44.1kHz, output 48kHz)' }
   })
 
   await run('metronome', '/tools/audio/metronome', async () => {
