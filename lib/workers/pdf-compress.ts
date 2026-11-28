@@ -28,6 +28,10 @@ export interface PdfCompressionResult {
     compressedSize?: number;
     compressionRatio?: number;
     error?: string;
+    /** True when the source PDF contains a selectable text layer. */
+    hasTextLayer?: boolean;
+    /** True when compression produced a larger file, so the original is returned. */
+    keptOriginal?: boolean;
 }
 
 interface PresetSettings {
@@ -131,10 +135,28 @@ export async function compressPdf(
         const pdfDoc = await pdfjs.getDocument({ data: arrayBuffer }).promise;
         const pageCount = pdfDoc.numPages;
 
+        // Detect a selectable text layer on a sample of pages. Compression
+        // rasterizes pages, so any text layer/bookmarks/links are lost.
+        let hasTextLayer = false;
+        const sampleCount = Math.min(pageCount, 3);
+        for (let i = 1; i <= sampleCount && !hasTextLayer; i++) {
+            try {
+                const samplePage = await pdfDoc.getPage(i);
+                const textContent = await samplePage.getTextContent();
+                hasTextLayer = textContent.items.some(
+                    (item) => 'str' in item && typeof item.str === 'string' && item.str.trim().length > 0
+                );
+            } catch {
+                // A page that cannot be parsed for text does not block compression.
+            }
+        }
+
         onProgress?.({
             percent: 15,
             stage: 'processing',
-            message: `Processing ${pageCount} page${pageCount > 1 ? 's' : ''}...`,
+            message: hasTextLayer
+                ? 'This PDF has selectable text; compression will flatten it into images.'
+                : `Processing ${pageCount} page${pageCount > 1 ? 's' : ''}...`,
         });
 
         // Create new PDF document
@@ -266,21 +288,32 @@ export async function compressPdf(
         // Generate output filename
         const baseName = file.name.replace(/\.pdf$/i, '');
         const presetSuffix = preset === 'medium' ? '' : `_${preset}`;
-        const fileName = `${baseName}_compressed${presetSuffix}.pdf`;
+
+        // If compression made the file larger, keep the original untouched.
+        const keptOriginal = compressedSize >= originalSize;
+        const outputBytes = keptOriginal ? new Uint8Array(arrayBuffer) : compressedBytes;
+        const outputSize = outputBytes.byteLength;
+        const fileName = keptOriginal
+            ? file.name
+            : `${baseName}_compressed${presetSuffix}.pdf`;
 
         onProgress?.({
             percent: 100,
             stage: 'complete',
-            message: 'Compression complete!',
+            message: keptOriginal
+                ? 'Compression did not reduce the file; the original is kept.'
+                : 'Compression complete!',
         });
 
         return {
             success: true,
-            data: compressedBytes.slice().buffer as ArrayBuffer,
+            data: outputBytes.slice().buffer as ArrayBuffer,
             fileName,
             originalSize,
-            compressedSize,
-            compressionRatio,
+            compressedSize: outputSize,
+            compressionRatio: ((originalSize - outputSize) / originalSize) * 100,
+            hasTextLayer,
+            keptOriginal,
         };
     } catch (error) {
         const errorMessage = error instanceof Error ? error.message : 'Unknown error occurred';
