@@ -68,8 +68,20 @@ if (forceNoindex && expectIndexable) {
   failures.push('FORCE_NOINDEX=1 conflicts with EXPECT_INDEXABLE=1')
 }
 
+// Legal copy that must be filled in before the site may be indexed. An indexable
+// build is the moment these placeholders become a liability, so they fail the
+// guard instead of shipping.
+const legalPlaceholder = /\[\s*(?:Operator legal name|Governing law|Venue|Contact email|Company name|Registered address)\b[^\]]*\]|to be confirmed/i
+
 if (expectIndexable) {
   if (forceNoindex) failures.push('Production build must not be forced to noindex')
+  for (const rel of sourceFiles) {
+    const text = fs.readFileSync(path.join(root, rel), 'utf8')
+    const lines = text.split('\n')
+    lines.forEach((line, i) => {
+      if (legalPlaceholder.test(line)) failures.push(`Legal placeholder at ${rel}:${i + 1}: ${line.trim().slice(0, 120)}`)
+    })
+  }
   const htmlRoots = [`${distDir}/server/app`, `${distDir}/server/pages`]
   const rendered = []
   for (const rel of htmlRoots) {
