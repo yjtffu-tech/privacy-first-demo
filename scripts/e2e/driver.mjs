@@ -21,11 +21,13 @@ async (page) => {
   page.on('pageerror', (e) => errors.push(String(e.message || e)))
 
   const open = async (path) => {
-    // networkidle: wait for hydration before touching the file input, otherwise
-    // setInputFiles can land before React attaches its change handler.
-    await page.goto(BASE + path, { waitUntil: 'networkidle' })
+    // Wait on the app's own hydration signal (the gate unmounts) instead of a
+    // network heuristic: networkidle says nothing about React having attached
+    // its change handlers.
+    await page.goto(BASE + path, { waitUntil: 'domcontentloaded' })
+    await page.waitForFunction(() => !document.querySelector('[data-hydration-gate]'), null, { timeout: 25000 })
     await page.locator('input[type=file], button, textarea').first().waitFor({ timeout: 20000 })
-    await page.waitForTimeout(400)
+    await page.waitForTimeout(200)
   }
   const upload = async (file, nth = 0) => {
     await page.locator('input[type=file]').nth(nth).setInputFiles(FIX + file)
@@ -42,6 +44,11 @@ async (page) => {
     return { saved: name, suggested: d.suggestedFilename() }
   }
   const visible = async (text) => (await page.getByText(new RegExp(text, 'i')).count()) > 0
+  // Native fill sets the value through the proper setter so React's onChange fires.
+  const setRange = async (id, value) => {
+    await page.locator(id).fill(String(value))
+    await page.waitForTimeout(150)
+  }
   const run = async (id, path, fn) => {
     if (ONLY && !ONLY.includes(id)) return
     const start = errors.length
@@ -61,28 +68,38 @@ async (page) => {
     await upload('photo.png')
     const btn = page.getByRole('button', { name: /download compressed image/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
+    await setRange('#quality', 30)
     await page.waitForTimeout(500)
-    const dl = await download('compress-image-size.jpg', () => btn.click())
-    return { ...dl, assertion: 'JPEG 800x600 opens' }
+    const low = await download('compress-q30.jpg', () => btn.click())
+    await setRange('#quality', 90)
+    await page.waitForTimeout(500)
+    const high = await download('compress-q90.jpg', () => btn.click())
+    return { low, high, assertion: 'JPEG 800x600 at two quality levels' }
   })
 
   await run('image-cropper', '/tools/image/image-cropper', async () => {
-    await upload('photo.png')
-    await click('select whole image')
-    await page.locator('#crop-w').fill('400')
-    await page.locator('#crop-h').fill('300')
-    await page.waitForTimeout(150)
+    await upload('color-blocks.png')
     const btn = page.getByRole('button', { name: /crop & download png/i })
-    const dl = await download('image-cropper.png', () => btn.click())
-    return { ...dl, assertion: 'PNG 400x300 opens' }
+    const setBox = async (x, y, w, h) => {
+      await page.locator('#crop-x').fill(String(x))
+      await page.locator('#crop-y').fill(String(y))
+      await page.locator('#crop-w').fill(String(w))
+      await page.locator('#crop-h').fill(String(h))
+      await page.waitForTimeout(200)
+    }
+    await setBox(0, 0, 150, 100)
+    const tl = await download('crop-tl.png', () => btn.click())
+    await setBox(450, 300, 150, 100)
+    const br = await download('crop-br.png', () => btn.click())
+    return { tl, br, assertion: 'top-left region is red, bottom-right is yellow' }
   })
 
   await run('exif-remover', '/tools/image/exif-remover', async () => {
-    await upload('exif.jpg')
+    await upload('exif-gps.jpg')
     const btn = page.getByRole('button', { name: /download png/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
-    const dl = await download('exif-remover.png', () => btn.click())
-    return { ...dl, assertion: 'PNG opens, no Exif marker' }
+    const dl = await download('exif-stripped.png', () => btn.click())
+    return { ...dl, assertion: 'input had EXIF+GPS; output PNG has no EXIF segment' }
   })
 
   // --- text/option tools ---
@@ -178,6 +195,20 @@ async (page) => {
     return { ...dl, label: label.trim(), assertion: 'output >= 90% keeps original' }
   })
 
+  // Fourth path: text layer present AND the result really is much smaller, so
+  // the warning is followed by actual text loss rather than a kept original.
+  await run('pdf-compress-textloss', '/tools/pdf/pdf-compress', async () => {
+    await upload('text-image.pdf')
+    await page.getByText(/this pdf has selectable text/i).first().waitFor({ state: 'visible', timeout: 60000 })
+    const warning = await page.getByText(/selectable text, bookmarks, and links will not be preserved/i).count()
+    await click('extreme')
+    const btn = page.getByRole('button', { name: /download (original|compressed) pdf/i })
+    await btn.waitFor({ state: 'visible', timeout: 90000 })
+    const label = await btn.innerText()
+    const dl = await download('pdf-compress-textloss.pdf', () => btn.click())
+    return { ...dl, warning, label: label.trim(), assertion: 'warning shown before choosing a level; output shrank and lost the text layer' }
+  })
+
   await run('pdf-compress-album', '/tools/pdf/pdf-compress', async () => {
     await upload('album.pdf')
     await click('extreme')
@@ -208,12 +239,6 @@ async (page) => {
   })
 
   // --- audio tools ---
-  const setRange = async (id, value) => {
-    // Native fill sets the value through the proper setter so React's onChange fires.
-    await page.locator(id).fill(String(value))
-    await page.waitForTimeout(150)
-  }
-
   await run('trim-audio', '/tools/audio/trim-audio', async () => {
     await upload('tone-a.wav')
     const btn = page.getByRole('button', { name: /trim & download wav/i })
@@ -221,24 +246,24 @@ async (page) => {
     await setRange('#trim-end', 1)
     await page.waitForTimeout(200)
     const dl = await download('trim-audio.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~1s' }
+    return { ...dl, assertion: '1.0s output, content matches the first second of input' }
   })
 
   await run('audio-equalizer', '/tools/audio/audio-equalizer', async () => {
-    await upload('tone-a.wav')
+    await upload('tone-eq.wav')
     const btn = page.getByRole('button', { name: /apply eq & download/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     await setRange('#band-60', 6)
     const dl = await download('audio-equalizer.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~2s (input 44.1kHz, output 48kHz mono)' }
+    return { ...dl, assertion: '60 Hz band rises ~6 dB while 440 Hz stays put' }
   })
 
   await run('reverse-audio', '/tools/audio/reverse-audio', async () => {
-    await upload('tone-b.wav')
+    await upload('sweep.wav')
     const btn = page.getByRole('button', { name: /reverse & download wav/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     const dl = await download('reverse-audio.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~1.5s' }
+    return { ...dl, assertion: 'output correlates with time-reversed chirp, not forward' }
   })
 
   await run('audio-mixer', '/tools/audio/audio-mixer', async () => {
@@ -246,7 +271,7 @@ async (page) => {
     const btn = page.getByRole('button', { name: /download mix\.wav/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     const dl = await download('audio-mixer.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~2s (input 44.1kHz, output 48kHz)' }
+    return { ...dl, assertion: 'output equals the sum of both tracks' }
   })
 
   await run('metronome', '/tools/audio/metronome', async () => {
@@ -264,9 +289,9 @@ async (page) => {
     await upload('tone-a.wav')
     const btn = page.getByRole('button', { name: /apply & download/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
-    await setRange('#volume', 150)
+    await setRange('#volume', 50)
     const dl = await download('change-audio-volume.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~2s' }
+    return { ...dl, assertion: 'output RMS is 0.5x input RMS' }
   })
 
   await run('audio-joiner', '/tools/audio/audio-joiner', async () => {
@@ -274,17 +299,119 @@ async (page) => {
     const btn = page.getByRole('button', { name: /join 2 clips/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     const dl = await download('audio-joiner.wav', () => btn.click())
-    return { ...dl, assertion: 'WAV duration ~3.5s' }
+    return { ...dl, assertion: '3.5s output: first clip then second clip' }
   })
 
   await run('gif-speed', '/tools/video/gif-speed', async () => {
     await upload('animated.gif')
+    await setRange('#gif-speed', 2)
     await click('render gif')
     const btn = page.getByRole('button', { name: /^download$/i }).last()
     await btn.waitFor({ state: 'visible', timeout: 60000 })
     const dl = await download('gif-speed.gif', () => btn.click())
-    return { ...dl, assertion: 'GIF opens, frame count >= 1' }
+    return { ...dl, assertion: 'per-frame delay halves against the 1200 ms input' }
   })
+
+  // --- second audio container: MP3 input, same gain expectation ---
+  await run('change-audio-volume-mp3', '/tools/audio/change-audio-volume', async () => {
+    await upload('tone-a.mp3')
+    const btn = page.getByRole('button', { name: /apply & download/i })
+    await btn.waitFor({ state: 'visible', timeout: 30000 })
+    await setRange('#volume', 50)
+    const dl = await download('volume-mp3.wav', () => btn.click())
+    return { ...dl, assertion: 'MP3 input decodes, output RMS is 0.5x' }
+  })
+
+  // --- wrong-input handling: every tool family gets one rejection test ---
+  const expectRejection = async (pattern) => {
+    await page.waitForTimeout(1200)
+    const hits = await page.getByText(new RegExp(pattern, 'i')).count()
+    const downloadable = await page.getByRole('button', { name: /download/i }).count()
+    return { hits, downloadable }
+  }
+
+  await run('err-image-wrong-type', '/tools/image/compress-image-size', async () => {
+    await upload('not-an-image.txt')
+    const r = await expectRejection("isn't an image")
+    return { ...r, assertion: 'text file rejected with an explicit message', pass: r.hits > 0 && r.downloadable === 0 }
+  })
+
+  await run('err-audio-wrong-type', '/tools/audio/trim-audio', async () => {
+    await upload('not-an-image.txt')
+    await page.waitForTimeout(1200)
+    const hits = await page.getByText(/isn't audio/i).count()
+    const action = await page.getByRole('button', { name: /trim & download wav/i }).count()
+    return { hits, action, assertion: 'text file rejected; no download action offered', pass: hits > 0 && action === 0 }
+  })
+
+  await run('err-json-invalid', '/tools/json/json-formatter', async () => {
+    // Upload validates on load; formatting must not overwrite the broken text.
+    await page.locator('input[type=file]').setInputFiles(FIX + 'broken.json')
+    await page.waitForTimeout(1200)
+    const invalidOnLoad = await visible('invalid json')
+    await click('beautify')
+    await page.waitForTimeout(600)
+    const invalidAfterFormat = await visible('invalid json')
+    const errorShown = await visible('is not valid json|value expected|unexpected token')
+    return {
+      invalidOnLoad,
+      invalidAfterFormat,
+      errorShown,
+      assertion: 'broken JSON flagged invalid on load and after Format, with a parse error, text kept',
+      pass: invalidOnLoad && invalidAfterFormat && errorShown,
+    }
+  })
+
+  await run('err-pdf-password-mismatch', '/tools/pdf/protect-pdf', async () => {
+    await upload('protect-source.pdf')
+    await page.locator('#pw').fill('E2E-pass-2026')
+    await page.locator('#pw2').fill('E2E-pass-2027')
+    await page.waitForTimeout(800)
+    const btn = page.getByRole('button', { name: /protect & download/i })
+    const disabled = await btn.isDisabled()
+    return { disabled, assertion: 'mismatched confirmation keeps the action disabled', pass: disabled }
+  })
+
+  // --- hydration window: bundle blocked, file injected before React runs ---
+  {
+    const id = 'prehydration-injection'
+    const path = '/tools/image/compress-image-size'
+    const start = errors.length
+    hooks.start?.(id, path)
+    try {
+      await page.route('**/*.js', (route) => route.abort())
+      await page.goto(BASE + path + '?nogate=1', { waitUntil: 'domcontentloaded' })
+      const gate = page.locator('[data-hydration-gate]')
+      await gate.waitFor({ state: 'visible', timeout: 15000 })
+      const busy = await gate.getAttribute('aria-busy')
+      const prevented = await page.evaluate(() => {
+        const drop = new DragEvent('drop', { bubbles: true, cancelable: true })
+        const over = new DragEvent('dragover', { bubbles: true, cancelable: true })
+        return { drop: !document.dispatchEvent(drop), dragover: !document.dispatchEvent(over) }
+      })
+      const urlBefore = page.url()
+      await page.locator('input[type=file]').setInputFiles(FIX + 'color-blocks.png')
+      await page.waitForTimeout(800)
+      const stillHere = page.url() === urlBefore
+      const gateStillUp = await gate.count()
+      results.push({
+        id,
+        path,
+        pass: busy === 'true' && prevented.drop && prevented.dragover && stillHere && gateStillUp === 1,
+        busy,
+        prevented,
+        navigatedAway: !stillHere,
+        gateStillUp,
+        assertion: 'no bundle: gate blocks, dragover/drop are cancelled, a file injected now does not navigate the page',
+        pageErrors: errors.slice(start),
+      })
+    } catch (e) {
+      results.push({ id, path, pass: false, error: String(e.message || e).slice(0, 400), pageErrors: errors.slice(start) })
+    } finally {
+      await page.unroute('**/*.js')
+      hooks.end?.(id)
+    }
+  }
 
   const summary = { results, totalErrors: errors.length, errors: errors.slice(0, 10) }
   // Persist the driver result through a browser download: the MCP runner has no Node fs binding.

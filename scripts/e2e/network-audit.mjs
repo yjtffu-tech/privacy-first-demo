@@ -44,7 +44,11 @@ const record = (entry) => {
   else other.push(entry)
 }
 
-page.on('request', (req) => {
+// Context-level, not page-level: requests issued from a Worker (or any other
+// page in the context) are attributed to the context. A page-only listener can
+// miss worker traffic entirely, which would turn "0 requests with a body" into
+// a blind spot instead of a finding. network-probe.mjs is the positive control.
+ctx.on('request', (req) => {
   let bodyBytes = 0
   try {
     const buf = req.postDataBuffer()
@@ -63,7 +67,7 @@ page.on('request', (req) => {
   })
 })
 
-page.on('requestfailed', (req) => {
+ctx.on('requestfailed', (req) => {
   record({
     method: req.method(),
     url: req.url(),

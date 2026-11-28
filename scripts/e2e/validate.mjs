@@ -1,8 +1,38 @@
 /** Programmatic output validators used by the Playwright E2E driver. */
 import fs from 'node:fs'
+import path from 'node:path'
 import JSZip from 'jszip'
 import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { decompressFrames, parseGIF } from 'gifuct-js'
+import {
+  hasExif,
+  readPng,
+  meanColor,
+  decodeQr,
+  decodeBarcode,
+  gifFrameDelays,
+  readWav,
+  rms,
+  magnitudeAt,
+  bestCorrelation,
+} from './media.mjs'
+
+/** Linear resample: comparisons must run at one rate because AudioContext may differ from the file. */
+function resample(samples, from, to) {
+  if (from === to) return samples
+  const ratio = to / from
+  const n = Math.floor(samples.length * ratio)
+  const out = new Float32Array(n)
+  for (let i = 0; i < n; i++) {
+    const pos = i / ratio
+    const i0 = Math.floor(pos)
+    const frac = pos - i0
+    const a = samples[i0] ?? 0
+    const b = samples[i0 + 1] ?? a
+    out[i] = a * (1 - frac) + b * frac
+  }
+  return out
+}
 
 function read(file) {
   return fs.readFileSync(file)
@@ -67,9 +97,18 @@ export function gifInfo(file) {
   return { format: 'gif', width: b.readUInt16LE(6), height: b.readUInt16LE(8), frames: Math.max(frames, decoded) }
 }
 
-export async function pdfInfo(file, password = undefined) {
+export async function pdfInfo(file, password = undefined, probeNoPassword = false) {
   const b = read(file)
   const encrypted = b.includes(Buffer.from('/Encrypt'))
+  let rejectedWithoutPassword = null
+  if (probeNoPassword) {
+    try {
+      await pdfjs.getDocument({ data: new Uint8Array(b) }).promise
+      rejectedWithoutPassword = false
+    } catch {
+      rejectedWithoutPassword = true
+    }
+  }
   const doc = await pdfjs.getDocument({
     data: new Uint8Array(b),
     ...(password ? { password } : {}),
@@ -80,7 +119,7 @@ export async function pdfInfo(file, password = undefined) {
     const content = await page.getTextContent()
     text.push(content.items.map((i) => i.str || '').join(''))
   }
-  return { format: 'pdf', pages: doc.numPages, encrypted, text: text.join('\n') }
+  return { format: 'pdf', pages: doc.numPages, encrypted, rejectedWithoutPassword, text: text.join('\n') }
 }
 
 function check(name, pass, detail) {
@@ -111,14 +150,27 @@ export async function validateDownload(kind, file, expected = {}) {
       checks.push(check('GIF frames', info.frames >= (expected.minFrames || 1), `${info.frames} frames`))
       if (expected.minFrames) checks.push(check('frame count', info.frames >= expected.minFrames, `${info.frames} >= ${expected.minFrames}`))
     } else if (kind === 'pdf') {
-      info = await pdfInfo(file, expected.password)
+      info = await pdfInfo(file, expected.password, expected.passwordRequired === true)
       checks.push(check('PDF opens', info.pages > 0, `${info.pages} pages`))
+      if (expected.passwordRequired) {
+        checks.push(check('refuses without password', info.rejectedWithoutPassword === true, `open without password: ${info.rejectedWithoutPassword}`))
+      }
       if (expected.pages) checks.push(check('page count', info.pages === expected.pages, `${info.pages} vs ${expected.pages}`))
       if (expected.minPages) checks.push(check('min pages', info.pages >= expected.minPages, `${info.pages} >= ${expected.minPages}`))
       if (expected.textIncludes) checks.push(check('text layer', info.text.includes(expected.textIncludes), JSON.stringify(info.text.slice(0, 120))))
       if (expected.noText) checks.push(check('no text layer', info.text.trim().length === 0, JSON.stringify(info.text.slice(0, 120))))
       if (expected.encrypted === true) checks.push(check('encrypted', info.encrypted, `/Encrypt present=${info.encrypted}`))
       if (expected.encrypted === false) checks.push(check('not encrypted', !info.encrypted, `/Encrypt present=${info.encrypted}`))
+      if (expected.below) {
+        const ref = path.isAbsolute(expected.below) ? expected.below : path.join(path.dirname(file), expected.below)
+        const origBytes = fs.statSync(ref).size
+        const outBytes = fs.statSync(file).size
+        const ratio = outBytes / origBytes
+        info.origBytes = origBytes
+        info.outBytes = outBytes
+        info.ratio = Number(ratio.toFixed(3))
+        checks.push(check(`size below ${Math.round((expected.maxRatio ?? 0.9) * 100)}% of original`, ratio < (expected.maxRatio ?? 0.9), `${outBytes} B / ${origBytes} B = ${(ratio * 100).toFixed(1)}%`))
+      }
     } else if (kind === 'zip-images') {
       const zip = await JSZip.loadAsync(read(file))
       const names = Object.keys(zip.files).filter((n) => /\.(png|jpe?g)$/i.test(n) && !zip.files[n].dir)
@@ -140,6 +192,135 @@ export async function validateDownload(kind, file, expected = {}) {
       info = { bytes: text.length }
       checks.push(check('non-empty', text.trim().length > 0, `${text.length} chars`))
       if (expected.includes) checks.push(check('payload', text.includes(expected.includes), expected.includes))
+    } else if (kind === 'qr') {
+      info = decodeQr(file)
+      checks.push(check('QR decodes', Boolean(info.text), info.text ? `"${info.text}"` : 'no payload'))
+      if (expected.text) checks.push(check('QR payload', info.text === expected.text, `${JSON.stringify(info.text)} vs ${JSON.stringify(expected.text)}`))
+      if (expected.width) checks.push(check('width', info.width === expected.width, `${info.width} vs ${expected.width}`))
+      if (expected.height) checks.push(check('height', info.height === expected.height, `${info.height} vs ${expected.height}`))
+    } else if (kind === 'barcode') {
+      info = decodeBarcode(file)
+      checks.push(check('barcode decodes', Boolean(info.text), info.text ? `"${info.text}" (${info.format})` : info.error || 'no payload'))
+      if (expected.text) checks.push(check('barcode payload', info.text === expected.text, `${JSON.stringify(info.text)} vs ${JSON.stringify(expected.text)}`))
+    } else if (kind === 'image-region') {
+      const png = readPng(file)
+      info = { width: png.width, height: png.height, mean: meanColor(png, 0, 0, png.width, png.height) }
+      checks.push(check('dimensions', png.width === expected.width && png.height === expected.height, `${png.width}x${png.height}`))
+      const tol = expected.tolerance ?? 12
+      const d = Math.max(Math.abs(info.mean.r - expected.color[0]), Math.abs(info.mean.g - expected.color[1]), Math.abs(info.mean.b - expected.color[2]))
+      checks.push(check('region colour', d <= tol, `mean rgb(${info.mean.r},${info.mean.g},${info.mean.b}) vs expected rgb(${expected.color.join(',')}), max delta ${d} <= ${tol}`))
+    } else if (kind === 'image-no-exif') {
+      const png = readPng(file)
+      const bytes = fs.statSync(file).size
+      info = { width: png.width, height: png.height, bytes, exif: hasExif(file) }
+      checks.push(check('decodes as PNG', png.width > 0 && png.height > 0, `${png.width}x${png.height}, ${bytes} B`))
+      checks.push(check('no EXIF segment', info.exif === false, `EXIF present: ${info.exif}`))
+      if (expected.maxBytes) checks.push(check('size limit', bytes <= expected.maxBytes, `${bytes} <= ${expected.maxBytes}`))
+    } else if (kind === 'image-size-order') {
+      const dir = path.dirname(file)
+      const resolve = (n) => (path.isAbsolute(n) ? n : path.join(dir, n))
+      const small = fs.statSync(resolve(expected.smaller)).size
+      const large = fs.statSync(resolve(expected.larger)).size
+      const limit = expected.below ? fs.statSync(resolve(expected.below)).size : null
+      info = { small, large, limit }
+      checks.push(check('quality lowers size', small < large, `${small} B < ${large} B`))
+      if (limit) checks.push(check('smaller than input', small < limit, `${small} B < input ${limit} B`))
+      if (expected.minRatio) checks.push(check('size ratio plausible', large / Math.max(1, small) >= expected.minRatio, `${(large / small).toFixed(2)}x >= ${expected.minRatio}x`))
+    } else if (kind === 'uuid-list') {
+      const text = read(file).toString('utf8')
+      const values = text.split(/\s+/).filter(Boolean)
+      const v4 = /^[0-9a-f]{8}-[0-9a-f]{4}-4[0-9a-f]{3}-[89ab][0-9a-f]{3}-[0-9a-f]{12}$/i
+      const valid = values.filter((v) => v4.test(v))
+      info = { count: values.length, valid: valid.length, unique: new Set(values).size }
+      checks.push(check('line count', values.length === (expected.count ?? 10), `${values.length} vs ${expected.count}`))
+      checks.push(check('all v4 format', valid.length === values.length, `${valid.length}/${values.length} match v4 pattern`))
+      checks.push(check('no duplicates', new Set(values).size === values.length, `${new Set(values).size} unique`))
+    } else if (kind === 'gif-delays') {
+      const dir = expected.fixtures || path.dirname(file)
+      const outFrames = gifFrameDelays(file)
+      const inFrames = gifFrameDelays(path.join(dir, expected.against))
+      const factor = expected.factor ?? 1
+      const predicted = inFrames.map((f) => Math.max(20, Math.round(f.delayMs / factor)))
+      const deltas = outFrames.map((f, i) => (predicted[i] === undefined ? null : f.delayMs - predicted[i]))
+      info = { in: inFrames.map((f) => f.delayMs), out: outFrames.map((f) => f.delayMs), factor, predicted }
+      checks.push(check('frame count preserved', outFrames.length === inFrames.length, `${outFrames.length} vs ${inFrames.length}`))
+      checks.push(check('per-frame delay scaled', deltas.every((d) => d !== null && Math.abs(d) <= 10), `out ${info.out.join(',')} vs predicted ${predicted.join(',')} (ms)`))
+      info.meanDelay = {
+        in: Math.round(inFrames.reduce((a, b) => a + b.delayMs, 0) / Math.max(1, inFrames.length)),
+        out: Math.round(outFrames.reduce((a, b) => a + b.delayMs, 0) / Math.max(1, outFrames.length)),
+      }
+    } else if (kind === 'audio-signal') {
+      const dir = expected.fixtures || path.dirname(file)
+      const out = readWav(file)
+      const ref = expected.against ? readWav(path.join(dir, expected.against)) : null
+      const outAtRef = ref ? resample(out.samples, out.rate, ref.rate) : out.samples
+      info = { outRate: out.rate, refRate: ref?.rate ?? null, outDuration: out.duration, refDuration: ref?.duration ?? null }
+      if (expected.mode === 'reverse') {
+        const reversed = Float32Array.from(ref.samples).reverse()
+        const cRev = bestCorrelation(reversed, outAtRef)
+        const cFwd = bestCorrelation(ref.samples, outAtRef)
+        info.corrReversed = Number(cRev.corr.toFixed(4))
+        info.corrForward = Number(cFwd.corr.toFixed(4))
+        checks.push(check('matches reversed input', cRev.corr > 0.9, `corr ${cRev.corr.toFixed(3)} > 0.9`))
+        checks.push(check('differs from forward input', cRev.corr > cFwd.corr + 0.2, `rev ${cRev.corr.toFixed(3)} vs fwd ${cFwd.corr.toFixed(3)}`))
+        checks.push(check('duration preserved', Math.abs(out.duration - ref.duration) < 0.05, `${out.duration.toFixed(3)}s vs ${ref.duration.toFixed(3)}s`))
+      } else if (expected.mode === 'trim') {
+        const want = expected.duration
+        const c = bestCorrelation(ref.samples, outAtRef)
+        info.corr = Number(c.corr.toFixed(4))
+        checks.push(check('trimmed duration', Math.abs(out.duration - want) <= 0.05, `${out.duration.toFixed(3)}s vs ${want}s`))
+        checks.push(check('content is a prefix of input', c.corr > 0.9, `corr ${c.corr.toFixed(3)}`))
+      } else if (expected.mode === 'volume') {
+        const inRms = rms(ref.samples)
+        const outRms = rms(outAtRef)
+        const ratio = outRms / inRms
+        info.rmsIn = Number(inRms.toFixed(4))
+        info.rmsOut = Number(outRms.toFixed(4))
+        info.ratio = Number(ratio.toFixed(3))
+        checks.push(check('gain applied', Math.abs(ratio - expected.factor) <= expected.tolerance, `${ratio.toFixed(3)} vs ${expected.factor}`))
+        checks.push(check('duration preserved', Math.abs(out.duration - ref.duration) < 0.05, `${out.duration.toFixed(3)}s`))
+      } else if (expected.mode === 'equalizer') {
+        const band = expected.band
+        const before = magnitudeAt(ref.samples, ref.rate, band)
+        const after = magnitudeAt(outAtRef, ref.rate, band)
+        const ratio = after / before
+        info.band = band
+        info.magBefore = Number(before.toFixed(5))
+        info.magAfter = Number(after.toFixed(5))
+        info.bandRatio = Number(ratio.toFixed(3))
+        checks.push(check(`band ${band} Hz boosted`, ratio >= expected.minRatio, `${ratio.toFixed(2)}x >= ${expected.minRatio}x`))
+        const otherBefore = magnitudeAt(ref.samples, ref.rate, expected.controlBand)
+        const otherAfter = magnitudeAt(outAtRef, ref.rate, expected.controlBand)
+        const controlRatio = otherAfter / otherBefore
+        info.controlBand = expected.controlBand
+        info.controlRatio = Number(controlRatio.toFixed(3))
+        checks.push(check(`control band ${expected.controlBand} Hz not boosted`, controlRatio < 1.15, `${controlRatio.toFixed(2)}x < 1.15x`))
+      } else if (expected.mode === 'mixer') {
+        const n = Math.max(ref.samples.length, 0)
+        const sum = new Float32Array(n)
+        for (let i = 0; i < n; i++) sum[i] = ref.samples[i]
+        const second = readWav(path.join(dir, expected.other))
+        for (let i = 0; i < Math.max(0, second.samples.length); i++) {
+          if (i < n) sum[i] += second.samples[i]
+        }
+        const c = bestCorrelation(sum, outAtRef)
+        info.corr = Number(c.corr.toFixed(4))
+        checks.push(check('output is the sum of both tracks', c.corr > 0.9, `corr ${c.corr.toFixed(3)}`))
+        checks.push(check('longest track governs duration', Math.abs(out.duration - Math.max(ref.duration, second.duration)) < 0.1, `${out.duration.toFixed(3)}s`))
+      } else if (expected.mode === 'joiner') {
+        for (const w of expected.windows) {
+          const refW = readWav(path.join(dir, w.against))
+          const startI = Math.floor(w.from * out.rate)
+          const endI = Math.floor(w.to * out.rate)
+          const slice = out.samples.subarray(startI, endI)
+          const refAtOutRate = resample(refW.samples, refW.rate, out.rate)
+          const c = bestCorrelation(refAtOutRate, slice)
+          checks.push(check(`window ${w.from}-${w.to}s matches ${w.against}`, c.corr > 0.9, `corr ${c.corr.toFixed(3)}`))
+        }
+        checks.push(check('total duration', Math.abs(out.duration - expected.duration) < 0.1, `${out.duration.toFixed(3)}s vs ${expected.duration}s`))
+      } else {
+        throw new Error(`unknown audio mode: ${expected.mode}`)
+      }
     } else {
       throw new Error(`unknown kind: ${kind}`)
     }
