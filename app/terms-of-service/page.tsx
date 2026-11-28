@@ -27,7 +27,7 @@ export default function TermsOfServicePage() {
                             Please read these terms carefully before using Leyun Tools.
                         </p>
                         <p className="mt-4 text-sm text-muted-foreground">
-                            Last updated: January 25, 2026
+                            Last updated: November 28, 2026
                         </p>
                     </div>
                 </div>
@@ -179,9 +179,10 @@ export default function TermsOfServicePage() {
 
                         <h2>9. Governing Law</h2>
                         <p>
-                            These Terms shall be governed by and construed in accordance with applicable laws,
-                            without regard to conflict of law principles. Any disputes arising from these Terms
-                            or your use of the Service shall be resolved through appropriate legal channels.
+                            These Terms are entered into with [Operator legal name: to be confirmed] and shall be
+                            governed by the laws of [Governing law: to be confirmed], without regard to conflict of
+                            law principles. Disputes shall be subject to the exclusive jurisdiction of the courts
+                            at [Venue: to be confirmed].
                         </p>
 
                         <h2>10. Severability</h2>

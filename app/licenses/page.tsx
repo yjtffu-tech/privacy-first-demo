@@ -86,11 +86,25 @@ export default function LicensesPage() {
         </section>
 
         <section className="mt-12">
-          <h2 className="text-2xl font-semibold">FFmpeg WebAssembly core</h2>
-          <p className="mt-2 text-sm text-muted-foreground">
-            Video tools, when enabled, load the official <code>@ffmpeg/core</code> package (GPL-2.0-or-later) from a
-            third-party CDN. The GPL source-availability plan is still pending; no video tool ships in this first
-            release. When enabled, the applicable license and corresponding source link will be published here.
+          <h2 className="text-2xl font-semibold">License notes for this release</h2>
+          <ul className="mt-4 space-y-3 text-sm text-muted-foreground">
+            <li>
+              <strong>jszip@3.10.2</strong> is dual-licensed <code>(MIT OR GPL-3.0-or-later)</code>.
+              This release uses the MIT branch.
+            </li>
+            <li>
+              <strong>ua-parser-js@2.0.8</strong> is <code>AGPL-3.0-or-later</code> and is used by the User-Agent
+              parser tool. Its AGPL status is disclosed here and on the Credits page; compliance handling before
+              public release remains open.
+            </li>
+            <li>
+              <code>@ffmpeg/core</code> is <strong>not installed in this release</strong>. It appears only in plans
+              for future video tools; no video tool ships in this first release.
+            </li>
+          </ul>
+          <p className="mt-4 text-sm text-muted-foreground">
+            The older statement that “host tools / THIRD_PARTY_NOTICES involve GPL” was imprecise: the notices file
+            contains only MIT text. The actual items needing attention are the two packages listed above.
           </p>
         </section>
       </div>

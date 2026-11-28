@@ -60,7 +60,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>1. Introduction</h2>
             <p>
-              Welcome to {SITE_NAME}. This policy explains what data this website receives and how files are handled. It applies to this website only.
+              Welcome to {SITE_NAME}. This policy explains what data this website receives and how files are handled. It applies to this website only. The site operator is [Operator legal name: to be confirmed].
             </p>
 
             <h2>2. How Files Are Handled</h2>

@@ -77,8 +77,8 @@ export default function AboutPage() {
                     </h1>
 
                     <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                        We believe you shouldn&apos;t have to sacrifice your privacy to use simple online tools.
-                        That&apos;s why we built a platform where your files are processed in your browser and are not uploaded to our servers.
+                        Simple online tools should not require giving up privacy. Leyun Tools is built around
+                        that idea: files are processed in your browser and are not uploaded to our servers.
                     </p>
                 </div>
             </section>
@@ -96,13 +96,13 @@ export default function AboutPage() {
                                 Making Privacy the Default, Not the Exception
                             </h2>
                             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                                Every day, millions of people upload sensitive files to online converters without
-                                realizing those files might be stored, analyzed, or even sold. We wanted to change that.
+                                Online converters often ask people to upload sensitive files to a remote server.
+                                Leyun Tools takes a different approach: processing runs in the browser.
                             </p>
                             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                                Leyun Tools was created to prove that powerful online tools don&apos;t need
-                                access to your data. Using modern browser technologies like Web Workers, Canvas API,
-                                and WebAssembly, we process everything locally on your device.
+                                Leyun Tools was created to show that useful online tools do not need access to
+                                file contents. Browser technologies such as Web Workers, Canvas API and WebAssembly
+                                allow processing to run locally on the device.
                             </p>
                             <div className="mt-8 flex flex-wrap gap-4">
                                 <Button asChild>
@@ -143,7 +143,7 @@ export default function AboutPage() {
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold sm:text-4xl">Our Core Values</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            Every decision we make is guided by these principles.
+                            Each design choice is guided by these principles.
                         </p>
                     </div>
 
@@ -170,7 +170,7 @@ export default function AboutPage() {
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold sm:text-4xl">How It Works</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            A technical look at how we keep your files private by design.
+                            A technical look at how file processing stays on the device.
                         </p>
                     </div>
 

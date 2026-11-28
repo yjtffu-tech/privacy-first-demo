@@ -59,7 +59,7 @@ export default function CookiePolicyPage() {
 
             <h2>Cookies</h2>
             <p>
-              This release does not set cookies. If analytics or advertising is enabled in a future deployment through an environment variable, this policy will be updated before those scripts are loaded.
+              This release does not set cookies. Analytics and advertising scripts are not part of this release.
             </p>
 
             <h2>Local Storage</h2>
