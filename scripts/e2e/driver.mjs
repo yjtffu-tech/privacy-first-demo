@@ -4,9 +4,15 @@
  * Downloads are saved under the workspace e2e-output directory for programmatic validation.
  */
 async (page) => {
-  const BASE = 'http://localhost:3100'
-  const FIX = 'D:/AI/WorkBuddy/2026-11-25-22-50-22/e2e-fixtures/'
-  const OUT = 'D:/AI/WorkBuddy/2026-11-25-22-50-22/e2e-output/'
+  // Paths come from the environment so the driver stays machine-independent.
+  // E2E_BASE_URL       target site, e.g. http://localhost:3100 or a preview URL
+  // E2E_FIXTURES_DIR   directory holding generated sample files
+  // E2E_OUTPUT_DIR     directory where downloads are written
+  const env = (typeof process !== 'undefined' && process.env) || {}
+  const withSlash = (p) => (p.endsWith('/') ? p : p + '/')
+  const BASE = (env.E2E_BASE_URL || 'http://localhost:3100').replace(/\/$/, '')
+  const FIX = withSlash(env.E2E_FIXTURES_DIR || './e2e-fixtures')
+  const OUT = withSlash(env.E2E_OUTPUT_DIR || './e2e-output')
   const results = []
   const errors = []
   const ONLY = null
