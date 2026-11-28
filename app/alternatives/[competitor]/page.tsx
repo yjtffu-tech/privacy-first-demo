@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
@@ -21,7 +22,7 @@ import {
 
 import { competitorsData } from '@/lib/alternatives-data';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools';
+const BASE_URL = SITE_URL
 
 interface PageProps {
   params: Promise<{
@@ -62,7 +63,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       description: data.metaDescription,
       type: 'article',
       url: `${BASE_URL}/alternatives/${data.slug}`,
-      siteName: 'Privacy-First Toolbox',
+      siteName: 'Leyun Tools',
       images: [
         {
           url: `${BASE_URL}/api/og?title=${encodeURIComponent(`${data.name} Alternative`)}&description=${encodeURIComponent(data.tagline)}&category=web`,
@@ -78,6 +79,8 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       description: data.metaDescription,
       images: [`${BASE_URL}/api/og?title=${encodeURIComponent(`${data.name} Alternative`)}&description=${encodeURIComponent(data.tagline)}&category=web`],
     },
+    // Hidden until the comparison has been fact-checked and rewritten.
+    robots: { index: false, follow: false },
     alternates: {
       canonical: `/alternatives/${data.slug}`,
     },
@@ -178,7 +181,7 @@ export default async function AlternativePage(props: PageProps) {
               <div className="flex flex-wrap items-center gap-3 pt-2">
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5">
                   <Shield className="h-3.5 w-3.5 text-green-500" />
-                  <span>100% Client-Side Processing</span>
+                  <span>Browser-Based Processing</span>
                 </Badge>
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5">
                   <Lock className="h-3.5 w-3.5 text-blue-500" />
@@ -198,7 +201,7 @@ export default async function AlternativePage(props: PageProps) {
           <section className="space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold tracking-tight">
-                Privacy-First Toolbox vs {data.name} At-A-Glance
+                Leyun Tools vs {data.name} At-A-Glance
               </h2>
               <p className="text-muted-foreground">
                 Compare privacy, security architecture, daily quotas, and pricing.
@@ -212,7 +215,7 @@ export default async function AlternativePage(props: PageProps) {
                     <tr>
                       <th className="py-4 px-6">Capability / Feature</th>
                       <th className="py-4 px-6 text-primary bg-primary/5 font-bold">
-                        Privacy-First Toolbox
+                        Leyun Tools
                       </th>
                       <th className="py-4 px-6">{data.name}</th>
                     </tr>
@@ -266,7 +269,7 @@ export default async function AlternativePage(props: PageProps) {
             <Card className="p-6 space-y-4 border-primary/30 bg-primary/5">
               <div className="flex items-center gap-2 text-primary font-bold text-lg">
                 <Check className="h-5 w-5" />
-                <h3>Why Switch to Privacy-First?</h3>
+                <h3>Why Switch to Leyun Tools?</h3>
               </div>
               <ul className="space-y-3 text-sm">
                 {data.ourAdvantages.map((adv, i) => (

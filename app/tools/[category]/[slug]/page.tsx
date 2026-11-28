@@ -1,9 +1,11 @@
 import { notFound } from 'next/navigation';
+import { SITE_NAME, SITE_URL, SHOULD_NOINDEX } from '@/lib/site-config';
+import { isIndexableTool } from '@/lib/launch-layer';
 import type { Metadata } from 'next';
 import { getToolBySlug, toolsConfig } from '@/lib/tools-config';
 import { ToolPageClient } from './client';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools';
+const BASE_URL = SITE_URL
 
 interface PageProps {
   params: Promise<{
@@ -44,7 +46,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       title: seo.title,
       description: seo.metaDescription,
       type: 'website',
-      siteName: 'Privacy-First Toolbox',
+      siteName: SITE_NAME,
       images: [
         {
           url: `${BASE_URL}/api/og?title=${encodeURIComponent(tool.name)}&description=${encodeURIComponent(tool.description)}&category=${tool.category}&categoryLabel=${encodeURIComponent(tool.categoryLabel)}`,
@@ -62,15 +64,10 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       description: tool.description,
       images: [`${BASE_URL}/api/og?title=${encodeURIComponent(tool.name)}&description=${encodeURIComponent(tool.description)}&category=${tool.category}&categoryLabel=${encodeURIComponent(tool.categoryLabel)}`],
     },
-    // TEMPORARY noindex during migration preview. Restore before production launch.
-    robots: {
-      index: false,
-      follow: false,
-      googleBot: {
-        index: false,
-        follow: false,
-      },
-    },
+    // Only A-layer tools may be indexed. B-layer tools stay online but hidden.
+    robots: SHOULD_NOINDEX || !isIndexableTool(tool.slug)
+      ? { index: false, follow: false }
+      : { index: true, follow: true },
 
     // Alternates
     alternates: {

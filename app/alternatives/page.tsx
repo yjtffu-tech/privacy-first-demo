@@ -1,26 +1,29 @@
 import type { Metadata } from 'next';
+import { SITE_URL } from '@/lib/site-config';
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, Shield, Zap, Sparkles } from 'lucide-react';
 import { competitorsData } from '@/lib/alternatives-data';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools';
+const BASE_URL = SITE_URL
 
 export const metadata: Metadata = {
-  title: 'Free & Private Alternatives to Popular Online Converters | Privacy-First',
+  title: 'Free & Private Alternatives to Popular Online Converters | Leyun Tools',
   description:
-    'Compare 100% private browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG. Zero file uploads, unlimited usage, and complete confidentiality.',
+    'Compare private by design browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG. Zero file uploads, unlimited usage, and complete confidentiality.',
+  // Unverified comparison copy: hidden until each page is fact-checked and rewritten.
+  robots: { index: false, follow: false },
   alternates: {
     canonical: '/alternatives',
   },
   openGraph: {
     title: 'Free & Private Alternatives to Popular Online Converters',
     description:
-      'Compare 100% private browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG.',
+      'Compare private by design browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG.',
     type: 'website',
     url: `${BASE_URL}/alternatives`,
-    siteName: 'Privacy-First Toolbox',
+    siteName: 'Leyun Tools',
   },
 };
 
@@ -54,7 +57,7 @@ export default function AlternativesIndexPage() {
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed text-balance">
-              Most online conversion utilities upload your sensitive documents, contracts, and images to remote cloud servers. Discover how Privacy-First Toolbox provides faster, unlimited, and 100% private alternatives that process files entirely on your device.
+              Most online conversion utilities upload your sensitive documents, contracts, and images to remote cloud servers. Discover how Leyun Tools provides faster, unlimited, and private by design alternatives that process files entirely on your device.
             </p>
           </div>
         </div>

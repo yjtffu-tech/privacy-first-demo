@@ -1,13 +1,12 @@
 import { MetadataRoute } from 'next'
-
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools'
+import { SITE_URL, SHOULD_NOINDEX } from '@/lib/site-config'
 
 export default function robots(): MetadataRoute.Robots {
-    return {
-        rules: {
-            userAgent: '*',
-            disallow: '/',
-        },
-        sitemap: `${BASE_URL}/sitemap.xml`,
-    }
+  return {
+    rules: {
+      userAgent: '*',
+      disallow: SHOULD_NOINDEX ? '/' : '',
+    },
+    ...(SHOULD_NOINDEX ? {} : { sitemap: `${SITE_URL}/sitemap.xml` }),
+  }
 }

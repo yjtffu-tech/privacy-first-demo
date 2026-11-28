@@ -1,9 +1,10 @@
 import { Suspense } from 'react';
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import { toolsConfig } from '@/lib/tools-config';
 import { ToolsClient } from './tools-client';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools';
+const BASE_URL = SITE_URL
 
 // SEO Metadata for Tools Page
 export const metadata: Metadata = {
@@ -22,13 +23,13 @@ export const metadata: Metadata = {
   ].join(', '),
 
   openGraph: {
-    title: `All Free Online Tools (${toolsConfig.length}+) | Privacy-First Toolbox`,
+    title: `All Free Online Tools (${toolsConfig.length}+) | Leyun Tools`,
     description: `Browse our complete catalog of ${toolsConfig.length}+ free browser-based tools that process files entirely in your browser.`,
     type: 'website',
-    siteName: 'Privacy-First Toolbox',
+    siteName: 'Leyun Tools',
     images: [
       {
-        url: `${BASE_URL}/api/og?title=${encodeURIComponent(`All ${toolsConfig.length}+ Free Online Tools`)}&description=${encodeURIComponent('Browse our complete collection of free browser-based tools with zero server uploads.')}&category=web`,
+        url: `${BASE_URL}/api/og?title=${encodeURIComponent(`All ${toolsConfig.length}+ Free Online Tools`)}&description=${encodeURIComponent('Browse our complete collection of free browser-based tools with files not uploaded to our servers.')}&category=web`,
         width: 1200,
         height: 630,
         alt: 'All Tools Collection',
@@ -38,9 +39,9 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: `All Free Online Tools (${toolsConfig.length}+) | Privacy-First Toolbox`,
+    title: `All Free Online Tools (${toolsConfig.length}+) | Leyun Tools`,
     description: `Browse our complete catalog of ${toolsConfig.length}+ free browser-based tools.`,
-    images: [`${BASE_URL}/api/og?title=${encodeURIComponent(`All ${toolsConfig.length}+ Free Online Tools`)}&description=${encodeURIComponent('Browse our complete collection of free browser-based tools with zero server uploads.')}&category=web`],
+    images: [`${BASE_URL}/api/og?title=${encodeURIComponent(`All ${toolsConfig.length}+ Free Online Tools`)}&description=${encodeURIComponent('Browse our complete collection of free browser-based tools with files not uploaded to our servers.')}&category=web`],
   },
 
   alternates: {
@@ -53,7 +54,7 @@ function generateItemListSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Free Privacy-First Online Tools Collection',
+    name: 'Free Leyun Tools Online Tools Collection',
     description: 'A comprehensive collection of free browser-based tools for image, PDF, text, and data manipulation',
     numberOfItems: toolsConfig.length,
     itemListElement: toolsConfig.map((tool, index) => ({

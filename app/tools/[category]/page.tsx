@@ -1,4 +1,5 @@
 import { notFound } from 'next/navigation';
+import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { toolCategories, getToolsByCategory, getCategoryById, ToolCategoryId } from '@/lib/tools-config';
@@ -7,7 +8,7 @@ import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, Shield, Zap, Lock, Sparkles, CheckCircle2, ChevronRight, HelpCircle, ChevronDown } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools';
+const BASE_URL = SITE_URL
 
 const categoryFaqs: Record<string, { question: string; answer: string }[]> = {
   image: [
@@ -51,7 +52,7 @@ const categoryFaqs: Record<string, { question: string; answer: string }[]> = {
   json: [
     {
       question: 'Can I safely format JSON payloads containing API keys or secrets?',
-      answer: 'Yes. Your JSON data never leaves your browser. It is processed in pure JavaScript, making it safe for production secrets, authentication tokens, and private database dumps.',
+      answer: 'Yes. Your JSON data is processed in your browser and is not uploaded to our servers. It is processed in pure JavaScript, making it safe for production secrets, authentication tokens, and private database dumps.',
     },
     {
       question: 'What JSON transformations are supported?',
@@ -113,7 +114,7 @@ export async function generateMetadata(props: CategoryPageProps): Promise<Metada
     };
   }
 
-  const title = `Free ${category.label} - 100% Private Online Utilities | No Upload Required`;
+  const title = `Free ${category.label} - Private by Design Online Utilities | No Upload Required`;
   const description = `Free browser-based ${category.label.toLowerCase()}. ${category.description}. Process files entirely on your device with zero cloud uploads and full data privacy.`;
 
   return {
@@ -133,7 +134,7 @@ export async function generateMetadata(props: CategoryPageProps): Promise<Metada
       description,
       type: 'website',
       url: `${BASE_URL}/tools/${category.id}`,
-      siteName: 'Privacy-First Toolbox',
+      siteName: 'Leyun Tools',
       images: [
         {
           url: `${BASE_URL}/api/og?title=${encodeURIComponent(category.label)}&description=${encodeURIComponent(category.description)}&category=${category.id}`,
@@ -274,7 +275,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
               <div className="flex flex-wrap items-center gap-2.5 pt-2">
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5 text-xs">
                   <Shield className="h-3.5 w-3.5 text-green-500" />
-                  <span>100% Client-Side</span>
+                  <span>Browser-Based</span>
                 </Badge>
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5 text-xs">
                   <Zap className="h-3.5 w-3.5 text-amber-500" />
@@ -282,7 +283,7 @@ export default async function CategoryPage(props: CategoryPageProps) {
                 </Badge>
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5 text-xs">
                   <Lock className="h-3.5 w-3.5 text-blue-500" />
-                  <span>Zero Server Uploads</span>
+                  <span>Files Not Uploaded</span>
                 </Badge>
               </div>
             </div>

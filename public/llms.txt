@@ -1,38 +1,47 @@
-# Privacy-First Toolbox
-> A free, open-source collection of browser-based utilities that process files 100% on your device. Zero server uploads. No tracking. Unlimited usage.
+# Leyun Tools
+> Canonical URL: https://privacy-first-demo.vercel.app
+> Your files are processed in your browser and are not uploaded to our servers.
 
-Privacy-First Toolbox is engineered for privacy-conscious professionals, developers, healthcare providers, and legal teams who cannot upload confidential data to cloud servers. All file transformations execute locally inside browser memory using HTML5 Canvas, Web Workers, and WebAssembly.
+Leyun Tools is a collection of browser-based file, text and developer tools. Your files are processed in your browser and are not uploaded to our servers.
+The page needs an internet connection to load. File processing itself runs locally in the browser.
 
-## Core Privacy Architecture
-- 100% Client-Side Execution: Your files never leave your computer or phone.
-- Zero Server Storage: No files or metadata are sent across the network.
-- Works Offline: Load once and disconnect from internet; all core processing functions offline.
-- No Quotas or Paywalls: Completely free, no registration, no daily caps, no watermarks.
-- Open Source: Transparent codebase audited on GitHub under MIT license.
+## Tool Categories
+- [PDF Tools](https://privacy-first-demo.vercel.app/tools/pdf): PDF Compressor, Split PDF, Merge PDF, Protect PDF, Extract Images from PDF.
+- [Text Tools](https://privacy-first-demo.vercel.app/tools/text): Word Counter.
+- [JSON Tools](https://privacy-first-demo.vercel.app/tools/json): JSON Formatter.
+- [Image Tools](https://privacy-first-demo.vercel.app/tools/image): Compress Image Size, Image Cropper, EXIF Remover.
+- [Web Tools](https://privacy-first-demo.vercel.app/tools/web): QR Code Generator, Barcode Generator.
+- [Crypto & Security](https://privacy-first-demo.vercel.app/tools/crypto): Password Generator, UUID Generator.
+- [Audio Tools](https://privacy-first-demo.vercel.app/tools/audio): Trim Audio, Equalizer, Reverse Audio, Audio Mixer, Metronome, Change Volume, Audio Joiner.
+- [Video Tools](https://privacy-first-demo.vercel.app/tools/video): Change GIF Speed.
 
-## Tool Categories & Hubs
-- [Image Tools](https://privacyfirst.tools/tools/image): Image resizer, converter for JPG, PNG, WebP, GIF, SVG, BMP, ICO.
-- [PDF Tools](https://privacyfirst.tools/tools/pdf): Merge, split, compress, rotate, and rasterize PDF documents locally.
-- [JSON Tools](https://privacyfirst.tools/tools/json): Format, validate, diff, and convert JSON to CSV, YAML, and TypeScript.
-- [Text Tools](https://privacyfirst.tools/tools/text): Word counter, text diff checker, case converter, slug generator.
-- [Crypto & Security Tools](https://privacyfirst.tools/tools/crypto): MD5/SHA hash generators, AES encryption, Base64 encoder, bcrypt.
-- [Web Tools](https://privacyfirst.tools/tools/web): SQL, HTML, and CSS formatters, URL encoders, user-agent parsers.
-- [Date & Time Tools](https://privacyfirst.tools/tools/date): Unix timestamp converter, timezone calculator, age and work day calculators.
+## Indexed Tools
+- [PDF Compressor](https://privacy-first-demo.vercel.app/tools/pdf/pdf-compress): Compress PDF files to reduce file size with customizable quality presets.
+- [Split PDF](https://privacy-first-demo.vercel.app/tools/pdf/pdf-split): Split PDF files and extract pages.
+- [Merge PDF](https://privacy-first-demo.vercel.app/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
+- [Word Counter](https://privacy-first-demo.vercel.app/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.
+- [JSON Formatter](https://privacy-first-demo.vercel.app/tools/json/json-formatter): Beautify, minify, and validate JSON.
+- [Compress Image Size](https://privacy-first-demo.vercel.app/tools/image/compress-image-size): Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview..
+- [Image Cropper](https://privacy-first-demo.vercel.app/tools/image/image-cropper): Crop an image to any region or aspect ratio, right in your browser..
+- [EXIF Remover](https://privacy-first-demo.vercel.app/tools/image/exif-remover): Strip EXIF metadata (location, camera, date) from a photo..
+- [QR Code Generator](https://privacy-first-demo.vercel.app/tools/web/qr-code): Turn any text or URL into a downloadable QR code..
+- [Barcode Generator](https://privacy-first-demo.vercel.app/tools/web/barcode-generator): Generate 1D barcodes (Code128, EAN, UPC and more)..
+- [Password Generator](https://privacy-first-demo.vercel.app/tools/crypto/password-generator): Generate strong, random passwords with custom rules..
+- [UUID Generator](https://privacy-first-demo.vercel.app/tools/crypto/uuid-generator): Generate random UUIDs (v4) individually or in bulk..
+- [Protect PDF](https://privacy-first-demo.vercel.app/tools/pdf/protect-pdf): Add a password and encryption to keep a PDF private..
+- [Extract Images from PDF](https://privacy-first-demo.vercel.app/tools/pdf/extract-pdf-images): Pull the embedded images out of a PDF and download them..
+- [Trim Audio](https://privacy-first-demo.vercel.app/tools/audio/trim-audio): Cut an audio clip to a precise start and end point..
+- [Equalizer](https://privacy-first-demo.vercel.app/tools/audio/audio-equalizer): Shape the sound with a multi-band graphic equalizer..
+- [Reverse Audio](https://privacy-first-demo.vercel.app/tools/audio/reverse-audio): Play a track backwards and export the reversed result..
+- [Audio Mixer](https://privacy-first-demo.vercel.app/tools/audio/audio-mixer): Layer multiple audio tracks together into a single mix..
+- [Metronome](https://privacy-first-demo.vercel.app/tools/audio/metronome): A precise browser metronome with adjustable tempo and time signature..
+- [Change Volume](https://privacy-first-demo.vercel.app/tools/audio/change-audio-volume): Normalize, boost, or reduce an audio track\.
+- [Audio Joiner](https://privacy-first-demo.vercel.app/tools/audio/audio-joiner): Concatenate multiple audio files into one seamless track..
+- [Change GIF Speed](https://privacy-first-demo.vercel.app/tools/video/gif-speed): Speed up or slow down animated GIFs, from 0.25x to 4x..
 
-## Private Cloud Competitor Alternatives
-- [iLovePDF Alternative](https://privacyfirst.tools/alternatives/ilovepdf): Free, client-side PDF tools without uploading documents to remote cloud servers.
-- [Smallpdf Alternative](https://privacyfirst.tools/alternatives/smallpdf): Unlimited, private PDF compression and editing without 2-document daily limits.
-- [CloudConvert Alternative](https://privacyfirst.tools/alternatives/cloudconvert): Fast browser file conversion with zero queue wait times and no 25-file limit.
-- [TinyPNG Alternative](https://privacyfirst.tools/alternatives/tinypng): Unlimited local image compression supporting up to 50MB files without upload.
+## Output Limitations
+- PDF compression flattens each page into an image: selectable text, bookmarks and links are not preserved. The original is offered instead when compression makes the file larger.
+- PDF merge and split do not preserve document bookmarks.
 
-## Top High-Traffic Tools
-- [Image Resizer](https://privacyfirst.tools/tools/image/image-resizer): Resize dimensions by exact pixel, percentage, or social media presets.
-- [PDF Compressor](https://privacyfirst.tools/tools/pdf/pdf-compress): Compress PDF files client-side without cloud upload.
-- [PDF Merger](https://privacyfirst.tools/tools/pdf/pdf-merge): Combine multiple PDF documents locally into one file.
-- [PDF Splitter](https://privacyfirst.tools/tools/pdf/pdf-split): Extract specific pages or split PDF documents into multiple files.
-- [JPG to PNG](https://privacyfirst.tools/tools/image/jpg-to-png): Convert JPEG images to transparent PNG files in browser.
-- [PNG to WebP](https://privacyfirst.tools/tools/image/png-to-webp): Compress PNG graphics into modern WebP format for fast web loading.
-- [JSON Formatter](https://privacyfirst.tools/tools/json/json-formatter): Pretty print and validate JSON data without exposing sensitive API keys.
-- [JSON Comparison](https://privacyfirst.tools/tools/json/json-comparison): Side-by-side diffing of complex JSON structures.
-- [Word Counter](https://privacyfirst.tools/tools/text/word-counter): Real-time word, character, sentence, and reading time counter.
-- [Text Diff](https://privacyfirst.tools/tools/text/text-diff): Find differences between two blocks of text or code.
+## Licensing
+- Source notices and dependency licenses: https://privacy-first-demo.vercel.app/licenses

@@ -31,8 +31,8 @@ export const competitorsData: Record<string, CompetitorData> = {
     slug: 'ilovepdf',
     name: 'iLovePDF',
     category: 'PDF Tools',
-    tagline: 'The 100% Private, Client-Side Alternative to iLovePDF',
-    metaTitle: 'Free iLovePDF Alternative - 100% Private PDF Tools | No Cloud Upload',
+    tagline: 'The Private by Design, Client-Side Alternative to iLovePDF',
+    metaTitle: 'Free iLovePDF Alternative - Private by Design PDF Tools | No Cloud Upload',
     metaDescription:
       'Looking for a secure iLovePDF alternative? Merge, split, compress, and convert PDFs directly in your browser. Zero cloud uploads, no daily limits, free forever.',
     competitorPros: [
@@ -47,7 +47,7 @@ export const competitorsData: Record<string, CompetitorData> = {
       'Prohibited in security-conscious organizations, healthcare, and law firms',
     ],
     ourAdvantages: [
-      '100% Client-Side: Files processed in browser memory via WebAssembly/pdf-lib',
+      'Browser-Based: Files processed in browser memory via WebAssembly/pdf-lib',
       'Zero Cloud Uploads: Documents never touch any remote server',
       'No Daily Limits: Unlimited merges, splits, and compressions',
       'Completely Free: No paywalls, subscriptions, or hidden charges',
@@ -59,7 +59,7 @@ export const competitorsData: Record<string, CompetitorData> = {
       { feature: 'Daily Free File Limit', us: 'Unlimited', them: 'Limited free tasks/day' },
       { feature: 'Price', us: 'Free Forever ($0)', them: 'Freemium ($7-$10/mo for Pro)' },
       { feature: 'Account Required', us: false, them: 'Required for advanced features' },
-      { feature: 'Works Offline', us: true, them: false },
+      { feature: 'Browser-Based', us: true, them: false },
       { feature: 'GDPR / HIPAA Safe', us: true, them: 'Depends on corporate DPA' },
       { feature: 'Open Source Transparency', us: true, them: false },
     ],
@@ -91,12 +91,12 @@ export const competitorsData: Record<string, CompetitorData> = {
     ],
     faqs: [
       {
-        question: 'Why choose Privacy-First Toolbox over iLovePDF?',
+        question: 'Why choose Leyun Tools over iLovePDF?',
         answer:
-          'iLovePDF requires uploading your files to remote servers to convert or merge them. Privacy-First Toolbox executes all PDF operations inside your browser sandbox using WebAssembly and pdf-lib. Your documents never transit across the internet, making it compliant with strict privacy requirements.',
+          'iLovePDF requires uploading your files to remote servers to convert or merge them. Leyun Tools executes all PDF operations inside your browser sandbox using WebAssembly and pdf-lib. Your documents never transit across the internet, making it compliant with strict privacy requirements.',
       },
       {
-        question: 'Is Privacy-First Toolbox truly free without daily limits?',
+        question: 'Is Leyun Tools truly free without daily limits?',
         answer:
           'Yes. Because computations run locally on your device rather than on expensive cloud servers, we have no cloud server costs per conversion. This allows us to offer unlimited usage without paywalls or subscriptions.',
       },
@@ -114,7 +114,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     tagline: 'Unlimited, Free, and Private Smallpdf Alternative',
     metaTitle: 'Best Smallpdf Alternative - Free, Unlimited & Private | No File Upload',
     metaDescription:
-      'Tired of the Smallpdf 2-document daily limit? Privacy-First Toolbox offers unlimited PDF compression, conversion, and organization with zero server uploads.',
+      'Tired of the Smallpdf 2-document daily limit? Leyun Tools offers unlimited PDF compression, conversion, and organization with files not uploaded to our servers.',
     competitorPros: [
       'Polished user interface',
       'Electronic signature features',
@@ -129,7 +129,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     ourAdvantages: [
       'No 2-document limit: Process as many files as you need',
       'No credit card or subscription needed ($0 forever)',
-      '100% private: Files stay on your machine',
+      'private by design: Files stay on your machine',
       'Instant processing without cloud upload queue delays',
     ],
     comparisonRows: [
@@ -169,14 +169,14 @@ export const competitorsData: Record<string, CompetitorData> = {
     ],
     faqs: [
       {
-        question: 'How does Privacy-First Toolbox compare to Smallpdf free tier?',
+        question: 'How does Leyun Tools compare to Smallpdf free tier?',
         answer:
-          'Smallpdf restricts free visitors to 2 documents per 24-hour cycle before demanding a $12/month upgrade. Privacy-First Toolbox imposes zero daily limits, zero watermarks, and never asks for payment.',
+          'Smallpdf restricts free visitors to 2 documents per 24-hour cycle before demanding a $12/month upgrade. Leyun Tools imposes zero daily limits, zero watermarks, and never asks for payment.',
       },
       {
         question: 'How can you offer this for free when Smallpdf charges $12/month?',
         answer:
-          'Smallpdf maintains massive server farms to process and store files in the cloud. Privacy-First Toolbox uses modern browser technologies (WebAssembly and Web Workers) to process documents on your own hardware, eliminating server infrastructure overhead.',
+          'Smallpdf maintains massive server farms to process and store files in the cloud. Leyun Tools uses modern browser technologies (WebAssembly and Web Workers) to process documents on your own hardware, eliminating server infrastructure overhead.',
       },
     ],
   },
@@ -187,7 +187,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     tagline: 'Instant Browser-Based Alternative to CloudConvert',
     metaTitle: 'CloudConvert Alternative - Fast Browser File Converter | No 25-File Limit',
     metaDescription:
-      'Fast, private CloudConvert alternative. Convert images, PDFs, and data formats directly in your browser. No 25-conversion daily limit, no wait queues, 100% private.',
+      'Fast, private CloudConvert alternative. Convert images, PDFs, and data formats directly in your browser. No 25-conversion daily limit, no wait queues, private by design.',
     competitorPros: [
       'Huge range of niche format converters',
       'API access for developers',
@@ -202,7 +202,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     ourAdvantages: [
       'Zero queue times: Processing begins instantaneously in browser',
       'No 25-file quota: Convert unlimited files',
-      'Guaranteed confidentiality: Files never leave your local device',
+      'Guaranteed confidentiality: Your files are processed in your browser and are not uploaded to our servers.',
       'Supports all major Web, Image, and PDF formats',
     ],
     comparisonRows: [
@@ -211,7 +211,7 @@ export const competitorsData: Record<string, CompetitorData> = {
       { feature: 'Data Privacy', us: '100% Local (No Upload)', them: 'Uploaded to cloud servers' },
       { feature: 'Cost', us: '100% Free', them: 'Paid packages ($9+)' },
       { feature: 'Account Required', us: false, them: 'Required after free quota' },
-      { feature: 'Works Offline', us: true, them: false },
+      { feature: 'Browser-Based', us: true, them: false },
     ],
     recommendedTools: [
       {
@@ -241,9 +241,9 @@ export const competitorsData: Record<string, CompetitorData> = {
     ],
     faqs: [
       {
-        question: 'Why switch from CloudConvert to Privacy-First Toolbox?',
+        question: 'Why switch from CloudConvert to Leyun Tools?',
         answer:
-          'CloudConvert forces users into wait queues and caps free daily usage at 25 credits. If you are converting images, PDFs, or code formats, Privacy-First Toolbox executes everything instantly on your machine with zero queues and zero file quotas.',
+          'CloudConvert forces users into wait queues and caps free daily usage at 25 credits. If you are converting images, PDFs, or code formats, Leyun Tools executes everything instantly on your machine with zero queues and zero file quotas.',
       },
       {
         question: 'Does local conversion reduce image quality compared to CloudConvert?',
@@ -259,7 +259,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     tagline: 'Unlimited Image Compression Without Server Uploads',
     metaTitle: 'TinyPNG Alternative - Unlimited Image Compression | No Server Upload',
     metaDescription:
-      'Compress images without uploading to TinyPNG servers. Unlimited batch compression, adjustable quality, support for WebP, PNG, and JPG. 100% private.',
+      'Compress images without uploading to TinyPNG servers. Unlimited batch compression, adjustable quality, support for WebP, PNG, and JPG. private by design.',
     competitorPros: [
       'Pioneer in lossy PNG quantization',
       'Photoshop and WordPress plugins',
@@ -274,7 +274,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     ourAdvantages: [
       'Up to 50MB file size support',
       'No 20-image batch cap',
-      'Files never leave your local device',
+      'Your files are processed in your browser and are not uploaded to our servers.',
       'Full control over compression quality and target formats (JPG, PNG, WebP)',
     ],
     comparisonRows: [
@@ -283,7 +283,7 @@ export const competitorsData: Record<string, CompetitorData> = {
       { feature: 'Privacy & Security', us: '100% In-Browser', them: 'Uploaded to cloud' },
       { feature: 'Format Support', us: 'JPG, PNG, WebP, SVG, BMP', them: 'PNG, WebP, JPG' },
       { feature: 'Adjustable Quality', us: true, them: false },
-      { feature: 'Works Offline', us: true, them: false },
+      { feature: 'Browser-Based', us: true, them: false },
     ],
     recommendedTools: [
       {
@@ -309,12 +309,12 @@ export const competitorsData: Record<string, CompetitorData> = {
       {
         question: 'How is this different from TinyPNG?',
         answer:
-          'TinyPNG uploads your photos to external servers to execute compression algorithms. Privacy-First Toolbox executes image compression directly in your browser using HTML5 Canvas and WebAssembly. Your photos never leave your device.',
+          'TinyPNG uploads your photos to external servers to execute compression algorithms. Leyun Tools executes image compression directly in your browser using HTML5 Canvas and WebAssembly. Your photos are processed in your browser and are not uploaded to our servers.',
       },
       {
         question: 'Can I compress files larger than 5MB?',
         answer:
-          'Yes. Unlike TinyPNG which cuts off free users at 5MB, Privacy-First Toolbox allows up to 50MB per file because there are no server bandwidth constraints.',
+          'Yes. Unlike TinyPNG which cuts off free users at 5MB, Leyun Tools allows up to 50MB per file because there are no server bandwidth constraints.',
       },
     ],
   },
