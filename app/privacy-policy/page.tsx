@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>10. Open Source Licenses</h2>
             <p>
-              This site is built on open source software, including libraries distributed under the MIT License and the GPL-licensed FFmpeg WebAssembly core when video tools are enabled. The notices and license texts are published at <a href="/licenses">/licenses</a>.
+              This site is built on open source software. The packages included in this build, their versions and their license texts are published at <a href="/licenses">/licenses</a>. No copyleft-licensed package is part of the current build.
             </p>
 
             <h2>11. Changes to This Policy</h2>
