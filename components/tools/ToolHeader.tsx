@@ -129,7 +129,7 @@ export function ToolHeader({
           <div className="flex flex-wrap items-center gap-2 sm:gap-3 pt-2">
             <Badge variant="secondary" className="gap-1.5 py-1.5 px-3 text-xs">
               <Shield className="h-3.5 w-3.5 text-green-600 dark:text-green-400" />
-              <span>100% Private (In-Browser)</span>
+              <span>Private by Design (In-Browser)</span>
             </Badge>
             <Badge variant="secondary" className="gap-1.5 py-1.5 px-3 text-xs">
               <Zap className="h-3.5 w-3.5 text-yellow-600 dark:text-yellow-400" />
@@ -143,7 +143,7 @@ export function ToolHeader({
 
           {/* AI SEO Extractable Definition Block */}
           <div className="rounded-lg border bg-muted/40 p-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            <span className="font-semibold text-foreground">{title}</span> by Privacy-First Toolbox is a 100% free, client-side browser utility. It processes your files locally on your computer or smartphone using HTML5 and Web Workers—zero bytes of your files or data are ever uploaded to any external server.
+            <span className="font-semibold text-foreground">{title}</span> by Leyun Tools is a free, client-side browser utility. It processes your files locally on your computer or smartphone using HTML5 and Web Workers—zero bytes of your files or data are ever uploaded to any external server.
           </div>
         </div>
       </div>

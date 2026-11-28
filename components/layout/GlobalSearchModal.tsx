@@ -2,7 +2,6 @@
 
 import * as React from 'react';
 import { useRouter } from 'next/navigation';
-import posthog from 'posthog-js';
 import {
   CommandDialog,
   CommandEmpty,
@@ -40,15 +39,6 @@ export function GlobalSearchModal({ open, onOpenChange }: GlobalSearchModalProps
 
   const handleSelect = React.useCallback(
     (url: string) => {
-      if (process.env.NEXT_PUBLIC_POSTHOG_PROJECT_TOKEN && process.env.NEXT_PUBLIC_POSTHOG_HOST) {
-        const destinationType = url.startsWith('/alternatives/') ? 'alternative' : 'tool';
-        posthog.capture('tool_search_result_selected', {
-          destination_type: destinationType,
-        });
-        posthog.logger.info('tool_search_result_selected', {
-          destination_type: destinationType,
-        });
-      }
       onOpenChange(false);
       router.push(url);
     },
@@ -73,30 +63,6 @@ export function GlobalSearchModal({ open, onOpenChange }: GlobalSearchModalProps
           </div>
         </CommandEmpty>
 
-        {/* Competitor Comparisons */}
-        <CommandGroup heading="Free Private Alternatives">
-          {Object.values(competitorsData).map((comp) => (
-            <CommandItem
-              key={comp.slug}
-              value={`${comp.name} alternative compare vs cloud`}
-              onSelect={() => handleSelect(`/alternatives/${comp.slug}`)}
-              className="flex items-center justify-between py-2.5 px-3 cursor-pointer"
-            >
-              <div className="flex items-center gap-2.5">
-                <div className="p-1.5 rounded-md bg-primary/10 text-primary">
-                  <Sparkles className="h-4 w-4" />
-                </div>
-                <div className="flex flex-col">
-                  <span className="font-medium text-sm">{comp.name} Alternative</span>
-                  <span className="text-xs text-muted-foreground line-clamp-1">{comp.tagline}</span>
-                </div>
-              </div>
-              <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
-            </CommandItem>
-          ))}
-        </CommandGroup>
-
-        <CommandSeparator />
 
         {/* Group by tool category */}
         {toolCategories.map((cat) => {

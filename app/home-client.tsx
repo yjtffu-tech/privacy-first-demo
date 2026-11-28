@@ -27,7 +27,6 @@ import {
   CheckCircle2,
   ArrowUpRight,
 } from 'lucide-react';
-import { ProductHuntBadge } from '@/components/ui/product-hunt-badge';
 
 // ============================================
 // Types
@@ -75,16 +74,16 @@ const availableOutputFormats = Array.from(new Set(
 
 const stats = [
   { value: `${toolsConfig.length}+`, label: 'Free Tools', icon: Sparkles },
-  { value: '100%', label: 'Private', icon: Lock },
-  { value: '0', label: 'Uploads', icon: Shield },
-  { value: 'Instant', label: 'Processing', icon: Clock },
+  { value: 'Browser', label: 'Processing', icon: Lock },
+  { value: 'No', label: 'File Uploads', icon: Shield },
+  { value: 'Instant', label: 'Results', icon: Clock },
 ];
 
 const features = [
   {
     icon: Shield,
-    title: '100% Private',
-    description: 'Your files never leave your device. All processing happens in your browser.',
+    title: 'Private by Design',
+    description: 'Your files are processed in your browser and are not uploaded to our servers.',
   },
   {
     icon: Zap,
@@ -93,13 +92,13 @@ const features = [
   },
   {
     icon: Globe,
-    title: 'Works Offline',
-    description: 'Use tools without internet once loaded. Perfect for sensitive files.',
+    title: 'Browser-Based',
+    description: 'Open a tool, add a file, and download the result — no installation required.',
   },
   {
     icon: Lock,
     title: 'No Registration',
-    description: 'No accounts, no email, no tracking. Just tools that work.',
+    description: 'No accounts, no email. Your files are processed in your browser and are not uploaded to our servers.',
   },
 ];
 
@@ -151,39 +150,21 @@ function HeroSection() {
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-sm mb-6">
             <Shield className="h-4 w-4 text-green-400" />
-            <span>100% Browser-Based • No Upload Required</span>
-          </div>
-
-          {/* Product Hunt Launch Badge - Premium Styling */}
-          <div className="mb-8 flex flex-col items-center gap-3">
-            <div className="relative group">
-              {/* Animated glow effect */}
-              <div className="absolute -inset-2 bg-gradient-to-r from-orange-500 via-red-500 to-pink-500 rounded-xl blur-lg opacity-40 group-hover:opacity-60 transition-opacity duration-500 animate-pulse" />
-
-              {/* Badge container with glassmorphism */}
-              <div className="relative flex flex-col items-center gap-2 rounded-xl bg-white/10 backdrop-blur-md px-6 py-4 border border-white/20 shadow-2xl">
-                <div className="flex items-center gap-2 text-sm font-medium text-orange-300">
-                  <Sparkles className="h-4 w-4 animate-pulse" />
-                  <span>We&apos;re Live on Product Hunt!</span>
-                  <Sparkles className="h-4 w-4 animate-pulse" />
-                </div>
-                <ProductHuntBadge size="medium" />
-              </div>
-            </div>
+            <span>Browser-Based File Tools • No Account Required</span>
           </div>
 
           {/* Main Heading - SEO Optimized */}
           <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
             Free Online Tools
             <span className="block mt-2 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
-              That Never Upload Your Files
+              That Process Files in Your Browser
             </span>
           </h1>
 
           {/* Subheading */}
           <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300 sm:text-xl">
-            <strong className="text-white">Privacy-First Toolbox</strong> - process your files entirely in your browser.
-            Your data never leaves your device. No registration required.
+            <strong className="text-white">Leyun Tools</strong> - browser-based file tools.
+            Your files are processed in your browser and are not uploaded to our servers. No registration required.
           </p>
 
           {/* CTA Buttons */}
@@ -418,7 +399,7 @@ function ToolCard({ tool }: { tool: Tool }) {
 
           {/* CTA */}
           <div className="mt-4 pt-4 border-t flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">100% Client-Side</span>
+            <span className="text-muted-foreground">Runs in Your Browser</span>
             <span className="flex items-center gap-1 font-medium text-purple-600 dark:text-purple-400 group-hover:gap-2 transition-all">
               Open Tool
               <ArrowUpRight className="h-3.5 w-3.5" />
@@ -489,19 +470,19 @@ function FAQSection() {
     },
     {
       question: 'Is my data safe?',
-      answer: 'Absolutely. Your files are processed entirely in your browser using JavaScript. Nothing is ever uploaded to any server.',
+      answer: 'Your files are processed in your browser and are not uploaded to our servers.',
     },
     {
       question: 'Do I need to create an account?',
-      answer: 'No account required. No email, no registration, no tracking. Just open a tool and start using it.',
+      answer: 'No account required. No email, no registration. Just open a tool and start using it.',
     },
     {
       question: 'How does browser-based processing work?',
-      answer: 'We use modern Web Workers and Canvas APIs to process files directly in your browser. This means your files never leave your device.',
+      answer: 'We use browser APIs such as Web Workers and Canvas to process files locally in your browser.',
     },
     {
-      question: 'Can I use these tools offline?',
-      answer: 'Yes! Once loaded, tools work without an internet connection. Perfect for sensitive documents.',
+      question: 'Do the tools work without an internet connection?',
+      answer: 'The page needs an internet connection to load. Once loaded, file processing runs locally in your browser.',
     },
     {
       question: 'What browsers are supported?',
@@ -515,7 +496,7 @@ function FAQSection() {
         <div className="text-center mb-12">
           <h2 className="text-3xl font-bold sm:text-4xl">Frequently Asked Questions</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Everything you need to know about our privacy-first tools.
+            Everything you need to know about our browser-based tools.
           </p>
         </div>
 

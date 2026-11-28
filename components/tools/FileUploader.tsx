@@ -192,7 +192,7 @@ export function FileUploader({
           <div className="flex flex-col sm:flex-row items-center justify-center gap-3 pt-3 text-xs text-muted-foreground border-t border-border/40 max-w-md mx-auto">
             <div className="inline-flex items-center gap-1.5 text-green-600 dark:text-green-400 font-medium">
               <Shield className="h-3.5 w-3.5" />
-              <span>Never leaves your device</span>
+              <span>Processed in Your Browser</span>
             </div>
             <span className="hidden sm:inline text-muted-foreground/40">•</span>
             <div className="inline-flex items-center gap-1">

@@ -10,17 +10,18 @@ import {
     Users,
     Target,
     ArrowRight,
-    Github
+    Github,
+    Scale
 } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { toolsConfig } from '@/lib/tools-config';
 
 export const metadata: Metadata = {
     title: 'About Us',
-    description: 'Learn about Privacy-First Toolbox - our mission to provide free, privacy-respecting online tools that process your files entirely in your browser.',
+    description: 'Learn about Leyun Tools - our mission to provide free, privacy-respecting online tools that process your files entirely in your browser.',
     openGraph: {
-        title: 'About Us | Privacy-First Toolbox',
-        description: 'Learn about Privacy-First Toolbox - our mission to provide free, privacy-respecting online tools.',
+        title: 'About Us | Leyun Tools',
+        description: 'Learn about Leyun Tools - our mission to provide free, privacy-respecting online tools.',
     },
 };
 
@@ -28,7 +29,7 @@ const values = [
     {
         icon: Lock,
         title: 'Privacy First',
-        description: 'Your files never leave your device. All processing happens in your browser.',
+        description: 'Your files are processed in your browser and are not uploaded to our servers. All processing happens in your browser.',
         color: 'from-green-500 to-emerald-600',
     },
     {
@@ -72,12 +73,12 @@ export default function AboutPage() {
                     </div>
 
                     <h1 className="text-4xl font-bold tracking-tight sm:text-6xl bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
-                        About Privacy-First Toolbox
+                        About Leyun Tools
                     </h1>
 
                     <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
                         We believe you shouldn&apos;t have to sacrifice your privacy to use simple online tools.
-                        That&apos;s why we built a platform where your files never leave your device.
+                        That&apos;s why we built a platform where your files are processed in your browser and are not uploaded to our servers.
                     </p>
                 </div>
             </section>
@@ -99,7 +100,7 @@ export default function AboutPage() {
                                 realizing those files might be stored, analyzed, or even sold. We wanted to change that.
                             </p>
                             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                                Privacy-First Toolbox was created to prove that powerful online tools don&apos;t need
+                                Leyun Tools was created to prove that powerful online tools don&apos;t need
                                 access to your data. Using modern browser technologies like Web Workers, Canvas API,
                                 and WebAssembly, we process everything locally on your device.
                             </p>
@@ -111,14 +112,10 @@ export default function AboutPage() {
                                     </Link>
                                 </Button>
                                 <Button variant="outline" asChild>
-                                    <a
-                                        href="https://github.com/varundeva/privacy-first"
-                                        target="_blank"
-                                        rel="noopener noreferrer"
-                                    >
+                                    <Link href="/licenses">
                                         <Github className="mr-2 h-4 w-4" />
-                                        View on GitHub
-                                    </a>
+                                        View Licenses
+                                    </Link>
                                 </Button>
                             </div>
                         </div>
@@ -173,7 +170,7 @@ export default function AboutPage() {
                     <div className="text-center mb-12">
                         <h2 className="text-3xl font-bold sm:text-4xl">How It Works</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            A technical look at how we keep your files 100% private.
+                            A technical look at how we keep your files private by design.
                         </p>
                     </div>
 
@@ -220,31 +217,27 @@ export default function AboutPage() {
                 </div>
             </section>
 
-            {/* Open Source Section */}
+            {/* Licensing Section */}
             <section className="py-16 sm:py-24">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
                     <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gray-900 dark:bg-gray-100 mb-6">
-                        <Github className="h-8 w-8 text-white dark:text-gray-900" />
+                        <Scale className="h-8 w-8 text-white dark:text-gray-900" />
                     </div>
 
-                    <h2 className="text-3xl font-bold sm:text-4xl">Open Source & Transparent</h2>
+                    <h2 className="text-3xl font-bold sm:text-4xl">Licensing & Transparency</h2>
 
                     <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-                        Don&apos;t just trust us — verify it yourself. Our entire codebase is open source,
-                        allowing security researchers, developers, and curious users to audit exactly how
-                        our tools work.
+                        Leyun Tools is built on open source software. You can review the project
+                        licenses and third-party notices that apply to the tools and dependencies
+                        used here.
                     </p>
 
                     <div className="mt-8">
                         <Button size="lg" variant="outline" asChild>
-                            <a
-                                href="https://github.com/varundeva/privacy-first"
-                                target="_blank"
-                                rel="noopener noreferrer"
-                            >
-                                <Github className="mr-2 h-5 w-5" />
-                                Explore the Code
-                            </a>
+                            <Link href="/licenses">
+                                <Scale className="mr-2 h-5 w-5" />
+                                View Licenses & Notices
+                            </Link>
                         </Button>
                     </div>
                 </div>
@@ -255,7 +248,7 @@ export default function AboutPage() {
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
                     <Globe className="h-12 w-12 text-white/80 mx-auto mb-6" />
                     <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                        Ready to Try Privacy-First Tools?
+                        Ready to Try Leyun Tools?
                     </h2>
                     <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
                         Convert images, manipulate PDFs, and more — all without sacrificing your privacy.

@@ -1,9 +1,11 @@
 import { Suspense } from 'react';
 import type { Metadata } from 'next';
 import { toolsConfig } from '@/lib/tools-config';
+import { SITE_NAME, SITE_URL, SHOULD_NOINDEX } from '@/lib/site-config';
 import { HomeClient } from './home-client';
 
-const BASE_URL = process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools';
+const TITLE = `Free Online Tools — Files Not Uploaded | ${SITE_NAME}`
+const DESCRIPTION = `Free browser-based tools for images, PDFs, text and more. Your files are processed in your browser and are not uploaded to our servers.`
 
 function Loading() {
   return (
@@ -13,101 +15,82 @@ function Loading() {
   );
 }
 
-// SEO Metadata for Homepage
 export const metadata: Metadata = {
-  title: `Free Online Converter Tools (${toolsConfig.length}+) - No Upload, 100% Private | Privacy-First`,
-  description: `Free online converter: ${toolsConfig.length}+ private tools for images, PDF, JSON & more. No upload—100% private, browser-only processing. Edit, compress, format instantly, data stays on your device.`,
+  title: TITLE,
+  description: DESCRIPTION,
   keywords: [
-    'free online converter', 'image converter', 'pdf compressor online', 'json formatter', 'jpg to png', 'png to jpg',
-    'webp converter', 'privacy tools', 'no upload tools', 'browser tools', 'pdf to jpg', 'word counter online'
+    'free online tools', 'image converter', 'pdf compressor online', 'json formatter', 'jpg to png', 'png to jpg',
+    'webp converter', 'browser-based tools', 'no upload tools', 'pdf to jpg', 'word counter online',
   ].join(', '),
-
   openGraph: {
-    title: `Free Online Converter Tools (${toolsConfig.length}+) - No Upload, 100% Private | Privacy-First`,
-    description: `Free online converter: ${toolsConfig.length}+ private tools for images, PDF, JSON & more. No upload—100% private, browser-only processing. Edit, compress, format instantly, data stays on your device.`,
+    title: TITLE,
+    description: DESCRIPTION,
     type: 'website',
-    url: BASE_URL,
-    siteName: 'Privacy-First Toolbox',
+    url: SITE_URL,
+    siteName: SITE_NAME,
     locale: 'en_US',
     images: [
       {
-        url: `${BASE_URL}/api/og?home=true&title=${encodeURIComponent(`Privacy-First Toolbox (${toolsConfig.length}+ Tools)`)}&description=${encodeURIComponent('Free online tools that never upload your files. 100% browser-based.')}`,
+        url: `${SITE_URL}/api/og?home=true&title=${encodeURIComponent(`${SITE_NAME} (${toolsConfig.length}+ Tools)`)}&description=${encodeURIComponent(DESCRIPTION)}`,
         width: 1200,
         height: 630,
-        alt: 'Privacy-First Toolbox',
+        alt: SITE_NAME,
       },
     ],
   },
-
   twitter: {
     card: 'summary_large_image',
-    title: `Free Online Converter Tools (${toolsConfig.length}+) - No Upload, 100% Private | Privacy-First`,
-    description: `Free online converter: ${toolsConfig.length}+ private tools for images, PDF, JSON & more. No upload—100% private, browser-only processing. Edit, compress, format instantly, data stays on your device.`,
-    images: [`${BASE_URL}/api/og?home=true&title=${encodeURIComponent(`Privacy-First Toolbox (${toolsConfig.length}+ Tools)`)}&description=${encodeURIComponent('Free online tools that never upload your files. 100% browser-based.')}`],
+    title: TITLE,
+    description: DESCRIPTION,
+    images: [`${SITE_URL}/api/og?home=true&title=${encodeURIComponent(`${SITE_NAME} (${toolsConfig.length}+ Tools)`)}&description=${encodeURIComponent(DESCRIPTION)}`],
   },
-
-  // TEMPORARY noindex during migration preview. Restore before production launch.
-  robots: {
-    index: false,
-    follow: false,
-    googleBot: {
-      index: false,
-      follow: false,
-      'max-video-preview': -1,
-      'max-image-preview': 'large',
-      'max-snippet': -1,
-    },
-  },
-
-  alternates: {
-    canonical: BASE_URL,
-  },
+  robots: SHOULD_NOINDEX
+    ? { index: false, follow: false }
+    : { index: true, follow: true },
+  alternates: { canonical: SITE_URL },
 };
 
-// JSON-LD Structured Data for Homepage
 function generateStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: 'Free Online Converter Tools - No Upload, 100% Private | Privacy-First',
-    description: `Free online converter: ${toolsConfig.length}+ private tools for images, PDF, JSON & more. No upload—100% private, browser-only processing. Edit, compress, format instantly, data stays on your device.`,
-    url: BASE_URL,
+    name: TITLE,
+    description: DESCRIPTION,
+    url: SITE_URL,
     potentialAction: {
       '@type': 'SearchAction',
       target: {
         '@type': 'EntryPoint',
-        urlTemplate: `${BASE_URL}/?q={search_term_string}`,
+        urlTemplate: `${SITE_URL}/?q={search_term_string}`,
       },
       'query-input': 'required name=search_term_string',
     },
     publisher: {
       '@type': 'Organization',
-      name: 'Privacy-First Toolbox',
+      name: SITE_NAME,
       logo: {
         '@type': 'ImageObject',
-        url: `${BASE_URL}/logo.png`,
+        url: `${SITE_URL}/logo.png`,
       },
     },
   };
 }
 
-// Organization Schema
 function generateOrganizationSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'Organization',
-    name: 'Privacy-First Toolbox',
-    description: 'Free online tools with privacy-first approach',
-    url: BASE_URL,
+    name: SITE_NAME,
+    description: 'Free browser-based online tools',
+    url: SITE_URL,
   };
 }
 
-// Software Application Collection Schema
 function generateSoftwareSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'SoftwareApplication',
-    name: 'Privacy-First Toolbox',
+    name: SITE_NAME,
     applicationCategory: 'UtilityApplication',
     operatingSystem: 'Any (Browser-based)',
     offers: {
@@ -117,33 +100,27 @@ function generateSoftwareSchema() {
     },
     featureList: [
       'Image format conversion',
-      '100% browser-based processing',
-      'No file uploads',
-      'Works offline',
+      'Browser-based file processing',
+      'Files are not uploaded to our servers',
       'No registration required',
     ],
   };
 }
 
 export default function Home() {
-  const websiteSchema = generateStructuredData();
-  const organizationSchema = generateOrganizationSchema();
-  const softwareSchema = generateSoftwareSchema();
-
   return (
     <>
-      {/* JSON-LD Structured Data */}
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(websiteSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateStructuredData()) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(organizationSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateOrganizationSchema()) }}
       />
       <script
         type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(softwareSchema) }}
+        dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSoftwareSchema()) }}
       />
 
       <Suspense fallback={<Loading />}>

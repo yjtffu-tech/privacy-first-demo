@@ -1,9 +1,9 @@
 'use client';
 
 import Link from 'next/link';
-import { Shield, Heart, Github, ExternalLink } from 'lucide-react';
+import { Shield, Heart } from 'lucide-react';
 import { toolsConfig } from '@/lib/tools-config';
-import { ProductHuntBadge } from '@/components/ui/product-hunt-badge';
+import { SITE_NAME } from '@/lib/site-config';
 
 // Most viral/popular tools based on search volume
 const viralTools = [
@@ -74,48 +74,20 @@ export function Footer() {
               <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-blue-600">
                 <Shield className="h-6 w-6 text-white" />
               </div>
-              <div>
-                <span className="text-xl font-bold">Privacy-First</span>
-                <span className="text-xl font-light text-muted-foreground ml-1">Toolbox</span>
-              </div>
+              <span className="text-xl font-bold">{SITE_NAME}</span>
             </Link>
             <p className="mt-4 text-sm text-muted-foreground max-w-md">
-              Free online tools that process your files entirely in your browser.
-              Your data never leaves your device. No uploads, no tracking, no accounts required.
+              Free browser-based tools. Your files are processed in your browser and are not uploaded to our servers. No accounts required.
             </p>
 
             {/* Trust Badges */}
             <div className="mt-6 flex flex-wrap gap-3">
               <div className="flex items-center gap-2 rounded-full bg-green-100 dark:bg-green-900/30 px-3 py-1 text-xs text-green-700 dark:text-green-400">
                 <Shield className="h-3 w-3" />
-                100% Private
+                Private by Design
               </div>
               <div className="flex items-center gap-2 rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1 text-xs text-blue-700 dark:text-blue-400">
                 <span className="font-medium">{toolsConfig.length}+</span> Free Tools
-              </div>
-            </div>
-
-            {/* GitHub Link */}
-            <a
-              href="https://github.com/varundeva/privacy-first"
-              target="_blank"
-              rel="noopener noreferrer"
-              className="mt-6 inline-flex items-center gap-2 text-sm text-muted-foreground hover:text-foreground transition-colors"
-            >
-              <Github className="h-4 w-4" />
-              Open Source on GitHub
-              <ExternalLink className="h-3 w-3" />
-            </a>
-
-            {/* Product Hunt Badge */}
-            <div className="mt-6">
-              <p className="text-xs text-muted-foreground mb-2">Featured on</p>
-              <div className="relative group inline-block">
-                {/* Subtle glow on hover */}
-                <div className="absolute -inset-1 bg-gradient-to-r from-orange-500/20 to-red-500/20 rounded-lg blur opacity-0 group-hover:opacity-100 transition-opacity duration-300" />
-                <div className="relative">
-                  <ProductHuntBadge size="small" />
-                </div>
               </div>
             </div>
           </div>
@@ -236,26 +208,14 @@ export function Footer() {
           </div>
         </div>
 
-        {/* Competitor Alternatives Section */}
-        <div className="mt-8 pt-6 border-t border-border/40">
-          <h3 className="text-sm font-semibold text-center mb-4">Private Cloud Alternatives</h3>
-          <div className="flex flex-wrap justify-center gap-2">
-            <Link href="/alternatives" className="px-3 py-1 text-xs rounded-full bg-primary/10 text-primary font-medium hover:bg-primary/20 transition-colors">All Comparisons</Link>
-            <Link href="/alternatives/ilovepdf" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">iLovePDF Alternative</Link>
-            <Link href="/alternatives/smallpdf" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Smallpdf Alternative</Link>
-            <Link href="/alternatives/cloudconvert" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">CloudConvert Alternative</Link>
-            <Link href="/alternatives/tinypng" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">TinyPNG Alternative</Link>
-          </div>
-        </div>
-
         {/* SEO Content Section */}
         <div className="mt-12 pt-8 border-t">
           <div className="grid gap-6 md:grid-cols-3">
             <div>
               <h4 className="font-semibold text-sm">Why Browser-Based?</h4>
               <p className="mt-2 text-xs text-muted-foreground">
-                Our tools use modern Web Workers and Canvas APIs to process files directly in your browser.
-                This means your sensitive images and documents never leave your device, ensuring complete privacy.
+                Many tools use Web Workers and Canvas APIs to process files in your browser.
+                File processing does not upload your images or documents to our servers.
               </p>
             </div>
             <div>
@@ -266,10 +226,9 @@ export function Footer() {
               </p>
             </div>
             <div>
-              <h4 className="font-semibold text-sm">Works Offline</h4>
+              <h4 className="font-semibold text-sm">Browser-Based</h4>
               <p className="mt-2 text-xs text-muted-foreground">
-                Once loaded, our tools work without an internet connection.
-                Perfect for handling sensitive documents or working in areas with limited connectivity.
+                The page needs an internet connection to load. After loading, file processing runs locally in your browser.
               </p>
             </div>
           </div>
@@ -281,7 +240,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} Privacy-First Toolbox. All rights reserved.
+              © {new Date().getFullYear()} Leyun Tools. All rights reserved.
             </p>
 
             {/* Legal Links */}

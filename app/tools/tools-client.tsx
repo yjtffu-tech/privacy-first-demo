@@ -583,7 +583,7 @@ export function ToolsClient() {
             <PageHeader />
             <div className="flex items-center gap-2">
               <Shield className="h-5 w-5 text-green-600" />
-              <span className="text-sm text-muted-foreground">100% Private</span>
+              <span className="text-sm text-muted-foreground">Private by Design</span>
             </div>
           </div>
         </div>

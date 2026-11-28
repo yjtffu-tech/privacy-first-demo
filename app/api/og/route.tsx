@@ -18,8 +18,8 @@ export async function GET(req: NextRequest) {
         const { searchParams } = new URL(req.url)
 
         // Dynamic params
-        const title = searchParams.get('title') || 'Privacy-First Toolbox'
-        const description = searchParams.get('description') || 'Free online tools that never upload your files.'
+        const title = searchParams.get('title') || 'Leyun Tools'
+        const description = searchParams.get('description') || 'Free online tools that not upload your files.'
         const category = searchParams.get('category') || 'web'
         const categoryLabel = searchParams.get('categoryLabel') || ''
         const isHome = searchParams.get('home') === 'true'
@@ -82,10 +82,10 @@ export async function GET(req: NextRequest) {
                             </svg>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
-                            <span style={{ fontSize: '32px', fontWeight: 'bold', letterSpacing: '-0.025em' }}>Privacy-First<span style={{ color: '#94a3b8', fontWeight: '300', marginLeft: '6px' }}>Toolbox</span></span>
+                            <span style={{ fontSize: '32px', fontWeight: 'bold', letterSpacing: '-0.025em' }}>Leyun Tools</span>
                             <div style={{ display: 'flex', alignItems: 'center', marginTop: '2px' }}>
                                 <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', marginRight: '8px' }} />
-                                <span style={{ fontSize: '18px', color: '#94a3b8', fontWeight: '500' }}>100% Browser-Based • Secure</span>
+                                <span style={{ fontSize: '18px', color: '#94a3b8', fontWeight: '500' }}>Browser-Based • Secure</span>
                             </div>
                         </div>
                     </div>

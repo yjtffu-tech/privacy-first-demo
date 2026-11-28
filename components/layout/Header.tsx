@@ -38,7 +38,6 @@ import { GlobalSearchModal } from './GlobalSearchModal';
 const primaryNav = [
   { name: 'Home', href: '/', icon: Home },
   { name: 'All Tools', href: '/tools', icon: Wrench },
-  { name: 'Alternatives', href: '/alternatives', icon: Sparkles },
 ];
 
 const secondaryNav = [
@@ -90,8 +89,7 @@ export function Header() {
               <Shield className="h-5 w-5 text-white" />
             </div>
             <div>
-              <span className="text-base sm:text-lg font-bold">Privacy-First</span>
-              <span className="text-base sm:text-lg font-light text-muted-foreground ml-1">Toolbox</span>
+              <span className="text-base sm:text-lg font-bold">Leyun Tools</span>
             </div>
           </Link>
 
@@ -194,14 +192,6 @@ export function Header() {
             {/* Theme Toggle */}
             <ThemeToggle />
 
-            {/* GitHub Link */}
-            <Button variant="ghost" size="icon" className="hidden sm:flex h-9 w-9" asChild>
-              <a href="https://github.com/varundeva/privacy-first" target="_blank" rel="noopener noreferrer">
-                <Github className="h-4 w-4" />
-                <span className="sr-only">GitHub</span>
-              </a>
-            </Button>
-
             {/* Mobile Menu */}
             <Sheet open={mobileMenuOpen} onOpenChange={setMobileMenuOpen}>
               <SheetTrigger asChild>
@@ -218,7 +208,7 @@ export function Header() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-blue-600">
                       <Shield className="h-5 w-5 text-white" />
                     </div>
-                    <span className="text-lg font-bold">Privacy-First Toolbox</span>
+                    <span className="text-lg font-bold">Leyun Tools</span>
                   </Link>
 
                   {/* Search in Mobile Drawer */}
@@ -317,7 +307,7 @@ export function Header() {
                   <div className="mt-auto rounded-lg bg-muted p-4">
                     <div className="flex items-center gap-2 text-sm">
                       <Shield className="h-4 w-4 text-green-600" />
-                      <span className="font-medium">100% Private</span>
+                      <span className="font-medium">Private by Design</span>
                     </div>
                     <p className="mt-1 text-xs text-muted-foreground">
                       All tools process files in your browser. Nothing is uploaded to any server.

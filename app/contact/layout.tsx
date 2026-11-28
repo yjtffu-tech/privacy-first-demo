@@ -2,10 +2,10 @@ import type { Metadata } from 'next';
 
 export const metadata: Metadata = {
     title: 'Contact Us',
-    description: 'Get in touch with Privacy-First Toolbox. Report issues, request features, or send us your feedback.',
+    description: 'Get in touch with Leyun Tools. Report issues, request features, or send us your feedback.',
     openGraph: {
-        title: 'Contact Us | Privacy-First Toolbox',
-        description: 'Get in touch with Privacy-First Toolbox. Report issues, request features, or send us your feedback.',
+        title: 'Contact Us | Leyun Tools',
+        description: 'Get in touch with Leyun Tools. Report issues, request features, or send us your feedback.',
     },
 };
 

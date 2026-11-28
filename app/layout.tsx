@@ -5,6 +5,12 @@ import { ThemeProvider } from '@/components/theme-provider'
 import { Header } from '@/components/layout'
 import { Footer } from '@/components/layout'
 import { GoogleAnalytics } from 'react-next-google-tools'
+import {
+  GOOGLE_SITE_VERIFICATION,
+  SITE_NAME,
+  SITE_URL,
+  SHOULD_NOINDEX,
+} from '@/lib/site-config'
 import './globals.css'
 
 const geist = Geist({
@@ -17,22 +23,25 @@ const geistMono = Geist_Mono({
   variable: '--font-geist-mono',
 });
 
-
 export const viewport: Viewport = {
   themeColor: '#ffffff',
   width: 'device-width',
   initialScale: 1,
 }
 
+const adsenseId = process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ACCOUNT_ID
+const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID
+
 export const metadata: Metadata = {
   title: {
-    default: 'Privacy-First Toolbox | Free Online Tools',
-    template: '%s | Privacy-First Toolbox',
+    default: `${SITE_NAME} | Free Online Tools`,
+    template: `%s | ${SITE_NAME}`,
   },
-  description: 'Free, privacy-first tools that run entirely in your browser. Convert images, manipulate PDFs, and more. Your data never leaves your device.',
-  keywords: ['privacy', 'tools', 'converter', 'image', 'pdf', 'text', 'online tools', 'browser-based', 'no upload'],
-  authors: [{ name: 'Privacy-First Toolbox' }],
-  metadataBase: new URL(process.env.NEXT_PUBLIC_APP_URL || 'https://privacyfirst.tools'),
+  description: 'Free browser-based tools. Your files are processed in your browser and are not uploaded to our servers.',
+  keywords: ['tools', 'converter', 'image', 'pdf', 'text', 'online tools', 'browser-based', 'no upload'],
+  authors: [{ name: SITE_NAME }],
+  metadataBase: new URL(SITE_URL),
+  alternates: { canonical: '/' },
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
@@ -58,25 +67,25 @@ export const metadata: Metadata = {
   other: {
     'msapplication-TileColor': '#ffffff',
     'msapplication-TileImage': '/ms-icon-144x144.png',
+    ...(GOOGLE_SITE_VERIFICATION
+      ? { 'google-site-verification': GOOGLE_SITE_VERIFICATION }
+      : {}),
   },
   openGraph: {
-    title: 'Privacy-First Toolbox | Free Online Tools',
-    description: 'Free, privacy-first tools that run entirely in your browser. Your data never leaves your device.',
+    title: `${SITE_NAME} | Free Online Tools`,
+    description: 'Free browser-based tools. Your files are processed in your browser and are not uploaded to our servers.',
     type: 'website',
-    siteName: 'Privacy-First Toolbox',
+    siteName: SITE_NAME,
+    url: SITE_URL,
   },
   twitter: {
     card: 'summary_large_image',
-    title: 'Privacy-First Toolbox',
-    description: 'Free online tools that never upload your files. 100% browser-based.',
+    title: SITE_NAME,
+    description: 'Free browser-based tools. Your files are processed in your browser and are not uploaded to our servers.',
   },
-  // TEMPORARY: noindex while this is a Vercel preview copy during the merge.
-  // Restore to { index: true, follow: true } before launching the real domain.
-  robots: {
-    index: false,
-    follow: false,
-    nocache: true,
-  },
+  robots: SHOULD_NOINDEX
+    ? { index: false, follow: false, nocache: true }
+    : { index: true, follow: true },
 }
 
 export default function RootLayout({
@@ -84,22 +93,22 @@ export default function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const gaId = process.env.NEXT_PUBLIC_GA_MEASUREMENT_ID;
-
   return (
     <html lang="en" suppressHydrationWarning>
       <body className={`${geist.variable} ${geistMono.variable} font-sans antialiased`}>
-        <meta name="google-adsense-account" content={process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ACCOUNT_ID}></meta>
-        {/* Google Analytics - Only in production with valid ID */}
+        {adsenseId && (
+          <meta name="google-adsense-account" content={adsenseId} />
+        )}
         {process.env.NODE_ENV === 'production' && gaId && (
           <GoogleAnalytics id={gaId} isNextJs />
         )}
-
-        <script
+        {adsenseId && (
+          <script
             async
-            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${process.env.NEXT_PUBLIC_GOOGLE_ADSENSE_ACCOUNT_ID}`}
+            src={`https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=${adsenseId}`}
             crossOrigin="anonymous"
-          ></script>
+          />
+        )}
 
         <ThemeProvider
           attribute="class"
@@ -119,4 +128,3 @@ export default function RootLayout({
     </html>
   )
 }
-
