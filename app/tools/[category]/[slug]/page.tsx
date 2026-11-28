@@ -4,6 +4,7 @@ import { isIndexableTool } from '@/lib/launch-layer';
 import type { Metadata } from 'next';
 import { getToolBySlug, toolsConfig } from '@/lib/tools-config';
 import { ToolPageClient } from './client';
+import { HydrationGate } from '@/components/tools/hydration-gate';
 
 const BASE_URL = SITE_URL
 
@@ -215,6 +216,7 @@ export default async function ToolPage(props: PageProps) {
         dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
       />
 
+      <HydrationGate />
       <ToolPageClient
         toolId={tool.id}
         title={tool.name}

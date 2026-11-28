@@ -257,3 +257,18 @@
 .dark .prose blockquote {
   border-left-color: oklch(0.708 0 0);
 }
+
+/* Hydration gate: if the client bundle never runs, the overlay must stop
+   covering the tool. The animation starts after 8s and leaves the element
+   invisible and non-interactive without needing JavaScript. */
+.hydration-gate {
+  animation: hydration-gate-failsafe 1ms linear 8s forwards;
+}
+
+@keyframes hydration-gate-failsafe {
+  to {
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+  }
+}
