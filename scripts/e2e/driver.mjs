@@ -19,9 +19,11 @@ async (page) => {
   page.on('pageerror', (e) => errors.push(String(e.message || e)))
 
   const open = async (path) => {
-    await page.goto(BASE + path, { waitUntil: 'domcontentloaded' })
+    // networkidle: wait for hydration before touching the file input, otherwise
+    // setInputFiles can land before React attaches its change handler.
+    await page.goto(BASE + path, { waitUntil: 'networkidle' })
     await page.locator('input[type=file], button, textarea').first().waitFor({ timeout: 20000 })
-    await page.waitForTimeout(250)
+    await page.waitForTimeout(400)
   }
   const upload = async (file, nth = 0) => {
     await page.locator('input[type=file]').nth(nth).setInputFiles(FIX + file)
