@@ -283,7 +283,7 @@ export function TimeDifferenceCalculator({ title, description, features, useCase
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: Time calculations process locally without transmitting any data.</span>
+                    <span>Browser-Based: Time calculations process locally without transmitting any data.</span>
                 </div>
             </div>
         </div>

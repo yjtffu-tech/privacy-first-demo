@@ -385,7 +385,7 @@ export function BusinessDaysCalculator({ title, description, features, useCases,
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: Project timelines and business days calculate locally with zero tracking.</span>
+                    <span>Browser-Based: Project timelines and business days calculate locally with no analytics scripts.</span>
                 </div>
             </div>
         </div>

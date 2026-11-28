@@ -189,7 +189,7 @@ export function WeekNumberCalculator({ title, description, features, useCases, f
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: ISO 8601 week calculations happen entirely in your browser.</span>
+                    <span>Browser-Based: ISO 8601 week calculations happen entirely in your browser.</span>
                 </div>
             </div>
         </div>

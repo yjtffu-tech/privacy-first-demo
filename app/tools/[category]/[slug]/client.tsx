@@ -3,97 +3,115 @@
 import { ToolShell } from '@/components/tools/ToolShell';
 import { RelatedTools } from '@/components/tools/RelatedTools';
 
-// Import all image converters
 import {
-  // Image Resizer - Featured tool
+  // Lazy-loaded per tool: only the active tool chunk is fetched.
+  CompressImageSizeClient,
+  ImageCropperClient,
+  ExifRemoverClient,
+  QrCodeClient,
+  BarcodeGeneratorClient,
+  PasswordGeneratorClient,
+  UuidGeneratorClient,
+  ProtectPdfClient,
+  ExtractPdfImagesClient,
+  TrimAudioClient,
+  AudioEqualizerClient,
+  ReverseAudioClient,
+  AudioMixerClient,
+  MetronomeClient,
+  ChangeAudioVolumeClient,
+  AudioJoinerClient,
+  GifSpeedClient,
+  AesEncryption,
+  AgeCalculator,
+  Base64Encoder,
+  Base64ToImage,
+  BcryptGenerator,
+  BmpToJpgConverter,
+  BmpToPngConverter,
+  BmpToWebpConverter,
+  BusinessDaysCalculator,
+  CaseConverter,
+  ColorConverter,
+  CssFormatter,
+  CssUnitConverter,
+  CsvGridView,
+  CsvToJson,
+  DateFormatConverter,
+  FindAndReplace,
+  GifToJpgConverter,
+  GifToPngConverter,
+  GifToWebpConverter,
+  HtmlEntityConverter,
+  HtmlFormatter,
+  IcoToPngConverter,
+  ImageMetadataViewer,
   ImageResizer,
-
-  // JPG/JPEG Converters
+  ImageToBase64,
+  ImagesToPdfConverter,
   JpgToPngConverter,
   JpgToWebpConverter,
-
-  // PNG Converters
+  JsonComparison,
+  JsonFormatter,
+  JsonMinifier,
+  JsonPathTester,
+  JsonSorter,
+  JsonToCsv,
+  JsonToSchema,
+  JsonToSql,
+  JsonToTypescript,
+  JsonToXml,
+  JsonToYaml,
+  JsonUnescape,
+  JsonValidator,
+  JsonViewer,
+  JwtDebugger,
+  LoremIpsumGenerator,
+  Md5Generator,
+  PdfCompressor,
+  PdfCrop,
+  PdfDeletePages,
+  PdfFlatten,
+  PdfGrayscale,
+  PdfHeaderFooter,
+  PdfMerger,
+  PdfMetadataEditor,
+  PdfOrganizer,
+  PdfPageNumbers,
+  PdfPreview,
+  PdfProtect,
+  PdfRotator,
+  PdfSign,
+  PdfSplitter,
+  PdfToJpgConverter,
+  PdfToPngConverter,
+  PdfToText,
+  PdfUnlocker,
+  PdfVisualComparison,
+  PdfWatermark,
   PngToJpgConverter,
   PngToWebpConverter,
-
-  // WebP Converters
-  WebpToPngConverter,
-  WebpToJpgConverter,
-
-  // GIF Converters
-  GifToPngConverter,
-  GifToJpgConverter,
-  GifToWebpConverter,
-
-  // BMP Converters
-  BmpToPngConverter,
-  BmpToJpgConverter,
-  BmpToWebpConverter,
-
-  // SVG Converters (Rasterize)
-  SvgToPngConverter,
+  RemoveDuplicateLines,
+  ShaGenerator,
+  SqlFormatter,
   SvgToJpgConverter,
+  SvgToPngConverter,
   SvgToWebpConverter,
-
-  // ICO Converter
-  IcoToPngConverter,
-
-  // Image Utilities
-  ImageMetadataViewer,
-  ImageToBase64,
-  Base64ToImage,
-} from '@/components/tools/image';
-
-// Import PDF tools
-import {
-  PdfToPngConverter,
-  PdfToJpgConverter,
-  PdfCompressor,
-  PdfSplitter,
-  PdfMerger,
-  PdfOrganizer,
-  PdfUnlocker,
-  PdfRotator,
-  PdfPageNumbers,
-  PdfMetadataEditor,
-  PdfWatermark,
-  PdfDeletePages,
-  PdfToText,
-  ImagesToPdfConverter,
-  PdfGrayscale,
-  PdfSign,
-  PdfHeaderFooter,
-  PdfFlatten,
-  PdfCrop,
-} from '@/components/tools/pdf';
-
-// Import Text tools
-import { WordCounter, CaseConverter, TextDiff, FindAndReplace, LoremIpsumGenerator, TextToSlug, RemoveDuplicateLines } from '@/components/tools/text';
-
-// Import Date tools
-import { UnixTimestampConverter, TimeDifferenceCalculator, TimeZoneConverter, DateFormatConverter, WeekNumberCalculator, AgeCalculator, BusinessDaysCalculator } from '@/components/tools/date';
-
-import {
-  JsonFormatter,
-  JsonComparison,
-  JsonToCsv,
-  CsvToJson,
-  JsonToTypescript,
-  JsonToYaml,
-  YamlToJson,
-  JsonPathTester,
-  JsonToXml,
+  TextDiff,
+  TextToSlug,
+  TimeDifferenceCalculator,
+  TimeZoneConverter,
+  UnixTimestampConverter,
+  UrlEncoder,
+  UrlParser,
+  UserAgentParser,
+  WebpToJpgConverter,
+  WebpToPngConverter,
+  WeekNumberCalculator,
+  WordCounter,
   XmlToJson,
-  JsonToSql,
-  JsonValidator,
-  JsonToSchema,
-  JsonViewer,
-  JsonMinifier,
-  JsonUnescape,
-  JsonSorter,
-} from '@/components/tools/json';
-import { Md5Generator, ShaGenerator, BcryptGenerator, AesEncryption, Base64Encoder, JwtDebugger } from '@/components/tools/crypto';
-import { SqlFormatter, HtmlFormatter, CssFormatter, UrlEncoder, UrlParser, UserAgentParser, HtmlEntityConverter, ColorConverter, CssUnitConverter } from '@/components/tools/web';
+  YamlToJson,
+} from './lazy-tools';
 
 interface ToolPageClientProps {
   toolId: string;
@@ -237,6 +255,42 @@ export function ToolPageClient({
         return <CssUnitConverter {...commonProps} />;
       case 'jwt-debugger':
         return <JwtDebugger {...commonProps} />;
+
+      // ── Migrated A-layer tools ──
+      case 'compress-image-size':
+        return <CompressImageSizeClient />;
+      case 'image-cropper':
+        return <ImageCropperClient />;
+      case 'exif-remover':
+        return <ExifRemoverClient />;
+      case 'qr-code':
+        return <QrCodeClient />;
+      case 'barcode-generator':
+        return <BarcodeGeneratorClient />;
+      case 'password-generator':
+        return <PasswordGeneratorClient />;
+      case 'uuid-generator':
+        return <UuidGeneratorClient />;
+      case 'protect-pdf':
+        return <ProtectPdfClient />;
+      case 'extract-pdf-images':
+        return <ExtractPdfImagesClient />;
+      case 'trim-audio':
+        return <TrimAudioClient />;
+      case 'audio-equalizer':
+        return <AudioEqualizerClient />;
+      case 'reverse-audio':
+        return <ReverseAudioClient />;
+      case 'audio-mixer':
+        return <AudioMixerClient />;
+      case 'metronome':
+        return <MetronomeClient />;
+      case 'change-audio-volume':
+        return <ChangeAudioVolumeClient />;
+      case 'audio-joiner':
+        return <AudioJoinerClient />;
+      case 'gif-speed':
+        return <GifSpeedClient />;
       default:
         return null;
     }

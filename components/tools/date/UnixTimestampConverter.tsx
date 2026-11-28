@@ -314,7 +314,7 @@ export function UnixTimestampConverter({ title, description, features, useCases,
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: Timestamps convert locally in your browser for zero latency and privacy.</span>
+                    <span>Browser-Based: Timestamps convert locally in your browser for zero latency and privacy.</span>
                 </div>
             </div>
         </div>

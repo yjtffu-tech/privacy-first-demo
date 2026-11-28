@@ -399,7 +399,7 @@ export function Base64ToImage({ title, description, features, useCases, faq }: B
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: Your Base64 data and images never leave your device.</span>
+                    <span>Browser-Based: Your Base64 data and images are processed in your browser and are not uploaded to our servers.</span>
                 </div>
             </div>
         </div>

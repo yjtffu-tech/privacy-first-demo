@@ -1,84 +1,46 @@
 /** @type {import('next').NextConfig} */
+
+// Keep indexability rules in sync with lib/site-config.ts.
+const forceNoindex = process.env.FORCE_NOINDEX === '1'
+const isVercelPreview = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production'
+const shouldNoindex = forceNoindex || isVercelPreview
+
+const cacheHeaders = [
+  {
+    source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif)',
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+  },
+  {
+    source: '/:all*(woff|woff2|ttf|otf|eot)',
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+  },
+  {
+    source: '/_next/static/:path*',
+    headers: [{ key: 'Cache-Control', value: 'public, max-age=31536000, immutable' }],
+  },
+]
+
 const nextConfig = {
   typescript: {
-    ignoreBuildErrors: true,
+    ignoreBuildErrors: false,
   },
   images: {
     unoptimized: true,
   },
-  // Enable Web Workers with Turbopack
-  experimental: {
-    turbo: {
-      rules: {
-        '*.worker.ts': {
-          loaders: ['worker-loader'],
-          as: '*.js',
-        },
-      },
-    },
-  },
-  // Headers for caching static assets (images, fonts, etc.)
   async headers() {
     return [
-      {
-        // TEMPORARY: both Vercel preview copies must stay unindexed while the
-        // merge is in progress. Remove this entry before pointing a production
-        // domain at this project.
-        source: '/:path*',
-        headers: [
-          {
-            key: 'X-Robots-Tag',
-            value: 'noindex, nofollow, noarchive, nosnippet',
-          },
-        ],
-      },
-      {
-        // Apply caching to static images
-        source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
-        // Apply caching to static fonts
-        source: '/:all*(woff|woff2|ttf|otf|eot)',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-      {
-        // Apply caching to JS/CSS
-        source: '/_next/static/:path*',
-        headers: [
-          {
-            key: 'Cache-Control',
-            value: 'public, max-age=31536000, immutable',
-          },
-        ],
-      },
-    ];
+      ...(shouldNoindex
+        ? [{
+            source: '/:path*',
+            headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' }],
+          }]
+        : []),
+      ...cacheHeaders,
+    ]
   },
-  // Webpack configuration for Web Workers and WebAssembly
-  webpack: (config, { isServer }) => {
-    if (!isServer) {
-      // Enable web workers
-      config.output.globalObject = 'self';
-    }
-
-    // Enable WebAssembly support for qpdf-wasm
-    config.experiments = {
-      ...config.experiments,
-      asyncWebAssembly: true,
-    };
-
-    return config;
-  },
+  // Explicit empty Turbopack config: Next 16 defaults to Turbopack and rejects
+  // a webpack-only config. ffmpeg/wasm tools are not in the first release.
+  turbopack: {},
 }
 
 export default nextConfig

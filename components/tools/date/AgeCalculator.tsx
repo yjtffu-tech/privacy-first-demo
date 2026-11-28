@@ -269,7 +269,7 @@ export function AgeCalculator({ title, description, features, useCases, faq }: A
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: Your birth dates and life statistics are never transmitted.</span>
+                    <span>Browser-Based: Your birth dates and life statistics are never transmitted.</span>
                 </div>
             </div>
         </div>

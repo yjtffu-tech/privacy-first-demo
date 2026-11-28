@@ -325,7 +325,7 @@ export function TimeZoneConverter({ title, description, features, useCases, faq 
             <div className="mx-auto max-w-4xl px-4 py-8 sm:px-6 w-full text-center border-t border-dashed mt-8">
                 <div className="inline-flex items-center gap-3 px-4 py-2 rounded-full bg-muted/50 text-sm text-muted-foreground">
                     <span>🔒</span>
-                    <span>100% Client-Side: Compare time zones instantly without sending queries over the network.</span>
+                    <span>Browser-Based: Compare time zones instantly without sending queries over the network.</span>
                 </div>
             </div>
         </div>
