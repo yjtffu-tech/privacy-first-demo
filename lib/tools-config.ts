@@ -92,6 +92,20 @@ export const toolCategories: ToolCategory[] = [
     icon: 'Globe',
     color: 'bg-indigo-500',
   },
+  {
+    id: 'audio',
+    label: 'Audio Tools',
+    description: 'Edit, combine, and generate audio in the browser',
+    icon: 'Music',
+    color: 'bg-pink-500',
+  },
+  {
+    id: 'video',
+    label: 'Video Tools',
+    description: 'GIF and video utilities that run in the browser',
+    icon: 'Video',
+    color: 'bg-purple-500',
+  },
 ];
 
 // ============================================
@@ -109,7 +123,7 @@ export const toolsConfig: Tool[] = [
     category: 'image',
     categoryLabel: 'Image Tools',
     description: 'Resize images online free. Change photo dimensions by pixels, percentage, or social media presets. No upload required.',
-    longDescription: 'Free online image resizer tool to change photo dimensions instantly. Resize images by exact pixels, scale by percentage, or use built-in presets for Facebook, Instagram, Twitter, LinkedIn, YouTube thumbnails, and more. No file upload - your photos never leave your browser. Perfect for resizing images for websites, social media, email attachments, and printing.',
+    longDescription: 'Free online image resizer tool to change photo dimensions instantly. Resize images by exact pixels, scale by percentage, or use built-in presets for Facebook, Instagram, Twitter, LinkedIn, YouTube thumbnails, and more. No file upload - your photos are processed in your browser and are not uploaded to our servers. Perfect for resizing images for websites, social media, email attachments, and printing.',
     keywords: [
       'image resizer',
       'resize image online',
@@ -147,7 +161,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 50,
     seo: {
       title: 'Image Resizer - Resize Images Online Free | No Upload Required',
-      metaDescription: 'Resize images online for free. Change photo dimensions by pixels, percentage, or social media presets. No upload needed - 100% private browser-based tool.',
+      metaDescription: 'Resize images online for free. Change photo dimensions by pixels, percentage, or social media presets. No upload needed - private by design browser-based tool.',
       h1: 'Resize Images Online - Free Photo Resizer Tool',
       features: [
         'Resize by exact pixel dimensions (width & height)',
@@ -157,8 +171,8 @@ export const toolsConfig: Tool[] = [
         'Export to JPG, PNG, or WebP format',
         'Adjustable quality settings for optimal file size vs quality',
         'Real-time preview of resized output',
-        'No file upload - 100% browser-based processing',
-        'Works offline after page load',
+        'No file upload - browser-based processing',
+        'Runs in the browser after page load',
         'Free forever with no registration required',
         'Supports batch resizing of multiple images',
         'High-quality resizing using advanced interpolation',
@@ -196,7 +210,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Are my images uploaded to a server?',
-          answer: 'No! Your images are processed 100% locally in your browser using JavaScript Canvas API. Files never leave your device, ensuring complete privacy and security.',
+          answer: 'No! Your images are processed 100% locally in your browser using JavaScript Canvas API. File processing runs in your browser and is not uploaded to our servers.',
         },
         {
           question: 'What image formats can I resize?',
@@ -243,10 +257,10 @@ export const toolsConfig: Tool[] = [
       h1: 'Convert JPG to PNG Online - Free & Private',
       features: [
         'Instant conversion in your browser',
-        'No file upload - 100% private',
+        'No file upload - private by design',
         'Preserves image quality',
         'Supports transparency',
-        'Works offline',
+        'Runs in the browser',
         'No registration required',
       ],
       useCases: [
@@ -258,7 +272,7 @@ export const toolsConfig: Tool[] = [
       faq: [
         {
           question: 'Is my image uploaded to a server?',
-          answer: 'No! Your image is processed entirely in your browser. It never leaves your device.',
+          answer: 'No! Your image is processed entirely in your browser. It is processed in your browser and is not uploaded to our servers.',
         },
         {
           question: 'Will converting to PNG increase file size?',
@@ -441,7 +455,7 @@ export const toolsConfig: Tool[] = [
         'Lossless conversion',
         'Compatible with all software',
         'No upload needed',
-        'Works offline',
+        'Runs in the browser',
       ],
       useCases: [
         'Edit in Photoshop/GIMP',
@@ -1015,7 +1029,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 50,
     seo: {
       title: 'Image Metadata Viewer - View Image Properties | Free Online',
-      metaDescription: 'View image metadata online for free. See dimensions, file size, color info, and more. 100% private - no upload required.',
+      metaDescription: 'View image metadata online for free. See dimensions, file size, color info, and more. private by design - no upload required.',
       h1: 'Image Metadata Viewer - Analyze Images',
       features: [
         'View dimensions & size',
@@ -1023,7 +1037,7 @@ export const toolsConfig: Tool[] = [
         'Aspect ratio',
         'File type detection',
         'Copy values easily',
-        '100% private',
+        'private by design',
       ],
       useCases: [
         'Check image dimensions',
@@ -1042,7 +1056,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Is my image uploaded?',
-          answer: 'No! Your image is processed entirely in your browser. It never leaves your device.',
+          answer: 'No! Your image is processed entirely in your browser. It is processed in your browser and is not uploaded to our servers.',
         },
       ],
     },
@@ -1061,7 +1075,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'Image to Base64 Converter - Encode Images | Free Online',
-      metaDescription: 'Convert images to Base64 online for free. Get Data URL, HTML img tag, or CSS code. Perfect for embedding images. 100% private.',
+      metaDescription: 'Convert images to Base64 online for free. Get Data URL, HTML img tag, or CSS code. Perfect for embedding images. private by design.',
       h1: 'Convert Image to Base64',
       features: [
         'Data URL output',
@@ -1069,7 +1083,7 @@ export const toolsConfig: Tool[] = [
         'HTML img tag',
         'CSS background code',
         'Copy & download',
-        '100% private',
+        'private by design',
       ],
       useCases: [
         'Embed in HTML/CSS',
@@ -1107,7 +1121,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'Base64 to Image Converter - Decode Base64 | Free Online',
-      metaDescription: 'Convert Base64 to image online for free. Decode Base64 strings to PNG, JPEG, or WebP. Preview and download instantly. 100% private.',
+      metaDescription: 'Convert Base64 to image online for free. Decode Base64 strings to PNG, JPEG, or WebP. Preview and download instantly. private by design.',
       h1: 'Convert Base64 to Image',
       features: [
         'Paste Base64 string',
@@ -1115,7 +1129,7 @@ export const toolsConfig: Tool[] = [
         'Auto-detect format',
         'Download as PNG/JPEG/WebP',
         'Preview before download',
-        '100% private',
+        'private by design',
       ],
       useCases: [
         'Decode embedded images',
@@ -1253,14 +1267,14 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'PDF Compressor - Reduce PDF Size Online | Free & Private',
-      metaDescription: 'Compress PDF files online for free. Choose from 4 quality presets to reduce file size. Browser-based, no upload needed. 100% private and secure.',
+      metaDescription: 'Compress PDF files online for free. Choose from 4 quality presets to reduce file size. Browser-based, no upload needed. private by design and secure.',
       h1: 'Compress PDF - Reduce File Size Instantly',
       features: [
         '4 compression presets',
         'Adjustable quality levels',
         'No file upload needed',
         'Browser-based processing',
-        '100% private & secure',
+        'private by design & secure',
         'Free forever',
       ],
       useCases: [
@@ -1303,14 +1317,14 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Split PDF - Extract Pages Online | Free & Private',
-      metaDescription: 'Split PDF files online for free. Extract specific pages or ranges. Visual page selection. No quality loss. 100% private and secure.',
+      metaDescription: 'Split PDF files online for free. Extract specific pages or ranges. Visual page selection. No quality loss. private by design and secure.',
       h1: 'Split PDF - Extract Pages Accurately',
       features: [
         'Visual page selector',
         'Extract specific ranges',
         'No quality loss',
         'Browser-based processing',
-        '100% private & secure',
+        'private by design & secure',
         'Free forever',
       ],
       useCases: [
@@ -1342,21 +1356,21 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'PDF Tools',
     description: 'Combine multiple PDF files into one document',
-    longDescription: 'Free online PDF merger. Combine multiple PDF files into a single document. Drag and drop to reorder files. 100% private - all processing happens in your browser.',
+    longDescription: 'Free online PDF merger. Combine multiple PDF files into a single document. Drag and drop to reorder files. private by design - all processing happens in your browser.',
     keywords: ['merge pdf', 'combine pdf', 'join pdf', 'pdf merger', 'combine pdf files', 'free pdf merger'],
     icon: 'Files',
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
       title: 'Merge PDF - Combine PDF Files Online | Free & Private',
-      metaDescription: 'Merge multiple PDF files into one online for free. Drag and drop to reorder. No upload needed. 100% private and secure.',
+      metaDescription: 'Merge multiple PDF files into one online for free. Drag and drop to reorder. No upload needed. private by design and secure.',
       h1: 'Merge PDF Files - Combine Documents Instantly',
       features: [
         'Drag & drop reordering',
         'Combine unlimited files',
         'Preserve quality',
         'Browser-based processing',
-        '100% private & secure',
+        'private by design & secure',
         'Free forever',
       ],
       useCases: [
@@ -1376,7 +1390,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Is it secure?',
-          answer: 'Yes! Your files never leave your device. The merging process runs entire in your local browser.',
+          answer: 'Yes! Your files are processed in your browser and are not uploaded to our servers. The merging process runs entire in your local browser.',
         },
       ],
     },
@@ -1388,14 +1402,14 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'PDF Tools',
     description: 'Rearrange, rotate, and delete PDF pages with drag-and-drop',
-    longDescription: 'Free online PDF page organizer. Drag and drop to rearrange pages, rotate pages to any angle, and delete unwanted pages. Visual thumbnails make organizing easy. All processing happens in your browser for complete privacy.',
+    longDescription: 'Free online PDF page organizer. Drag and drop to rearrange pages, rotate pages to any angle, and delete unwanted pages. Visual thumbnails make organizing easy. File processing runs in your browser; files are not uploaded to our servers.',
     keywords: ['organize pdf', 'rearrange pdf pages', 'reorder pdf', 'rotate pdf pages', 'delete pdf pages', 'pdf page manager', 'drag drop pdf'],
     icon: 'Layers',
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
       title: 'Organize PDF Pages - Rearrange, Rotate & Delete | Free Online',
-      metaDescription: 'Organize PDF pages online for free. Drag and drop to rearrange, rotate pages, delete unwanted pages. Visual editor with thumbnails. 100% private.',
+      metaDescription: 'Organize PDF pages online for free. Drag and drop to rearrange, rotate pages, delete unwanted pages. Visual editor with thumbnails. private by design.',
       h1: 'Organize PDF Pages - Visual Page Editor',
       features: [
         'Drag & drop reordering',
@@ -1403,7 +1417,7 @@ export const toolsConfig: Tool[] = [
         'Rotate pages 90°',
         'Delete unwanted pages',
         'Touch-friendly design',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Reorder scanned documents',
@@ -1438,21 +1452,21 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'PDF Tools',
     description: 'Remove password protection from PDF files',
-    longDescription: 'Free online PDF password remover. Remove password protection from PDF files to create an unlocked copy. Enter the password once and download a password-free PDF. All processing happens in your browser for complete privacy.',
+    longDescription: 'Free online PDF password remover. Remove password protection from PDF files to create an unlocked copy. Enter the password once and download a password-free PDF. File processing runs in your browser; files are not uploaded to our servers.',
     keywords: ['unlock pdf', 'remove pdf password', 'pdf password remover', 'decrypt pdf', 'unprotect pdf', 'pdf unlocker', 'open protected pdf'],
     icon: 'Unlock',
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
       title: 'Unlock PDF - Remove Password Protection | Free Online Tool',
-      metaDescription: 'Remove password protection from PDF files online for free. Enter the password and get an unlocked copy. Browser-based, 100% private.',
+      metaDescription: 'Remove password protection from PDF files online for free. Enter the password and get an unlocked copy. Browser-based, private by design.',
       h1: 'Unlock PDF - Remove Password Protection',
       features: [
         'Remove password protection',
         'Create unlocked copy',
         'Preserves all content',
         'Browser-based processing',
-        '100% private & secure',
+        'private by design & secure',
         'No file upload needed',
       ],
       useCases: [
@@ -1488,14 +1502,14 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'PDF Tools',
     description: 'Rotate PDF pages by 90°, 180°, or 270°',
-    longDescription: 'Free online PDF rotator. Rotate all pages or select specific pages to rotate. Preview changes before saving. Supports 90°, 180°, and 270° rotation. All processing happens in your browser for complete privacy.',
+    longDescription: 'Free online PDF rotator. Rotate all pages or select specific pages to rotate. Preview changes before saving. Supports 90°, 180°, and 270° rotation. File processing runs in your browser; files are not uploaded to our servers.',
     keywords: ['rotate pdf', 'pdf rotator', 'turn pdf pages', 'flip pdf', 'rotate pdf online', 'pdf page rotation', 'fix pdf orientation'],
     icon: 'RotateCw',
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
       title: 'Rotate PDF Pages - 90°, 180°, 270° | Free Online Tool',
-      metaDescription: 'Rotate PDF pages online for free. Select pages or rotate all at once. Preview rotation before saving. 100% private browser processing.',
+      metaDescription: 'Rotate PDF pages online for free. Select pages or rotate all at once. Preview rotation before saving. private by design browser processing.',
       h1: 'Rotate PDF Pages - Visual Editor',
       features: [
         'Rotate 90°, 180°, or 270°',
@@ -1503,7 +1517,7 @@ export const toolsConfig: Tool[] = [
         'Select individual pages',
         'Rotate all at once',
         'Preview before saving',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Fix scanned documents',
@@ -1538,14 +1552,14 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'PDF Tools',
     description: 'Add page numbers to your PDF documents',
-    longDescription: 'Free online tool to add page numbers to PDF files. Choose position, format, and styling. Preview before saving. All processing happens in your browser for complete privacy.',
+    longDescription: 'Free online tool to add page numbers to PDF files. Choose position, format, and styling. Preview before saving. File processing runs in your browser; files are not uploaded to our servers.',
     keywords: ['add page numbers pdf', 'pdf page numbering', 'number pdf pages', 'pdf pagination', 'insert page numbers'],
     icon: 'Hash',
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
       title: 'Add Page Numbers to PDF | Free Online Tool',
-      metaDescription: 'Add page numbers to PDF files online for free. Choose position, format, and style. Preview before saving. 100% private browser processing.',
+      metaDescription: 'Add page numbers to PDF files online for free. Choose position, format, and style. Preview before saving. private by design browser processing.',
       h1: 'Add Page Numbers to PDF',
       features: [
         '6 position options',
@@ -1553,7 +1567,7 @@ export const toolsConfig: Tool[] = [
         'Custom font size',
         'Adjustable margins',
         'Preview before saving',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Number document pages',
@@ -1588,14 +1602,14 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'PDF Tools',
     description: 'View and edit PDF document metadata',
-    longDescription: 'Free online PDF metadata editor. View and edit title, author, subject, keywords, and more. See creation and modification dates. All processing happens in your browser for complete privacy.',
+    longDescription: 'Free online PDF metadata editor. View and edit title, author, subject, keywords, and more. See creation and modification dates. File processing runs in your browser; files are not uploaded to our servers.',
     keywords: ['pdf metadata editor', 'edit pdf properties', 'pdf title author', 'pdf document info', 'change pdf metadata'],
     icon: 'Settings',
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
       title: 'Edit PDF Metadata - Title, Author, Keywords | Free Online Tool',
-      metaDescription: 'Edit PDF metadata online for free. Change title, author, subject, keywords and more. View document dates. 100% private browser processing.',
+      metaDescription: 'Edit PDF metadata online for free. Change title, author, subject, keywords and more. View document dates. private by design browser processing.',
       h1: 'Edit PDF Metadata & Properties',
       features: [
         'Edit title & author',
@@ -1603,7 +1617,7 @@ export const toolsConfig: Tool[] = [
         'View creation date',
         'Update producer info',
         'Track changes',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Update document info',
@@ -1646,7 +1660,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Add Watermark to PDF - Text & Image Watermarks | Free Online Tool',
-      metaDescription: 'Add watermarks to PDF files online for free. Insert text or image watermarks with custom positioning and opacity. 100% private browser processing.',
+      metaDescription: 'Add watermarks to PDF files online for free. Insert text or image watermarks with custom positioning and opacity. private by design browser processing.',
       h1: 'Add Watermark to PDF Documents',
       features: [
         'Text & image watermarks',
@@ -1654,7 +1668,7 @@ export const toolsConfig: Tool[] = [
         '8 position options',
         'Diagonal placement',
         'Custom font size',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Mark draft documents',
@@ -1697,7 +1711,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Delete PDF Pages - Remove Pages from PDF | Free Online Tool',
-      metaDescription: 'Delete pages from PDF files online for free. Visual page selection with thumbnails. Remove unwanted pages easily. 100% private browser processing.',
+      metaDescription: 'Delete pages from PDF files online for free. Visual page selection with thumbnails. Remove unwanted pages easily. private by design browser processing.',
       h1: 'Delete Pages from PDF Documents',
       features: [
         'Visual page thumbnails',
@@ -1705,7 +1719,7 @@ export const toolsConfig: Tool[] = [
         'Click to select/deselect',
         'Instant preview',
         'Preserve quality',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Remove blank pages',
@@ -1728,7 +1742,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Is my PDF secure?',
-          answer: 'Yes! Your PDF never leaves your device. All processing happens locally in your browser.',
+          answer: 'Yes! Your PDF is processed in your browser and is not uploaded to our servers. All processing happens locally in your browser.',
         },
       ],
     },
@@ -1748,7 +1762,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'PDF to Text - Extract Text from PDF | Free Online Converter',
-      metaDescription: 'Extract text from PDF files online for free. Convert PDF to plain text with word and character count. Download as TXT. 100% private browser processing.',
+      metaDescription: 'Extract text from PDF files online for free. Convert PDF to plain text with word and character count. Download as TXT. private by design browser processing.',
       h1: 'Extract Text from PDF Documents',
       features: [
         'Full text extraction',
@@ -1756,7 +1770,7 @@ export const toolsConfig: Tool[] = [
         'Page-by-page view',
         'Copy to clipboard',
         'Download as TXT',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Extract quotes from documents',
@@ -1799,7 +1813,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 50,
     seo: {
       title: 'Images to PDF - Combine Photos into PDF | Free Online Converter',
-      metaDescription: 'Convert images to PDF online for free. Combine multiple JPG, PNG, WebP photos into a single PDF. Drag to reorder. 100% private browser processing.',
+      metaDescription: 'Convert images to PDF online for free. Combine multiple JPG, PNG, WebP photos into a single PDF. Drag to reorder. private by design browser processing.',
       h1: 'Convert Images to PDF Document',
       features: [
         'Multiple image formats',
@@ -1807,7 +1821,7 @@ export const toolsConfig: Tool[] = [
         'A4, Letter, or fit to image',
         'Portrait or landscape',
         'Preserve image quality',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Create photo albums',
@@ -1850,7 +1864,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'PDF to Grayscale - Convert PDF to Black and White | Free Online',
-      metaDescription: 'Convert PDF to grayscale online for free. Remove colors for black and white printing. Reduce file size. 100% private browser processing.',
+      metaDescription: 'Convert PDF to grayscale online for free. Remove colors for black and white printing. Reduce file size. private by design browser processing.',
       h1: 'Convert PDF to Grayscale',
       features: [
         'Full color removal',
@@ -1858,7 +1872,7 @@ export const toolsConfig: Tool[] = [
         'Reduced file size',
         'Print-ready output',
         'Preserve readability',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Prepare for B&W printing',
@@ -1901,7 +1915,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Sign PDF - Add Signature to PDF | Free Online Tool',
-      metaDescription: 'Add signature to PDF online for free. Upload your signature image and place it on documents. Adjust size and position. 100% private browser processing.',
+      metaDescription: 'Add signature to PDF online for free. Upload your signature image and place it on documents. Adjust size and position. private by design browser processing.',
       h1: 'Add Signature to PDF Documents',
       features: [
         'Upload signature image',
@@ -1909,7 +1923,7 @@ export const toolsConfig: Tool[] = [
         'Adjustable size',
         'Apply to all pages',
         'PNG & JPG signatures',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Sign contracts',
@@ -1952,7 +1966,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Add Header & Footer to PDF - Page Numbers | Free Online Tool',
-      metaDescription: 'Add headers and footers to PDF online for free. Include page numbers, custom text, and positioning options. 100% private browser processing.',
+      metaDescription: 'Add headers and footers to PDF online for free. Include page numbers, custom text, and positioning options. private by design browser processing.',
       h1: 'Add Header & Footer to PDF',
       features: [
         'Custom header text',
@@ -1960,7 +1974,7 @@ export const toolsConfig: Tool[] = [
         'Page number formats',
         'Left/center/right alignment',
         'Skip first page option',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Add page numbers',
@@ -2003,7 +2017,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Flatten PDF - Lock Form Fields | Free Online Tool',
-      metaDescription: 'Flatten PDF forms online for free. Convert form fields to static content. Make PDFs uneditable and reduce file size. 100% private browser processing.',
+      metaDescription: 'Flatten PDF forms online for free. Convert form fields to static content. Make PDFs uneditable and reduce file size. private by design browser processing.',
       h1: 'Flatten PDF Form Fields',
       features: [
         'Convert forms to static',
@@ -2011,7 +2025,7 @@ export const toolsConfig: Tool[] = [
         'Reduce file size',
         'Consistent appearance',
         'Preserve content',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Submit filled forms',
@@ -2054,7 +2068,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 100,
     seo: {
       title: 'Crop PDF Pages - Trim Margins | Free Online Tool',
-      metaDescription: 'Crop PDF pages online for free. Remove unwanted margins and borders. Uniform or custom cropping options. 100% private browser processing.',
+      metaDescription: 'Crop PDF pages online for free. Remove unwanted margins and borders. Uniform or custom cropping options. private by design browser processing.',
       h1: 'Crop PDF Page Margins',
       features: [
         'Uniform cropping',
@@ -2062,7 +2076,7 @@ export const toolsConfig: Tool[] = [
         'Visual preview',
         'Point-based precision',
         'Apply to all pages',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Remove large margins',
@@ -2104,7 +2118,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'Word Counter - Count Words & Characters in Text Files | Free Online',
-      metaDescription: 'Free online word counter tool. Upload text files and get instant statistics: words, characters, sentences, paragraphs, and reading time. 100% private and secure.',
+      metaDescription: 'Free online word counter tool. Upload text files and get instant statistics: words, characters, sentences, paragraphs, and reading time. private by design and secure.',
       h1: 'Word Counter - Text File Analyzer',
       features: [
         'Instant analysis',
@@ -2112,7 +2126,7 @@ export const toolsConfig: Tool[] = [
         'Sentence & paragraph count',
         'Reading time estimation',
         'Supports multiple formats',
-        '100% Private',
+        'Private by Design',
       ],
       useCases: [
         'Checking essay length',
@@ -2131,7 +2145,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Do you store my text?',
-          answer: 'No. Your text is processed entirely within your web browser. It is never uploaded to our servers.',
+          answer: 'No. Your text is processed entirely within your web browser. It is not uploaded to our servers.',
         },
         {
           question: 'How is reading time calculated?',
@@ -2154,7 +2168,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'Case Converter - Convert Text Case Online | Free & Private',
-      metaDescription: 'Convert text case instantly online. Support for Uppercase, Lowercase, Title Case, camelCase, snake_case and more. 100% free and private.',
+      metaDescription: 'Convert text case instantly online. Support for Uppercase, Lowercase, Title Case, camelCase, snake_case and more. free and private.',
       h1: 'Case Converter - Transform Text Case',
       features: [
         'Instant conversion',
@@ -2162,7 +2176,7 @@ export const toolsConfig: Tool[] = [
         'Bulk text processing',
         'Copy to clipboard',
         'Download as file',
-        '100% Private',
+        'Private by Design',
       ],
       useCases: [
         'Fixing accidental caps lock',
@@ -2181,7 +2195,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Do you save my text?',
-          answer: 'No. All processing happens locally in your web browser. Your text never leaves your device.',
+          answer: 'No. All processing happens locally in your web browser. Your text is processed in your browser and is not uploaded to our servers.',
         },
       ],
     },
@@ -2200,7 +2214,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'Text Diff/Compare - Side-by-Side Comparison | Free Online Tool',
-      metaDescription: 'Compare two texts online for free. Line-by-line diff with highlighted changes. See additions, deletions, and modifications. 100% private browser processing.',
+      metaDescription: 'Compare two texts online for free. Line-by-line diff with highlighted changes. See additions, deletions, and modifications. private by design browser processing.',
       h1: 'Text Diff & Comparison Tool',
       features: [
         'Side-by-side comparison',
@@ -2208,7 +2222,7 @@ export const toolsConfig: Tool[] = [
         'Highlight additions/deletions',
         'Show modifications',
         'Change statistics',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Compare document versions',
@@ -2227,7 +2241,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Is my text data secure?',
-          answer: 'Yes! All comparison happens in your browser. Your text is never uploaded to any server.',
+          answer: 'Yes! All comparison happens in your browser. Your text is not uploaded to any server.',
         },
       ],
     },
@@ -2247,7 +2261,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'Find & Replace Tool - Bulk Text Replacement | Fre Online',
-      metaDescription: 'Bulk find and replace text online for free. Support for Regex, case sensitivity, and whole word matching. Instant results with match statistics. 100% private.',
+      metaDescription: 'Bulk find and replace text online for free. Support for Regex, case sensitivity, and whole word matching. Instant results with match statistics. private by design.',
       h1: 'Bulk Find & Replace Tool with Regex',
       features: [
         'Regular Expression (Regex) support',
@@ -2404,7 +2418,7 @@ export const toolsConfig: Tool[] = [
         'Trim whitespace support',
         'Original vs Unique stats',
         'Copy result instantly',
-        '100% private',
+        'private by design',
       ],
       useCases: [
         'Clean email lists',
@@ -2490,7 +2504,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 0,
     seo: {
       title: 'Time Difference Calculator - Calculate Duration | Free Tool',
-      metaDescription: 'Calculate the difference between two dates and times online. Get exact duration in years, months, days, hours, and minutes. 100% free and accurate.',
+      metaDescription: 'Calculate the difference between two dates and times online. Get exact duration in years, months, days, hours, and minutes. free and accurate.',
       h1: 'Time Difference & Duration Calculator',
       features: [
         'Precise duration calculation',
@@ -2778,7 +2792,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 10,
     seo: {
       title: 'JSON Comparison Tool - Compare JSON Objects Side-by-Side | Free Online',
-      metaDescription: 'Compare two JSON objects online for free. Side-by-side diff with highlighted changes. See additions, deletions, and modifications. 100% private browser processing.',
+      metaDescription: 'Compare two JSON objects online for free. Side-by-side diff with highlighted changes. See additions, deletions, and modifications. private by design browser processing.',
       h1: 'JSON Comparison & Diff Tool',
       features: [
         'Side-by-side JSON comparison',
@@ -2788,7 +2802,7 @@ export const toolsConfig: Tool[] = [
         'JSON validation with error reporting',
         'Deep object comparison with nested key handling',
         'One-click copy functionality',
-        '100% private & secure',
+        'private by design & secure',
       ],
       useCases: [
         'Compare API responses and schemas',
@@ -2818,7 +2832,7 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Is my JSON data secure?',
-          answer: 'Yes! All comparison happens in your browser. Your JSON is never uploaded to any server, ensuring complete data privacy.',
+          answer: 'Yes! All comparison happens in your browser. Your JSON is not uploaded to any server, ensuring complete data privacy.',
         },
         {
           question: 'Can I compare large JSON files?',
@@ -3023,7 +3037,7 @@ export const toolsConfig: Tool[] = [
         'Syntax error detection & line markers',
         'Interactive query cheatsheet with one-click examples',
         'Distraction-free Fullscreen mode with ESC shortcut',
-        '100% Client-side processing for private API payloads',
+        'Browser-based processing for private API payloads',
       ],
       useCases: [
         'Testing API payload queries before writing backend code',
@@ -3089,7 +3103,7 @@ export const toolsConfig: Tool[] = [
     category: 'json',
     categoryLabel: 'JSON Tools',
     description: 'Convert XML to JSON format online',
-    longDescription: 'Free online XML to JSON Converter. Parse XML documents into JSON objects with attribute preservation, value type inference, and clean formatting. 100% private in-browser tool.',
+    longDescription: 'Free online XML to JSON Converter. Parse XML documents into JSON objects with attribute preservation, value type inference, and clean formatting. private by design in-browser tool.',
     keywords: ['xml to json', 'xml to json converter', 'convert xml to json online', 'parse xml to json', 'xml2json'],
     icon: 'FileJson',
     acceptedFormats: ['.xml', '.txt'],
@@ -3256,7 +3270,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 5,
     seo: {
       title: 'JSON Viewer & Tree Visualizer - Free Online Tool',
-      metaDescription: 'Interactive JSON viewer and tree visualizer online. Search keys and values, collapse/expand nodes, inspect data types, and copy JSON paths. 100% private.',
+      metaDescription: 'Interactive JSON viewer and tree visualizer online. Search keys and values, collapse/expand nodes, inspect data types, and copy JSON paths. private by design.',
       h1: 'Online JSON Viewer and Tree Visualizer',
       features: [
         'Interactive collapsible/expandable JSON tree visualizer',
@@ -3297,7 +3311,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 5,
     seo: {
       title: 'JSON Minifier & Compressor - Free Online Tool',
-      metaDescription: 'Minify and compress JSON online. Strip whitespace and comments, view live byte savings and percentage reduction, and export to NDJSON. 100% client-side.',
+      metaDescription: 'Minify and compress JSON online. Strip whitespace and comments, view live byte savings and percentage reduction, and export to NDJSON. browser-based.',
       h1: 'Online JSON Minifier and Compressor',
       features: [
         'Instant whitespace and comment removal',
@@ -3337,7 +3351,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 5,
     seo: {
       title: 'JSON Unescape & Escape Stringifier - Free Online Tool',
-      metaDescription: 'Unescape stringified JSON into formatted objects or escape JSON for JavaScript, Python, cURL, Java, and SQL. Fast and 100% private in your browser.',
+      metaDescription: 'Unescape stringified JSON into formatted objects or escape JSON for JavaScript, Python, cURL, Java, and SQL. Fast and private by design in your browser.',
       h1: 'Online JSON Unescape and Stringifier Tool',
       features: [
         'Bidirectional conversion: Unescape String to JSON & Escape JSON to String',
@@ -3592,7 +3606,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 0,
     seo: {
       title: 'JWT Debugger - Decode & Verify JSON Web Tokens',
-      metaDescription: 'Decode and Verify JWTs online. Debug JSON Web Tokens, inspect claims, and check signatures (HS256). 100% Client-side.',
+      metaDescription: 'Decode and Verify JWTs online. Debug JSON Web Tokens, inspect claims, and check signatures (HS256). Browser-based.',
       h1: 'Online JWT Debugger',
       features: [
         'Decode Header & Payload',
@@ -3732,7 +3746,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 0,
     seo: {
       title: 'URL Encoder & Decoder - Online Tool | Free & Private',
-      metaDescription: 'Encode and decode URLs and URI components online for free. Percent-encoding for safe transmission. 100% private and secure.',
+      metaDescription: 'Encode and decode URLs and URI components online for free. Percent-encoding for safe transmission. private by design and secure.',
       h1: 'Online URL Encoder & Decoder',
       features: [
         'Safe percent-encoding',
@@ -3767,7 +3781,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 0,
     seo: {
       title: 'URL Parser - Break Down URLs Online | Free & Private',
-      metaDescription: 'Break down any URL into its component parts online for free. Inspect protocols, hostnames, paths, and query parameters. 100% private.',
+      metaDescription: 'Break down any URL into its component parts online for free. Inspect protocols, hostnames, paths, and query parameters. private by design.',
       h1: 'Online URL Parser & Structure Viewer',
       features: [
         'Visual component breakdown',
@@ -3802,7 +3816,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 0,
     seo: {
       title: 'User Agent Parser - Browser & Device Detection | Free Online',
-      metaDescription: 'Analyze User Agent strings online for free. Identify browsers, OS, and devices instantly. 100% private and secure.',
+      metaDescription: 'Analyze User Agent strings online for free. Identify browsers, OS, and devices instantly. private by design and secure.',
       h1: 'Online User Agent Parser',
       features: [
         'Detailed browser analysis',
@@ -3837,7 +3851,7 @@ export const toolsConfig: Tool[] = [
     maxFileSize: 0,
     seo: {
       title: 'HTML Entity Converter - Encode & Decode Entities Online',
-      metaDescription: 'Encode and decode HTML entities online for free. Safely escape HTML characters or unescape entities back to plain text. 100% private and secure.',
+      metaDescription: 'Encode and decode HTML entities online for free. Safely escape HTML characters or unescape entities back to plain text. private by design and secure.',
       h1: 'Online HTML Entity Converter',
       features: [
         'Secure HTML encoding',
@@ -3928,6 +3942,467 @@ export const toolsConfig: Tool[] = [
       ],
     },
   },
+// BEGIN GENERATED MIGRATED TOOLS (scripts/gen-tool-registry.mjs)
+  {
+    id: 'compress-image-size',
+    name: 'Compress Image Size',
+    slug: 'compress-image-size',
+    category: 'image',
+    categoryLabel: 'Image Tools',
+    description: 'Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview.',
+    longDescription: 'Compress Image Size reduces a photo\'s file size with a live quality slider and an optional width cap, showing the original and compressed versions side by side. As you drag the slider the image is re-encoded instantly and the new file size updates in real time, so you can trade quality for weight with your eyes on the result. It runs entirely in your browser, your image is not uploaded to our servers, and the download is a JPEG.',
+    keywords: ['compress', 'image', 'optimize', 'quality', 'resize', 'jpeg', 'size'],
+    icon: 'Minimize2',
+    acceptedFormats: ['.jpg', '.jpeg', '.png', '.webp'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Compress Image Size - Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview',
+      metaDescription: 'Compress Image Size reduces a photo\'s file size with a live quality slider and an optional width cap, showing the original and compressed versions side ...',
+      h1: 'Compress Image Size - Browser-Based Tool',
+      features: ['Add your image: Drop a PNG, JPG, or WebP onto the drop zone. It loads immediately and the width cap defaults to the image\'s native width so nothing is upscaled.', 'Set the target quality: Drag the quality slider from 10 to 100 percent. The image is re-encoded on the fly and the compressed preview and size counter update as you go.', 'Cap the width if needed: Enter a maximum width in pixels to scale the image down proportionally. The tool never upscales past the source resolution.', 'Compare side by side: Review the original and compressed images next to each other, along with the original size, compressed size, and the percentage of disk space saved.', 'Download the JPEG: Click Download compressed image to save the result as a JPEG, named after your original file with a -compressed suffix.'],
+      useCases: ['Get a photo under an email or upload size limit', 'Lighten large images so a web page loads faster', 'Resize a high-resolution photo down to a sensible width', 'Reduce a phone photo before sharing it in a chat', 'Trade a little quality for a much smaller file with instant visual feedback', 'Batch through several images quickly, one at a time, without any tool to install'],
+      faq: [
+        { question: 'Is Compress Image Size free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my image uploaded to a server?', answer: 'No. The image is re-encoded on a local canvas in your browser, so it not uploaded to our servers.' },
+        { question: 'What format is the output?', answer: 'The compressed image is always a JPEG. JPEG\'s lossy compression is what lets the quality slider shrink the file so effectively, which is ideal for photos.' },
+        { question: 'Will it make my image blurry?', answer: 'Only if you push the quality low. Because the preview updates live, you can see exactly where compression starts to show and stop at a setting that still looks good.' },
+        { question: 'Does it enlarge small images?', answer: 'No. The width cap defaults to the native width and the tool never upscales beyond the source resolution, so you only ever scale down.' }
+      ],
+    },
+  },
+  {
+    id: 'image-cropper',
+    name: 'Image Cropper',
+    slug: 'image-cropper',
+    category: 'image',
+    categoryLabel: 'Image Tools',
+    description: 'Crop an image to any region or aspect ratio, right in your browser.',
+    longDescription: 'Image Cropper lets you trim any photo or graphic down to just the region you want, straight in your browser. Drag a box over the image to select an area, or lock it to a common aspect ratio like 1:1, 4:3, 16:9, or 3:2 for perfectly proportioned crops. The selection maps to the image\'s true pixels, so what you cut is exactly what you get. Nothing is uploaded — your image not uploaded to our servers.',
+    keywords: ['image', 'crop', 'cut', 'trim', 'aspect'],
+    icon: 'Crop',
+    acceptedFormats: ['.jpg', '.jpeg', '.png', '.webp'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Image Cropper - Crop an image to any region or aspect ratio, right in your browser',
+      metaDescription: 'Image Cropper lets you trim any photo or graphic down to just the region you want, straight in your browser. Drag a box over the image to select an area...',
+      h1: 'Image Cropper - Browser-Based Tool',
+      features: ['Add your image: Drop a PNG, JPEG, or WebP onto the dropzone, or click to browse. The image appears on the canvas at full resolution, ready to crop.', 'Choose an aspect ratio: Leave it on Free to crop any shape, or pick 1:1, 4:3, 16:9, or 3:2. When a ratio is set, the selection box stays perfectly proportioned as you drag.', 'Select the crop area: Drag on the image to draw the crop box. The area outside dims so you can see the result, and the live dimensions show the exact pixel size and position.', 'Fine-tune the numbers: Type exact X, Y, Width, and Height values for pixel-perfect crops, or click Select whole image to reset the box to the full frame.', 'Crop and download: Click Crop & download PNG to save a lossless cut, or Download as JPEG for a smaller file. The output is the exact region you selected.'],
+      useCases: ['Crop a profile picture to a perfect square', 'Trim a screenshot down to the important part', 'Reframe a photo to 16:9 for a video thumbnail or slide', 'Remove borders, watermarks, or dead space from an image', 'Cut a product shot to a consistent 4:3 for a catalog', 'Extract one detail from a larger picture at full resolution'],
+      faq: [
+        { question: 'Is Image Cropper free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my image uploaded to a server?', answer: 'No. The image is decoded and cropped entirely in your browser using an HTML canvas, so it not uploaded to our servers.' },
+        { question: 'Does cropping lose any quality?', answer: 'No. Cropping copies the selected pixels at full resolution. Save as PNG to keep the exact pixels lossless; JPEG re-encodes for a smaller file.' },
+        { question: 'Can I crop to an exact size in pixels?', answer: 'Yes. Type precise Width and Height (and X/Y offset) into the number fields, or drag freely and then adjust the values for pixel-perfect results.' },
+        { question: 'What image formats are supported?', answer: 'Any format your browser can display — including PNG, JPEG, WebP, and GIF (first frame). You can export the crop as PNG or JPEG.' }
+      ],
+    },
+  },
+  {
+    id: 'exif-remover',
+    name: 'EXIF Remover',
+    slug: 'exif-remover',
+    category: 'image',
+    categoryLabel: 'Image Tools',
+    description: 'Strip EXIF metadata (location, camera, date) from a photo.',
+    longDescription: 'EXIF Remover strips the hidden metadata that cameras and phones bake into your photos — GPS coordinates, the exact date and time, the camera or phone model, and its serial number. It works by decoding the image and re-encoding only the visible pixels onto a fresh canvas, which leaves every metadata tag behind. Because it all runs in your browser, the photo is not uploaded to our servers, so cleaning it up is genuinely private.',
+    keywords: ['exif', 'metadata', 'privacy', 'strip', 'remove'],
+    icon: 'ShieldCheck',
+    acceptedFormats: ['.jpg', '.jpeg', '.png', '.webp'],
+    maxFileSize: 50,
+    seo: {
+      title: 'EXIF Remover - Strip EXIF metadata (location, camera, date) from a photo',
+      metaDescription: 'EXIF Remover strips the hidden metadata that cameras and phones bake into your photos — GPS coordinates, the exact date and time, the camera or phone mo...',
+      h1: 'EXIF Remover - Browser-Based Tool',
+      features: ['Add your photo: Drag a JPEG, PNG, or WebP onto the drop zone, or click to browse. The image is decoded locally so its pixels can be re-encoded without the metadata.', 'Choose an output format: PNG gives a lossless, definitively metadata-free file. JPEG keeps it a smaller photo-style file with an adjustable quality slider. Either way, no EXIF is written to the result.', 'Preview the clean image: The picture looks identical because only the invisible metadata is removed — the visible pixels are untouched (aside from optional JPEG compression you control).', 'Download the stripped image: Click Download to save the cleaned photo, named after your original file with a -clean suffix. Share it knowing the location and camera details are gone.'],
+      useCases: ['Remove GPS location before posting a photo publicly', 'Strip the camera model and serial number from an image', 'Clear the original capture date and time from a picture', 'Sanitize screenshots and photos before sharing them online', 'Protect your home or workplace location in a listing photo', 'Meet a platform or client requirement to submit metadata-free images'],
+      faq: [
+        { question: 'Is EXIF Remover free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my photo uploaded to a server?', answer: 'No. The image is decoded onto a local canvas and re-encoded in your browser, so the photo — and its metadata — not uploaded to our servers.' },
+        { question: 'How does it actually remove the metadata?', answer: 'The tool draws your image onto an HTML canvas, which keeps only the raw pixels, then exports a brand-new file from that canvas. EXIF, GPS, and other metadata blocks live outside the pixel data, so they simply aren\'t carried over into the new file.' },
+        { question: 'Does removing EXIF change how the photo looks?', answer: 'No visible change with PNG, which is lossless. With JPEG, the pixels are re-compressed at the quality you choose, so very low settings can soften detail slightly. In all cases the metadata is gone.' },
+        { question: 'Which metadata gets removed?', answer: 'All embedded metadata is dropped, including GPS location, the capture date and time, camera and lens model, serial number, exposure settings, and orientation and software tags. You get a clean image with just the picture itself.' }
+      ],
+    },
+  },
+  {
+    id: 'qr-code',
+    name: 'QR Code Generator',
+    slug: 'qr-code',
+    category: 'web',
+    categoryLabel: 'Web Tools',
+    description: 'Turn any text or URL into a downloadable QR code.',
+    longDescription: 'QR Code Generator turns any text, link, or short message into a scannable QR code you can download and use anywhere. Type your content, tune the size, error-correction level, and colours, and watch the code update live. Save it as a crisp PNG for print and screens or as an SVG that scales to any dimension without blurring. It runs entirely in your browser, so whatever you encode stays on your device.',
+    keywords: ['qr', 'code', 'generate', 'url', 'scan'],
+    icon: 'QrCode',
+    acceptedFormats: [],
+    maxFileSize: 0,
+    seo: {
+      title: 'QR Code Generator - Turn any text or URL into a downloadable QR code',
+      metaDescription: 'QR Code Generator turns any text, link, or short message into a scannable QR code you can download and use anywhere. Type your content, tune the size, e...',
+      h1: 'QR Code Generator - Browser-Based Tool',
+      features: ['Enter your content: Type or paste a URL, plain text, contact details, Wi-Fi credentials, or any short string into the Text or URL box. The QR code regenerates as you type.', 'Set the size: Use the Size slider to choose an output resolution from 128 up to 1024 pixels. Larger sizes are better for print; smaller ones are fine for on-screen use.', 'Pick an error-correction level: Choose L, M, Q, or H. Higher levels let the code still scan when part of it is damaged or covered — useful if you overlay a logo — at the cost of a denser pattern.', 'Customise the colours: Set the foreground and background colours to match your brand. Keep strong contrast (dark on light works best) so scanners read it reliably.', 'Download PNG or SVG: Click PNG for a ready-to-use raster image, or SVG for a vector file that stays sharp at any size. Both download instantly to your device.'],
+      useCases: ['Link to a website, landing page, or app download from a poster or flyer', 'Add a scannable menu, price list, or brochure to a printed sheet', 'Share Wi-Fi details or contact info without typing', 'Put a payment or donation link on packaging or a receipt', 'Add a quick link to business cards, stickers, or product labels', 'Drop a code into a slide deck so an audience can jump straight to a resource'],
+      faq: [
+        { question: 'Is the QR Code Generator free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my text or link sent to a server?', answer: 'No. The QR code is generated entirely in your browser, so whatever you encode not uploaded to our servers and is not uploaded to our servers.' },
+        { question: 'Do the QR codes expire or stop working?', answer: 'No. These are static QR codes — the content is baked directly into the pattern. They will keep scanning forever and never depend on our servers or a redirect.' },
+        { question: 'Should I download PNG or SVG?', answer: 'Use PNG for quick use on screens or when a tool needs a raster image. Choose SVG when you need to print large or resize the code, since vector files stay perfectly sharp at any dimension.' },
+        { question: 'Why won\'t my code scan?', answer: 'The most common causes are low contrast between foreground and background, or too much content packed into a small size. Keep a dark code on a light background, raise the size, and lower the error-correction level if the pattern looks too dense.' }
+      ],
+    },
+  },
+  {
+    id: 'barcode-generator',
+    name: 'Barcode Generator',
+    slug: 'barcode-generator',
+    category: 'web',
+    categoryLabel: 'Web Tools',
+    description: 'Generate 1D barcodes (Code128, EAN, UPC and more).',
+    longDescription: 'Barcode Generator creates standard 1D barcodes from your own data in seconds. Pick a symbology — Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, Pharmacode, or Codabar — type your value, and adjust the bar width, height, and label. Invalid input for strict formats like EAN and UPC is caught and explained rather than producing a broken code. Download the result as a PNG for printing or an SVG for perfectly sharp scaling, all without anything leaving your browser.',
+    keywords: ['barcode', 'generate', 'code128', 'ean', 'upc'],
+    icon: 'Barcode',
+    acceptedFormats: [],
+    maxFileSize: 0,
+    seo: {
+      title: 'Barcode Generator - Generate 1D barcodes (Code128, EAN, UPC and more)',
+      metaDescription: 'Barcode Generator creates standard 1D barcodes from your own data in seconds. Pick a symbology — Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, P...',
+      h1: 'Barcode Generator - Browser-Based Tool',
+      features: ['Choose a format: Select the barcode symbology from the Format menu. Each one has a sample value loaded automatically so you can see a valid code straight away.', 'Enter your data: Type the value to encode into the Data field. The hint under the box tells you what each format accepts — for example EAN-13 needs 12 or 13 digits and UPC-A needs 11 or 12.', 'Fix any validation errors: If the data doesn\'t fit the chosen format, a clear message explains what\'s expected instead of rendering an unscannable barcode. Adjust the value until the preview appears.', 'Style the barcode: Toggle the human-readable text on or off and use the sliders to set bar width and height so the code fits your label or packaging.', 'Download PNG or SVG: Click PNG for a raster image ready to place in a document, or SVG for a vector file that stays crisp at any print size.'],
+      useCases: ['Print product barcodes for retail inventory and shelf labels', 'Encode SKUs or asset tags for warehouse and stock management', 'Generate EAN-13 or UPC-A codes for packaging', 'Create Code 128 labels for shipping and logistics', 'Add scannable serial numbers to equipment or documents', 'Produce Pharmacode or Codabar symbols for specialised workflows'],
+      faq: [
+        { question: 'Is the Barcode Generator free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my data sent to a server?', answer: 'No. Barcodes are rendered entirely in your browser, so the values you encode not uploaded to our servers and are not uploaded to our servers.' },
+        { question: 'Which barcode formats are supported?', answer: 'Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, Pharmacode, and Codabar. Each format has its own rules for the characters and length it accepts, shown as a hint below the data field.' },
+        { question: 'Why does it say my value is invalid?', answer: 'Strict retail formats like EAN and UPC require an exact number of digits and a valid check digit. If your input doesn\'t match, the tool tells you what\'s expected rather than drawing a barcode that scanners would reject.' },
+        { question: 'Should I download PNG or SVG?', answer: 'Use PNG for quick placement in documents and screens. Choose SVG when you need to scale the barcode for large-format printing, because vector output stays perfectly sharp at any size — which matters for reliable scanning.' }
+      ],
+    },
+  },
+  {
+    id: 'password-generator',
+    name: 'Password Generator',
+    slug: 'password-generator',
+    category: 'crypto',
+    categoryLabel: 'Crypto & Security',
+    description: 'Generate strong, random passwords with custom rules.',
+    longDescription: 'Password Generator creates strong, random passwords that are hard to guess and easy to regenerate. Choose a length, decide which character types to include, optionally strip out look-alike characters, and produce one password or a whole batch at once. Every password is drawn with your browser\'s built-in cryptographic random number generator, so nothing is predictable and nothing is ever sent to a server.',
+    keywords: ['password', 'generate', 'random', 'secure', 'strong'],
+    icon: 'KeyRound',
+    acceptedFormats: [],
+    maxFileSize: 0,
+    seo: {
+      title: 'Password Generator - Generate strong, random passwords with custom rules',
+      metaDescription: 'Password Generator creates strong, random passwords that are hard to guess and easy to regenerate. Choose a length, decide which character types to incl...',
+      h1: 'Password Generator - Browser-Based Tool',
+      features: ['Set the length: Drag the Length slider anywhere from 4 to 64 characters. Longer passwords are exponentially harder to crack — 16 characters or more is a good baseline for important accounts.', 'Choose character types: Toggle uppercase, lowercase, numbers, and symbols on or off. Mixing all four maximises the character pool and the resulting strength. You need at least one type enabled.', 'Avoid look-alikes if needed: Turn on Exclude ambiguous to drop characters that are easy to confuse — 0, O, 1, l, and I — which is handy when a password has to be typed or read aloud.', 'Generate one or many: Use the How many slider to create up to 50 passwords in a single batch, perfect for setting up multiple accounts. The output refreshes automatically as you change options.', 'Copy or regenerate: Watch the strength meter and entropy estimate, then click Copy (or Copy all) to grab the results, or Regenerate for a fresh set that uses the same rules.'],
+      useCases: ['Create a unique, strong password for a new online account', 'Generate a batch of passwords when provisioning many users at once', 'Produce a passphrase-strength secret for a database, API key, or Wi-Fi network', 'Make readable passwords by excluding easily confused characters', 'Replace a weak or reused password with a random one', 'Quickly get a random string for tokens, salts, or test data'],
+      faq: [
+        { question: 'Is the Password Generator free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Are the passwords sent to a server?', answer: 'No. Passwords are generated entirely in your browser and not uploaded to our servers. Nothing is uploaded, logged, or stored anywhere.' },
+        { question: 'How random are the passwords?', answer: 'They use crypto.getRandomValues, your browser\'s cryptographically secure random number generator, with rejection sampling to remove modulo bias. This is far stronger than Math.random and suitable for real credentials.' },
+        { question: 'What does the strength meter mean?', answer: 'It estimates entropy in bits, calculated from the password length and the size of the character pool you selected. More bits means more possible combinations and a longer time to brute-force. Roughly, under 40 bits is weak, 64+ is strong, and 100+ is very strong.' },
+        { question: 'Should I turn on the exclude-ambiguous option?', answer: 'Only if a person will type or read the password. It removes 0, O, 1, l, and I to prevent mix-ups. It slightly shrinks the character pool, so leave it off for passwords you only ever copy and paste.' }
+      ],
+    },
+  },
+  {
+    id: 'uuid-generator',
+    name: 'UUID Generator',
+    slug: 'uuid-generator',
+    category: 'crypto',
+    categoryLabel: 'Crypto & Security',
+    description: 'Generate random UUIDs (v4) individually or in bulk.',
+    longDescription: 'UUID Generator creates random version-4 UUIDs — the universally unique identifiers used as primary keys, request IDs, and reference tokens across databases and APIs. Generate a single UUID or up to a hundred at once, switch between upper and lower case, and toggle the hyphens on or off to match whatever format your system expects. Everything is produced in your browser with a cryptographically secure random source and can be copied or downloaded in one click.',
+    keywords: ['uuid', 'guid', 'generate', 'random', 'id'],
+    icon: 'Fingerprint',
+    acceptedFormats: [],
+    maxFileSize: 0,
+    seo: {
+      title: 'UUID Generator - Generate random UUIDs (v4) individually or in bulk',
+      metaDescription: 'UUID Generator creates random version-4 UUIDs — the universally unique identifiers used as primary keys, request IDs, and reference tokens across databa...',
+      h1: 'UUID Generator - Browser-Based Tool',
+      features: ['Choose how many: Drag the How many slider from 1 to 100. A fresh batch is generated the moment the page loads and whenever you regenerate.', 'Pick a format: Toggle Uppercase to get A-F hex in capitals, and Include hyphens to switch between the standard 8-4-4-4-12 layout and a compact 32-character form.', 'Regenerate as needed: Click Regenerate to replace the whole list with brand-new random UUIDs using your current settings. Formatting changes apply instantly without regenerating.', 'Copy individual values: Each UUID has its own copy button, so you can grab exactly the one you need without selecting text by hand.', 'Copy all or download: Use Copy all to place every UUID on the clipboard, one per line, or download them as a plain uuids.txt file for scripts and seed data.'],
+      useCases: ['Create primary keys or foreign keys for database rows', 'Generate request, trace, or correlation IDs for logging', 'Produce idempotency keys for API calls', 'Seed test data and fixtures with unique identifiers', 'Name files, resources, or objects so they never collide', 'Bulk-generate identifiers for a data migration or import'],
+      faq: [
+        { question: 'Is the UUID Generator free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Are the UUIDs sent to a server?', answer: 'No. They are generated entirely in your browser and not uploaded to our servers. Nothing is uploaded or stored.' },
+        { question: 'What version of UUID does this create?', answer: 'Version 4 — random UUIDs. They are produced with crypto.randomUUID (with a secure crypto.getRandomValues fallback), so the version and variant bits follow RFC 4122 exactly.' },
+        { question: 'How likely are two UUIDs to collide?', answer: 'Practically impossible. A v4 UUID has 122 random bits, so you would need to generate billions of them before a collision became even remotely likely. They are safe to use as unique keys.' },
+        { question: 'Can I get them without hyphens or in uppercase?', answer: 'Yes. Turn off Include hyphens for a compact 32-character string, and turn on Uppercase to capitalise the hex digits. The changes apply to the whole list immediately.' }
+      ],
+    },
+  },
+  {
+    id: 'protect-pdf',
+    name: 'Protect PDF',
+    slug: 'protect-pdf',
+    category: 'pdf',
+    categoryLabel: 'PDF Tools',
+    description: 'Add a password and encryption to keep a PDF private.',
+    longDescription: 'Protect PDF adds a real password to a PDF, so anyone who opens it — in Acrobat, Preview, Chrome, or any standard reader — has to type the password first. The file is encrypted with AES-256 using the PDF standard security handler, and all of it happens inside your browser tab: your document and your password are not uploaded to our servers, not uploaded to our servers, and not uploaded to our servers.',
+    keywords: ['pdf', 'protect', 'password', 'encrypt', 'secure', 'lock', 'aes'],
+    icon: 'Lock',
+    acceptedFormats: ['.pdf'],
+    maxFileSize: 100,
+    seo: {
+      title: 'Protect PDF - Add a password and encryption to keep a PDF private',
+      metaDescription: 'Protect PDF adds a real password to a PDF, so anyone who opens it — in Acrobat, Preview, Chrome, or any standard reader — has to type the password first...',
+      h1: 'Protect PDF - Browser-Based Tool',
+      features: ['Add your PDF: Drop a PDF in or click to browse. It\'s read straight into this browser tab — nothing is sent to a server.', 'Choose a password: Type the password you want readers to enter. It must be at least 8 characters, and a strength meter shows how solid your choice looks as you type.', 'Confirm it: Re-enter the same password in the confirm field. Since a forgotten password can\'t be recovered, this catches typos before the file is encrypted.', 'Protect and download: Click Protect & download. The PDF is encrypted in your browser and saved as <name>-protected.pdf, ready to send.', 'Test before you share: Open the downloaded file in your PDF reader and check it asks for the password. Store the password somewhere safe — a password manager is ideal.'],
+      useCases: ['Email a contract, invoice, or payslip without leaving it readable to anyone who gets the file', 'Protect scanned ID documents, bank statements, or medical records before sharing', 'Lock a confidential report so only the intended recipients can open it', 'Add a password to tax paperwork before sending it to an accountant', 'Keep sensitive HR or legal documents private in shared cloud storage', 'Secure a PDF on a USB stick or external drive in case it\'s lost'],
+      faq: [
+        { question: 'Is Protect PDF free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my PDF or password uploaded to your servers?', answer: 'No. The encryption runs entirely in your browser using JavaScript, so the document and the password you type not uploaded to our servers. There\'s no server to upload to and nothing is stored or logged.' },
+        { question: 'What encryption is used?', answer: 'AES-256 via the PDF standard security handler — the same password-on-open protection Acrobat and other mainstream PDF tools produce. Your password is set as both the user password (needed to open the file) and the owner password, and the document\'s contents are genuinely encrypted, not just flagged as restricted.' },
+        { question: 'What happens if I forget the password?', answer: 'The file cannot be opened, and nobody can recover it — not you, not us. Because the password is never transmitted or stored anywhere, there is no reset link and no back door. Save it in a password manager before you share the file.' },
+        { question: 'Can I protect a PDF that already has a password?', answer: 'Not directly — an already-encrypted PDF has to be opened with its current password before a new one can be applied, so the tool will tell you to remove the existing password first. Use Unlock PDF if you know the current password, then protect the result.' }
+      ],
+    },
+  },
+  {
+    id: 'extract-pdf-images',
+    name: 'Extract Images from PDF',
+    slug: 'extract-pdf-images',
+    category: 'pdf',
+    categoryLabel: 'PDF Tools',
+    description: 'Pull the embedded images out of a PDF and download them.',
+    longDescription: 'Extract Images from PDF turns each page of your document into a high-resolution PNG you can save individually or download together as a ZIP. It renders every page at 2x with pdfjs, so text and graphics stay crisp enough to reuse in slides, docs, or on the web. The whole process runs in your browser — the PDF is not uploaded to our servers — so it\'s a fast, private way to get picture versions of your pages.',
+    keywords: ['pdf', 'images', 'extract', 'save', 'pictures'],
+    icon: 'Images',
+    acceptedFormats: ['.pdf'],
+    maxFileSize: 100,
+    seo: {
+      title: 'Extract Images from PDF - Pull the embedded images out of a PDF and download them',
+      metaDescription: 'Extract Images from PDF turns each page of your document into a high-resolution PNG you can save individually or download together as a ZIP. It renders ...',
+      h1: 'Extract Images from PDF - Browser-Based Tool',
+      features: ['Add your PDF: Drop a PDF onto the page or click to browse. A badge tracks progress as each page is rendered to an image.', 'Watch the pages render: Each page is drawn onto a canvas at double resolution and appears as a PNG thumbnail as soon as it\'s ready.', 'Download single pages: Use the download icon on any page to save just that image as a PNG named after your file and its page number.', 'Or grab everything as a ZIP: Click Download all as ZIP to bundle every page image into a single archive, built entirely in your browser with JSZip.'],
+      useCases: ['Turn PDF pages into PNGs for a slide deck or presentation', 'Save a page as an image to embed on a web page', 'Share a single page as a picture without sending the whole file', 'Create image thumbnails of a document for a gallery', 'Get a picture of a certificate or diploma page', 'Export a poster or flyer PDF as an image for social media'],
+      faq: [
+        { question: 'Is Extract Images from PDF free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my PDF uploaded to extract images?', answer: 'No. Every page is rendered to an image entirely in your browser with pdfjs, and the ZIP is built locally with JSZip, so nothing ever leaves your device.' },
+        { question: 'Does it pull out the original embedded photos, or a picture of each page?', answer: 'It renders a high-resolution picture of each whole page — text, graphics, and photos combined. This is the most reliable approach and works on any PDF, rather than trying to isolate individual embedded image objects.' },
+        { question: 'What resolution are the images?', answer: 'Each page is rendered at 2x its native size, which keeps text sharp and the images large enough for print or on-screen use.' },
+        { question: 'What format are the images?', answer: 'Pages are saved as lossless PNG files, so there\'s no compression artefacting around text or fine lines.' }
+      ],
+    },
+  },
+  {
+    id: 'trim-audio',
+    name: 'Trim Audio',
+    slug: 'trim-audio',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'Cut an audio clip to a precise start and end point.',
+    longDescription: 'Trim Audio lets you cut a clip down to just the section you want, right in your browser. Drop in an MP3, WAV, M4A, or OGG file, drag the start and end sliders to mark the section, and download the result. All decoding and slicing happens locally with the Web Audio API, so your file is not uploaded to our servers.',
+    keywords: ['audio', 'trim', 'cut', 'mp3', 'wav', 'ffmpeg'],
+    icon: 'Scissors',
+    acceptedFormats: ['.mp3', '.wav', '.ogg', '.m4a'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Trim Audio - Cut an audio clip to a precise start and end point',
+      metaDescription: 'Trim Audio lets you cut a clip down to just the section you want, right in your browser. Drop in an MP3, WAV, M4A, or OGG file, drag the start and end s...',
+      h1: 'Trim Audio - Browser-Based Tool',
+      features: ['Add your audio: Drag a file onto the drop zone or click to browse. MP3, WAV, M4A, and OGG are supported. The tool decodes it in the background and shows a playable preview.', 'Set the start point: Drag the Start slider to where the clip should begin. The timestamp beside it updates live so you can land on the exact moment.', 'Set the end point: Drag the End slider to where the clip should stop. The two handles clamp against each other, and the panel shows the resulting clip length.', 'Trim and download: Click Trim & download WAV to slice the selection and save it. Everything runs on your device, so nothing leaves your browser.'],
+      useCases: ['Cut silence or dead air from the start and end of a recording', 'Grab a short ringtone or sample from a longer track', 'Isolate a single quote or line from an interview', 'Shorten a voice memo before sharing it', 'Extract a loop-worthy section from a song', 'Remove a false start from the beginning of a take'],
+      faq: [
+        { question: 'Is Trim Audio free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Do you upload my audio to a server?', answer: 'No. The file is decoded and trimmed entirely in your browser with the Web Audio API, so it not uploaded to our servers.' },
+        { question: 'What format is the trimmed file?', answer: 'The clip is saved as a WAV file. WAV is uncompressed, so the download may be larger than a compressed MP3 source of the same length.' },
+        { question: 'Which formats can I trim?', answer: 'Any audio your browser can decode — MP3, WAV, M4A, and OGG all work well. The output is always WAV regardless of the input format.' },
+        { question: 'Is there a length or file-size limit?', answer: 'There is no fixed limit because nothing is uploaded. Very long files use more memory to decode, so shorter clips process fastest.' }
+      ],
+    },
+  },
+  {
+    id: 'audio-equalizer',
+    name: 'Equalizer',
+    slug: 'audio-equalizer',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'Shape the sound with a multi-band graphic equalizer.',
+    longDescription: 'Equalizer lets you reshape the tone of an audio file with a five-band graphic EQ, right in your browser. Boost or cut each band by up to 12 dB across sub-bass, bass, low mids, presence, and air, then download the result. The filtering runs on the Web Audio API on your device, so your file is not uploaded to our servers.',
+    keywords: ['audio', 'equalizer', 'eq', 'bass', 'treble', 'bands'],
+    icon: 'SlidersHorizontal',
+    acceptedFormats: ['.mp3', '.wav', '.ogg', '.m4a'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Equalizer - Shape the sound with a multi-band graphic equalizer',
+      metaDescription: 'Equalizer lets you reshape the tone of an audio file with a five-band graphic EQ, right in your browser. Boost or cut each band by up to 12 dB across su...',
+      h1: 'Equalizer - Browser-Based Tool',
+      features: ['Add your audio: Drag an MP3, WAV, M4A, or OGG file onto the drop zone. The tool decodes it and shows a playable preview with its duration.', 'Adjust the five bands: Each slider covers a frequency range — 60 Hz (Sub), 230 Hz (Bass), 910 Hz (Low mid), 3.6 kHz (Presence), and 14 kHz (Air). Move any slider between -12 and +12 dB to cut or boost that band.', 'Dial in your curve: The dB value beside each band updates as you drag. Use Reset to flat to return every band to 0 dB and start again.', 'Apply and download: Click Apply EQ & download to render the audio through the filter chain and save it. Everything happens locally, so nothing is uploaded.'],
+      useCases: ['Add warmth by boosting the bass on a thin recording', 'Tame harsh, sibilant highs by cutting the air band', 'Bring a voice forward by lifting the presence band', 'Reduce boominess by trimming the sub-bass', 'Add clarity to a muddy mix by shaping the low mids', 'Brighten a dull podcast or lecture recording'],
+      faq: [
+        { question: 'Is Equalizer free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Do you upload my audio to a server?', answer: 'No. The EQ is applied entirely in your browser using the Web Audio API\'s peaking filters, so the file not uploaded to our servers.' },
+        { question: 'How many bands does the equalizer have?', answer: 'Five fixed bands centered at 60 Hz, 230 Hz, 910 Hz, 3.6 kHz, and 14 kHz, spanning sub-bass through the high \'air\' range.' },
+        { question: 'How much can I boost or cut each band?', answer: 'Each band ranges from -12 dB to +12 dB in 1 dB steps. Large boosts can raise the overall level, so cut elsewhere if the result clips.' },
+        { question: 'What format is the output?', answer: 'The processed audio is saved as a WAV file. WAV is uncompressed, so the download may be larger than a compressed source of the same length.' }
+      ],
+    },
+  },
+  {
+    id: 'reverse-audio',
+    name: 'Reverse Audio',
+    slug: 'reverse-audio',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'Play a track backwards and export the reversed result.',
+    longDescription: 'Reverse Audio plays any clip backwards and saves the flipped version, all inside your browser. Drop in an MP3, WAV, M4A, or OGG file, click one button, and preview the reversed result before downloading. Every sample is flipped end to end with the Web Audio API on your device, so your file is not uploaded to our servers.',
+    keywords: ['audio', 'reverse', 'backwards', 'reversed', 'effect'],
+    icon: 'Repeat',
+    acceptedFormats: ['.mp3', '.wav', '.ogg', '.m4a'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Reverse Audio - Play a track backwards and export the reversed result',
+      metaDescription: 'Reverse Audio plays any clip backwards and saves the flipped version, all inside your browser. Drop in an MP3, WAV, M4A, or OGG file, click one button, ...',
+      h1: 'Reverse Audio - Browser-Based Tool',
+      features: ['Add your audio: Drag a file onto the drop zone or click to browse. MP3, WAV, M4A, and OGG all work. The tool decodes it and shows a playable preview with its duration.', 'Reverse it: Click Reverse & download WAV. Every channel is flipped sample by sample so the audio plays back to front.', 'Compare the result: A reversed preview player appears beneath the button so you can play the flipped audio and compare it against the original above.', 'Download: The reversed WAV downloads automatically when you run the tool. All processing is local, so nothing is uploaded.'],
+      useCases: ['Create a reverse-cymbal or backwards swell for a track', 'Design reversed sound effects for video or games', 'Check a recording for hidden backmasked messages', 'Make an eerie backwards vocal or ambience', 'Build a reversed intro that leads into a downbeat', 'Explore how a familiar sound behaves played in reverse'],
+      faq: [
+        { question: 'Is Reverse Audio free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Do you upload my audio to a server?', answer: 'No. The audio is decoded and reversed entirely in your browser with the Web Audio API, so it not uploaded to our servers.' },
+        { question: 'What format is the reversed file?', answer: 'The result is saved as a WAV file. WAV is uncompressed, so the download may be larger than a compressed source of the same length.' },
+        { question: 'Does reversing lose any quality?', answer: 'No. Reversing simply flips the order of the samples, so no audio quality is lost in the process itself.' },
+        { question: 'Which formats can I reverse?', answer: 'Any audio your browser can decode — MP3, WAV, M4A, and OGG all work. The output is always a WAV file.' }
+      ],
+    },
+  },
+  {
+    id: 'audio-mixer',
+    name: 'Audio Mixer',
+    slug: 'audio-mixer',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'Layer multiple audio tracks together into a single mix.',
+    longDescription: 'Audio Mixer layers several audio files into one track, right in your browser. Add as many clips as you like, then set each track\'s volume, nudge its start offset, or mute it while you dial in the balance — the tool plays them together and renders a single WAV. Because it uses the Web Audio API locally, your files are mixed on your own device and not uploaded to our servers.',
+    keywords: ['audio', 'mixer', 'combine', 'layer', 'tracks'],
+    icon: 'Blend',
+    acceptedFormats: ['.mp3', '.wav', '.ogg', '.m4a'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Audio Mixer - Layer multiple audio tracks together into a single mix',
+      metaDescription: 'Audio Mixer layers several audio files into one track, right in your browser. Add as many clips as you like, then set each track\'s volume, nudge its sta...',
+      h1: 'Audio Mixer - Browser-Based Tool',
+      features: ['Add your tracks: Drop two or more audio files onto the dropzone. Each is decoded in the browser and added as its own track with independent controls. MP3, WAV, M4A, OGG, and FLAC all work.', 'Balance the volumes: Use each track\'s Volume slider (0–150%) to blend them. Turn a backing track down and a vocal up until the mix sounds right.', 'Line up the timing: Set a Start offset in seconds to delay a track so it comes in later — handy for layering a sound effect, a second verse, or a drop over a bed.', 'Mute while you work: Toggle Mute on any track to solo the rest and hear how a layer changes the mix, without removing it. Unmute to bring it back instantly.', 'Preview and export: Click Preview mix to hear all tracks play together, then Download mix.wav to save the combined result as a high-quality WAV file.'],
+      useCases: ['Lay a voiceover over a background music bed', 'Layer a beat, bassline, and melody into one loop', 'Add sound effects on top of a narration at set moments', 'Blend two versions of a take to taste', 'Combine ambience with a spoken track for a podcast intro', 'Build a simple multitrack mixdown without installing software'],
+      faq: [
+        { question: 'Is Audio Mixer free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Are my audio files uploaded anywhere?', answer: 'No. All decoding, mixing, and rendering happen locally in your browser with the Web Audio API, so your files not uploaded to our servers.' },
+        { question: 'What if my files have different sample rates?', answer: 'That\'s fine. The mixer resamples every track to the highest sample rate among them, so files recorded at different rates line up and play back at the correct speed.' },
+        { question: 'How long can the mix be?', answer: 'The output length matches the track that finishes last, including its start offset. Very long or numerous tracks use more memory, so keep an eye on browser performance for large projects.' },
+        { question: 'What format is the download?', answer: 'The mix is exported as a 16-bit PCM WAV file — a lossless, universally supported format you can import into any editor or convert further with the Audio Converter tool.' }
+      ],
+    },
+  },
+  {
+    id: 'metronome',
+    name: 'Metronome',
+    slug: 'metronome',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'A precise browser metronome with adjustable tempo and time signature.',
+    longDescription: 'Metronome is a precise, click-and-play practice tool for your browser. Set any tempo from 30 to 300 BPM, choose a time signature, accent the downbeat, and follow along with the visual beat indicator. It uses the Web Audio clock to schedule each tick ahead of time, so the timing stays rock-solid even when your tab is busy — and it needs no files, downloads, or sign-up.',
+    keywords: ['metronome', 'tempo', 'bpm', 'beat', 'practice'],
+    icon: 'Timer',
+    acceptedFormats: [],
+    maxFileSize: 0,
+    seo: {
+      title: 'Metronome - A precise browser metronome with adjustable tempo and time signature',
+      metaDescription: 'Metronome is a precise, click-and-play practice tool for your browser. Set any tempo from 30 to 300 BPM, choose a time signature, accent the downbeat, a...',
+      h1: 'Metronome - Browser-Based Tool',
+      features: ['Set your tempo: Drag the tempo slider, type an exact BPM, or use the plus and minus buttons for fine adjustments. Anything from 30 to 300 beats per minute is supported.', 'Choose a time signature: Pick how many beats are in each bar — 2, 3, 4, 5, 6, 7, or 8. The beat dots update to match, so you can practise in 3/4, 6/8, or odd meters.', 'Accent the downbeat: Leave \'Accent the first beat\' on to hear a higher-pitched click on beat one, which makes it easy to feel the start of every bar. Turn it off for a steady, even pulse.', 'Press Start: Click Start to begin. The first click may need a tap because browsers only allow sound after a user action. The moving highlight shows exactly which beat is sounding.', 'Tap the tempo: Not sure of the BPM? Click Tap tempo in time with a song and the metronome averages your taps to match its speed. Adjust the volume to sit comfortably under your instrument.'],
+      useCases: ['Practise an instrument at a steady, controlled tempo', 'Gradually speed up a passage by nudging the BPM higher', 'Rehearse in odd time signatures like 5/4 or 7/8', 'Find a song\'s tempo with tap tempo', 'Keep a band or vocal practice locked to the beat', 'Work on timing and rhythm without installing an app'],
+      faq: [
+        { question: 'Is the Metronome free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Does it send anything to a server?', answer: 'No. The metronome generates its clicks entirely in your browser with the Web Audio API. Nothing is recorded, and no data ever leaves your device.' },
+        { question: 'Why do I have to click Start before I hear anything?', answer: 'Browsers block audio until you interact with the page. The metronome creates its audio engine the moment you press Start, which is why the first click follows your action.' },
+        { question: 'How accurate is the timing?', answer: 'Ticks are scheduled ahead of time against the Web Audio clock rather than a plain timer, so the beat stays precise and doesn\'t drift even if the browser is briefly busy.' },
+        { question: 'Can I use unusual time signatures?', answer: 'Yes. You can set 2 to 8 beats per bar, so meters like 3/4, 5/4, 6/8, and 7/8 are all easy to practise with a clear accent on beat one.' }
+      ],
+    },
+  },
+  {
+    id: 'change-audio-volume',
+    name: 'Change Volume',
+    slug: 'change-audio-volume',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'Normalize, boost, or reduce an audio track\'s loudness.',
+    longDescription: 'Change Volume raises or lowers the loudness of an audio file and saves the adjusted version, all inside your browser. Drop in an MP3, WAV, M4A, or OGG file and move a single slider from 0% up to 400% of the original level. The gain is applied with the Web Audio API on your device, so your file is not uploaded to our servers.',
+    keywords: ['audio', 'volume', 'gain', 'normalize', 'loud', 'quiet'],
+    icon: 'Volume2',
+    acceptedFormats: ['.mp3', '.wav', '.ogg', '.m4a'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Change Volume - Normalize, boost, or reduce an audio track\'s loudness',
+      metaDescription: 'Change Volume raises or lowers the loudness of an audio file and saves the adjusted version, all inside your browser. Drop in an MP3, WAV, M4A, or OGG f...',
+      h1: 'Change Volume - Browser-Based Tool',
+      features: ['Add your audio: Drag a file onto the drop zone or click to browse. The tool decodes it and shows a playable preview alongside its name, size, and duration.', 'Set the volume: Drag the Volume slider between 0% and 400%. 100% keeps the original level, values below reduce it, and values above amplify it.', 'Watch for clipping: Boosting well above 100% can push loud peaks past the maximum and cause distortion. Nudge the level down if the result sounds harsh.', 'Apply and download: Click Apply & download to render the new level and save it. All processing happens locally, so nothing is uploaded.'],
+      useCases: ['Boost a quiet recording that is hard to hear', 'Turn down a clip that is uncomfortably loud', 'Even out the level of a voice memo before sharing', 'Amplify a faint interview or lecture capture', 'Reduce a backing track so it sits under narration', 'Rescue audio recorded too far from the microphone'],
+      faq: [
+        { question: 'Is Change Volume free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Do you upload my audio to a server?', answer: 'No. The gain change is applied entirely in your browser with the Web Audio API, so the file not uploaded to our servers.' },
+        { question: 'What format is the output?', answer: 'The adjusted audio is saved as a WAV file. WAV is uncompressed, so the download may be larger than a compressed source of the same length.' },
+        { question: 'Why does the loud version sound distorted?', answer: 'Amplifying above 100% can push peaks beyond the maximum level, which clips and distorts them. Lower the percentage until the audio stays clean.' },
+        { question: 'How high can I turn the volume up?', answer: 'The slider goes up to 400% — four times the original level. That much gain will clip most material, so use the highest settings only on very quiet audio.' }
+      ],
+    },
+  },
+  {
+    id: 'audio-joiner',
+    name: 'Audio Joiner',
+    slug: 'audio-joiner',
+    category: 'audio',
+    categoryLabel: 'Audio Tools',
+    description: 'Concatenate multiple audio files into one seamless track.',
+    longDescription: 'Audio Joiner stitches two or more clips into a single continuous file, right in your browser. Add your files, drag them into the order you want, and download the combined result. Each clip is decoded and concatenated with the Web Audio API on your device, so nothing is ever uploaded.',
+    keywords: ['audio', 'join', 'merge', 'concat', 'combine', 'playlist'],
+    icon: 'ListPlus',
+    acceptedFormats: ['.mp3', '.wav', '.ogg', '.m4a'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Audio Joiner - Concatenate multiple audio files into one seamless track',
+      metaDescription: 'Audio Joiner stitches two or more clips into a single continuous file, right in your browser. Add your files, drag them into the order you want, and dow...',
+      h1: 'Audio Joiner - Browser-Based Tool',
+      features: ['Add your clips: Drag two or more audio files onto the drop zone, or click to browse. MP3, WAV, M4A, AAC, OGG, FLAC, and WebM are accepted, and you can keep adding more with the smaller drop zone below the list.', 'Set the order: Reorder the list by dragging the handle on each row, or use the up and down arrows. The numbered badges show the exact sequence the clips will play in.', 'Trim the lineup: Remove any clip you do not want with its X button. You need at least two clips in the list before joining.', 'Join and download: Click Join clips to concatenate them into one WAV, which downloads automatically. All the work happens locally, so nothing is uploaded.'],
+      useCases: ['Combine several voice memos into one recording', 'Stitch podcast segments into a single episode file', 'Assemble music clips into one continuous mix', 'Merge chapters of an audiobook into one file', 'Chain sound effects into a single cue', 'Join interview parts recorded separately into one track'],
+      faq: [
+        { question: 'Is Audio Joiner free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Do you upload my audio to a server?', answer: 'No. Every clip is decoded and joined entirely in your browser with the Web Audio API, so your files not uploaded to our servers.' },
+        { question: 'Do my clips need to be the same format?', answer: 'No — you can mix formats the browser can decode. However, all clips are joined at the first file\'s sample rate and are assumed to share it. If they use different sample rates, convert them to a common rate first, or the joined result may play at the wrong speed.' },
+        { question: 'What format is the joined file?', answer: 'The combined audio is saved as a single WAV file. WAV is uncompressed, so the download may be larger than the compressed sources added together.' },
+        { question: 'How many clips can I join at once?', answer: 'You need at least two, and there is no fixed upper limit. Because everything is processed on your device, more and longer clips simply use more memory.' }
+      ],
+    },
+  },
+  {
+    id: 'gif-speed',
+    name: 'Change GIF Speed',
+    slug: 'gif-speed',
+    category: 'video',
+    categoryLabel: 'Video Tools',
+    description: 'Speed up or slow down animated GIFs, from 0.25x to 4x.',
+    longDescription: 'Change GIF Speed makes an animated GIF play faster or slower, anywhere from 0.25x to 4x, by decoding every frame and re-encoding a brand-new GIF. It composites frames correctly, honoring frame offsets and disposal, then rewrites the frame delays for your chosen speed. All of it happens in your browser, so your GIF is not uploaded to our servers, and you can see the new duration and file size before you download.',
+    keywords: ['gif', 'speed', 'slow', 'fast', 'animation', 'frames'],
+    icon: 'Gauge',
+    acceptedFormats: ['.gif'],
+    maxFileSize: 50,
+    seo: {
+      title: 'Change GIF Speed - Speed up or slow down animated GIFs, from 0.25x to 4x',
+      metaDescription: 'Change GIF Speed makes an animated GIF play faster or slower, anywhere from 0.25x to 4x, by decoding every frame and re-encoding a brand-new GIF. It com...',
+      h1: 'Change GIF Speed - Browser-Based Tool',
+      features: ['Add your GIF: Drop an animated GIF onto the drop zone. The tool verifies the GIF signature, then decodes and composites each frame, showing decoding progress as it works.', 'Review the original: See the source GIF alongside its size, dimensions, frame count, and total duration, so you know exactly what you are working with.', 'Set the playback speed: Drag the speed slider or tap a preset chip (0.5x, 1x, 1.5x, 2x, 3x). Above 1x speeds it up and below 1x slows it down. The projected new duration updates live.', 'Render the new GIF: Click Render GIF to re-encode all frames with adjusted delays, with a progress bar as it quantizes and writes each frame.', 'Download the result: Preview the re-timed GIF, check its new file size, and download it — named after your original with the speed appended, like clip-2x.gif.'],
+      useCases: ['Speed up a slow screen-recording GIF so it gets to the point faster', 'Slow down a fast reaction GIF so the detail is easier to see', 'Tune the pace of a looping animation for a README or docs page', 'Make a tutorial GIF play at a comfortable, followable speed', 'Shorten a long GIF\'s runtime by speeding it up', 'Create a slow-motion version of a quick clip'],
+      faq: [
+        { question: 'Is Change GIF Speed free?', answer: 'Yes. Every tool is free — no account or sign-up required.' },
+        { question: 'Is my GIF uploaded to a server?', answer: 'No. The GIF is decoded and re-encoded entirely in your browser, so it not uploaded to our servers.' },
+        { question: 'How does changing the speed actually work?', answer: 'The tool decodes every frame and re-encodes a new GIF, dividing each frame\'s delay by your speed factor. Faster speed means shorter delays; slower means longer ones. The frames themselves are unchanged — only their timing is rewritten.' },
+        { question: 'Why can\'t my GIF go as fast as I set it?', answer: 'Browsers clamp GIF frame delays to a minimum of about 20 ms. If speeding up would push frames below that, they hit the floor, and the tool tells you how many frames were clamped so playback may be a little slower than the slider suggests.' },
+        { question: 'Will the re-encoded GIF look identical?', answer: 'Each frame is re-quantized to a 256-color palette during encoding, so there can be a very slight color shift, but for typical GIFs the result looks the same. Only the playback timing changes.' }
+      ],
+    },
+  }
+// END GENERATED MIGRATED TOOLS
 ];
 
 // ============================================
