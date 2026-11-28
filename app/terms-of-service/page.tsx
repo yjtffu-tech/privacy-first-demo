@@ -3,10 +3,10 @@ import { FileText, AlertCircle, CheckCircle, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
     title: 'Terms of Service',
-    description: 'Read the Terms of Service for Privacy-First Toolbox. Understand your rights and responsibilities when using our free online tools.',
+    description: 'Read the Terms of Service for Leyun Tools. Understand your rights and responsibilities when using our free online tools.',
     openGraph: {
-        title: 'Terms of Service | Privacy-First Toolbox',
-        description: 'Read the Terms of Service for Privacy-First Toolbox.',
+        title: 'Terms of Service | Leyun Tools',
+        description: 'Read the Terms of Service for Leyun Tools.',
     },
 };
 
@@ -24,7 +24,7 @@ export default function TermsOfServicePage() {
                             Terms of Service
                         </h1>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            Please read these terms carefully before using Privacy-First Toolbox.
+                            Please read these terms carefully before using Leyun Tools.
                         </p>
                         <p className="mt-4 text-sm text-muted-foreground">
                             Last updated: January 25, 2026
@@ -68,7 +68,7 @@ export default function TermsOfServicePage() {
 
                         <h2>1. Acceptance of Terms</h2>
                         <p>
-                            By accessing or using Privacy-First Toolbox (the &quot;Service&quot;), you agree to be bound by
+                            By accessing or using Leyun Tools (the &quot;Service&quot;), you agree to be bound by
                             these Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, please do not
                             use our Service.
                         </p>
@@ -79,7 +79,7 @@ export default function TermsOfServicePage() {
 
                         <h2>2. Description of Service</h2>
                         <p>
-                            Privacy-First Toolbox provides free online tools for file conversion and manipulation,
+                            Leyun Tools provides free online tools for file conversion and manipulation,
                             including but not limited to:
                         </p>
                         <ul>
@@ -120,7 +120,7 @@ export default function TermsOfServicePage() {
 
                         <h3>Our Content</h3>
                         <p>
-                            The Service, including its design, code, and branding, is owned by Privacy-First Toolbox
+                            The Service, including its design, code, and branding, is owned by Leyun Tools
                             and protected by intellectual property laws. You may not copy, modify, or distribute
                             our Service without permission.
                         </p>
@@ -142,7 +142,7 @@ export default function TermsOfServicePage() {
 
                         <h2>6. Limitation of Liability</h2>
                         <p>
-                            TO THE MAXIMUM EXTENT PERMITTED BY LAW, PRIVACY-FIRST TOOLBOX SHALL NOT BE LIABLE FOR:
+                            TO THE MAXIMUM EXTENT PERMITTED BY LAW, LEYUN TOOLS SHALL NOT BE LIABLE FOR:
                         </p>
                         <ul>
                             <li>Any indirect, incidental, special, consequential, or punitive damages</li>
@@ -156,7 +156,7 @@ export default function TermsOfServicePage() {
 
                         <h2>7. Indemnification</h2>
                         <p>
-                            You agree to indemnify and hold harmless Privacy-First Toolbox, its operators, and
+                            You agree to indemnify and hold harmless Leyun Tools, its operators, and
                             affiliates from any claims, damages, or expenses arising from:
                         </p>
                         <ul>
