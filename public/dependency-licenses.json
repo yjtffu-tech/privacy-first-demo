@@ -190,6 +190,16 @@
     "licenses": "MIT",
     "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
+  "@zxing/library@0.23.0": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/zxing-js/library"
+  },
+  "audio-decode@3.12.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/audiojs/decode",
+    "publisher": "Dmitry Iv.",
+    "email": "dfcreative@gmail.com"
+  },
   "autoprefixer@10.4.23": {
     "licenses": "MIT",
     "repository": "https://github.com/postcss/autoprefixer",
@@ -240,6 +250,11 @@
     "repository": "https://github.com/davidjerleke/embla-carousel",
     "publisher": "David Jerleke"
   },
+  "exifr@7.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/MikeKovarik/exifr",
+    "publisher": "Mike Kovarik"
+  },
   "fast-xml-parser@5.11.2": {
     "licenses": "MIT",
     "repository": "https://github.com/NaturalIntelligence/fast-xml-parser",
@@ -264,6 +279,12 @@
     "publisher": "Guilherme Rodz",
     "email": "g@rodz.dev"
   },
+  "jpeg-js@0.4.4": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/eugeneware/jpeg-js",
+    "publisher": "Eugene Ware",
+    "email": "eugene@noblesamurai.com"
+  },
   "js-beautify@1.15.4": {
     "licenses": "MIT",
     "repository": "https://github.com/beautifier/js-beautify",
@@ -286,11 +307,20 @@
     "repository": "https://github.com/s3u/JSONPath",
     "publisher": "Stefan Goessner"
   },
+  "jsqr@1.4.0": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/cozmo/jsQR"
+  },
   "jszip@3.10.2": {
     "licenses": "(MIT OR GPL-3.0-or-later)",
     "repository": "https://github.com/Stuk/jszip",
     "publisher": "Stuart Knightley",
     "email": "stuart@stuartk.com"
+  },
+  "lamejs@1.2.1": {
+    "licenses": "LGPL-3.0",
+    "repository": "https://github.com/zhuker/lamejs",
+    "publisher": "Alex Zhukov"
   },
   "license-checker@25.0.1": {
     "licenses": "BSD-3-Clause",
@@ -302,6 +332,12 @@
     "licenses": "ISC",
     "repository": "https://github.com/lucide-icons/lucide",
     "publisher": "Eric Fennis"
+  },
+  "music-metadata@13.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/Borewit/music-metadata",
+    "publisher": "Borewit",
+    "url": "https://github.com/Borewit"
   },
   "next-themes@0.4.6": {
     "licenses": "MIT",
@@ -327,16 +363,20 @@
     "licenses": "Apache-2.0",
     "repository": "https://github.com/mozilla/pdf.js"
   },
+  "piexifjs@1.0.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hMatoba/piexifjs",
+    "publisher": "hMatoba"
+  },
+  "pngjs@7.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/pngjs/pngjs"
+  },
   "postcss@8.5.6": {
     "licenses": "MIT",
     "repository": "https://github.com/postcss/postcss",
     "publisher": "Andrey Sitnik",
     "email": "andrey@sitnik.ru"
-  },
-  "posthog-js@1.438.1": {
-    "licenses": "(Apache-2.0 AND MIT)",
-    "repository": "https://github.com/PostHog/posthog-js",
-    "publisher": "engineering@posthog.com"
   },
   "qrcode@1.5.4": {
     "licenses": "MIT",
@@ -360,11 +400,6 @@
     "publisher": "Beier",
     "email": "bluebill1049@hotmail.com",
     "url": "Bill"
-  },
-  "react-next-google-tools@1.1.0": {
-    "licenses": "MIT",
-    "repository": "https://github.com/varundeva/react-next-google-tools",
-    "publisher": "Varun Deva"
   },
   "react-resizable-panels@2.1.9": {
     "licenses": "MIT",
@@ -416,8 +451,8 @@
     "repository": "https://github.com/microsoft/TypeScript",
     "publisher": "Microsoft Corp."
   },
-  "ua-parser-js@2.0.8": {
-    "licenses": "AGPL-3.0-or-later",
+  "ua-parser-js@1.0.41": {
+    "licenses": "MIT",
     "repository": "https://github.com/faisalman/ua-parser-js",
     "publisher": "Faisal Salman",
     "email": "f@faisalman.com",

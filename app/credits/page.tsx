@@ -243,9 +243,9 @@ const credits: Category[] = [
         packages: [
             {
                 name: 'ua-parser-js',
-                description: 'User-Agent parser for browser and device detection',
+                description: 'User-Agent parser for browser and device detection (pinned to 1.x, MIT)',
                 url: 'https://github.com/faisalman/ua-parser-js',
-                license: 'AGPL-3.0-or-later',
+                license: 'MIT',
             },
             {
                 name: 'jszip',
@@ -296,6 +296,19 @@ const credits: Category[] = [
                 description: 'TypeScript-first schema validation with static type inference',
                 url: 'https://zod.dev',
                 license: 'MIT',
+            },
+        ],
+    },
+    {
+        title: 'Typefaces',
+        icon: Type,
+        description: 'Fonts served as static files from this site, not from a third-party CDN',
+        packages: [
+            {
+                name: 'Geist & Geist Mono',
+                description: 'Self-hosted WOFF2 subsets used for UI and code text',
+                url: 'https://github.com/vercel/geist-font',
+                license: 'SIL OFL 1.1',
             },
         ],
     },
