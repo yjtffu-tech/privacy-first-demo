@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
               What happens to your files and what data this website receives.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">Last updated: November 27, 2026</p>
+            <p className="mt-4 text-sm text-muted-foreground">Last updated: November 29, 2026</p>
           </div>
         </div>
       </section>
@@ -91,7 +91,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>6. Local Storage</h2>
             <p>
-              We use your browser&apos;s local storage to remember your light/dark theme preference. This data stays in your browser. We do not set analytics or advertising cookies. For details, see the <a href="/cookie-policy">Cookie Policy</a>.
+              If you pick a light or dark theme, we store that single preference in your browser&apos;s local storage under the key <code>theme</code>. Nothing is written before you make that choice. This value stays in your browser and is not transmitted to us. We do not set analytics or advertising cookies. For details, see the <a href="/cookie-policy">Cookie Policy</a>.
             </p>
 
             <h2>7. Search Console Verification</h2>

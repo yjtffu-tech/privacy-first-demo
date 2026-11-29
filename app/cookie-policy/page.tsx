@@ -24,7 +24,7 @@ export default function CookiePolicyPage() {
             <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
               Which cookies and browser storage this website uses.
             </p>
-            <p className="mt-4 text-sm text-muted-foreground">Last updated: November 27, 2026</p>
+            <p className="mt-4 text-sm text-muted-foreground">Last updated: November 29, 2026</p>
           </div>
         </div>
       </section>
@@ -39,7 +39,7 @@ export default function CookiePolicyPage() {
                     <CheckCircle className="h-5 w-5" /> What We Use
                   </h3>
                   <ul className="space-y-2 text-sm text-muted-foreground">
-                    <li>• Browser local storage for the theme preference</li>
+                    <li>• Browser local storage for the theme preference, written only after you pick one</li>
                     <li>• Ordinary request logs from the hosting provider</li>
                   </ul>
                 </div>
@@ -64,7 +64,7 @@ export default function CookiePolicyPage() {
 
             <h2>Local Storage</h2>
             <p>
-              The site stores your light/dark theme preference in browser local storage under the key <code>theme</code>. It stays in your browser and is not transmitted to us. You can remove it at any time through your browser&apos;s site-data settings.
+              If you pick a light or dark theme, the site stores that single preference in browser local storage under the key <code>theme</code>. Nothing is written before you make that choice. It stays in your browser and is not transmitted to us. You can remove it at any time through your browser&apos;s site-data settings.
             </p>
 
             <h2>Search Console Verification</h2>
