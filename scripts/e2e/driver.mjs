@@ -96,10 +96,21 @@ async (page) => {
 
   await run('exif-remover', '/tools/image/exif-remover', async () => {
     await upload('exif-gps.jpg')
+    await page.selectOption('#exif-format', 'png')
     const btn = page.getByRole('button', { name: /download png/i })
     await btn.waitFor({ state: 'visible', timeout: 30000 })
     const dl = await download('exif-stripped.png', () => btn.click())
     return { ...dl, assertion: 'input had EXIF+GPS; output PNG has no EXIF segment' }
+  })
+
+  // Default is "same as input": a JPEG photo must come back as a JPEG, otherwise a
+  // 12 MP phone photo turns into a many-megabyte PNG and users think the tool broke.
+  await run('exif-remover-auto', '/tools/image/exif-remover', async () => {
+    await upload('exif-gps.jpg')
+    const btn = page.getByRole('button', { name: /download jpe?g/i })
+    await btn.waitFor({ state: 'visible', timeout: 30000 })
+    const dl = await download('exif-auto.jpg', () => btn.click())
+    return { ...dl, assertion: 'default keeps the JPEG container and drops EXIF' }
   })
 
   // The JPEG path re-encodes the pixels, so it needs its own proof that the

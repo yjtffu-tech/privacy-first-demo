@@ -4004,7 +4004,7 @@ export const toolsConfig: Tool[] = [
     category: 'image',
     categoryLabel: 'Image Tools',
     description: 'Strip EXIF metadata (location, camera, date) from a photo.',
-    longDescription: 'EXIF Remover strips the hidden metadata that cameras and phones bake into your photos — GPS coordinates, the exact date and time, the camera or phone model, and its serial number. It works by decoding the image and re-encoding only the visible pixels onto a fresh canvas, which leaves every metadata tag behind. Because it all runs in your browser, the photo is not uploaded to our servers, so cleaning it up is genuinely private.',
+    longDescription: 'EXIF Remover strips the hidden metadata that cameras and phones bake into your photos — GPS coordinates, the exact date and time, the camera or phone model, and its serial number. It works by decoding the image and re-encoding only the visible pixels onto a fresh canvas, which leaves every metadata tag behind. The output keeps the input container by default: a JPEG stays a JPEG, and any format the canvas cannot write falls back to PNG, which is lossless. Re-encoding a JPEG is lossy — the quality slider sits at 92%, where the difference is not visible, but the result is not byte-identical to the original. Because it all runs in your browser, the photo is not uploaded to our servers, so cleaning it up is genuinely private.',
     keywords: ['exif', 'metadata', 'privacy', 'strip', 'remove'],
     icon: 'ShieldCheck',
     acceptedFormats: ['.jpg', '.jpeg', '.png', '.webp'],

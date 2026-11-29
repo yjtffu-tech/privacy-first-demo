@@ -12,6 +12,13 @@ export interface ImageMeta {
   height: number;
 }
 
+/** Output settings may be a constant or a function of the source file (e.g. "same format as input"). */
+type OutputSpec<T> = T | ((file: File | null) => T);
+
+function resolveSpec<T>(spec: OutputSpec<T>, file: File | null): T {
+  return typeof spec === "function" ? (spec as (f: File | null) => T)(file) : spec;
+}
+
 /**
  * Shared shell for canvas-based image tools (invert, grayscale, sharpen, resize,
  * strip-EXIF, SVG→PNG, …). The tool supplies `process(source, canvas)` which
@@ -34,14 +41,18 @@ export function ImageCanvasTool({
   accept?: string;
   hint?: string;
   /** Draw the processed result onto `canvas` (set canvas.width/height first). May be async. */
-  process: (source: HTMLImageElement, canvas: HTMLCanvasElement) => void | Promise<void>;
+  process: (
+    source: HTMLImageElement,
+    canvas: HTMLCanvasElement,
+    file: File | null,
+  ) => void | Promise<void>;
   /** Tool-specific option UI; receives the source image's natural size. */
   controls?: (meta: ImageMeta | null) => React.ReactNode;
   /** Extra reactive deps (option state) that should re-run `process`. */
   watch?: unknown[];
-  outputMime?: string;
-  outputExt?: string;
-  outputQuality?: number;
+  outputMime?: OutputSpec<string>;
+  outputExt?: OutputSpec<string>;
+  outputQuality?: OutputSpec<number | undefined>;
   downloadSuffix?: string;
   onMeta?: (meta: ImageMeta) => void;
 }) {
@@ -53,6 +64,11 @@ export function ImageCanvasTool({
 
   const canvasRef = useRef<HTMLCanvasElement>(null);
   const srcUrlRef = useRef<string | null>(null);
+
+  // Per-file output settings ("same as input" needs the source MIME). Cheap to compute each render.
+  const resolvedMime = resolveSpec(outputMime, file);
+  const resolvedExt = resolveSpec(outputExt, file);
+  const resolvedQuality = resolveSpec(outputQuality, file);
 
   useEffect(
     () => () => {
@@ -97,13 +113,13 @@ export function ImageCanvasTool({
     if (!canvas) return;
     let cancelled = false;
     Promise.resolve()
-      .then(() => process(img, canvas))
+      .then(() => process(img, canvas, file))
       .then(() => {
         if (cancelled) return;
         canvas.toBlob(
           (b) => !cancelled && setResultSize(b?.size ?? null),
-          outputMime,
-          outputQuality,
+          resolvedMime,
+          resolvedQuality,
         );
         setError(null);
       })
@@ -115,7 +131,7 @@ export function ImageCanvasTool({
       cancelled = true;
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
-  }, [img, outputMime, outputQuality, ...watch]);
+  }, [img, resolvedMime, resolvedQuality, ...watch]);
 
   const download = useCallback(() => {
     const canvas = canvasRef.current;
@@ -124,12 +140,12 @@ export function ImageCanvasTool({
       (blob) => {
         if (!blob) return;
         const base = file.name.replace(/\.[^.]+$/, "") || "image";
-        downloadBlob(blob, `${base}-${downloadSuffix}.${outputExt}`);
+        downloadBlob(blob, `${base}-${downloadSuffix}.${resolvedExt}`);
       },
-      outputMime,
-      outputQuality,
+      resolvedMime,
+      resolvedQuality,
     );
-  }, [file, outputMime, outputExt, outputQuality, downloadSuffix]);
+  }, [file, resolvedMime, resolvedExt, resolvedQuality, downloadSuffix]);
 
   const reset = useCallback(() => {
     if (srcUrlRef.current) {
@@ -194,7 +210,7 @@ export function ImageCanvasTool({
 
       <Button onClick={download}>
         <Download className="h-4 w-4" aria-hidden />
-        Download {outputExt.toUpperCase()}
+        Download {resolvedExt.toUpperCase()}
       </Button>
     </div>
   );
