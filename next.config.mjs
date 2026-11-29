@@ -5,6 +5,32 @@ const forceNoindex = process.env.FORCE_NOINDEX === '1'
 const isVercelPreview = Boolean(process.env.VERCEL_ENV) && process.env.VERCEL_ENV !== 'production'
 const shouldNoindex = forceNoindex || isVercelPreview
 
+// G7: same-origin-only CSP. `CSP_MODE=report` emits Report-Only for a
+// observation deployment; `CSP_MODE=enforce` emits the enforcing header.
+// The policy is intentionally strict: script-src uses 'unsafe-inline' (no
+// nonce) per decision, and blob: is allowed for media and workers because the
+// Monaco and FFmpeg engines create blob Workers/audio URLs at runtime.
+const cspValue = [
+  "default-src 'self'",
+  "connect-src 'self'",
+  "img-src 'self' data: blob:",
+  "style-src 'self' 'unsafe-inline'",
+  "font-src 'self'",
+  "media-src 'self' blob:",
+  "script-src 'self' 'unsafe-inline'",
+  "worker-src 'self' blob:",
+  "form-action 'self'",
+  "frame-src 'none'",
+  "object-src 'none'",
+  "base-uri 'self'",
+  "frame-ancestors 'none'",
+].join('; ')
+const cspHeader = process.env.CSP_MODE === 'enforce'
+  ? { key: 'Content-Security-Policy', value: cspValue }
+  : process.env.CSP_MODE === 'report'
+    ? { key: 'Content-Security-Policy-Report-Only', value: cspValue }
+    : null
+
 const cacheHeaders = [
   {
     source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif)',
@@ -38,6 +64,7 @@ const nextConfig = {
             headers: [{ key: 'X-Robots-Tag', value: 'noindex, nofollow, noarchive, nosnippet' }],
           }]
         : []),
+      ...(cspHeader ? [{ source: '/:path*', headers: [cspHeader] }] : []),
       ...cacheHeaders,
     ]
   },
