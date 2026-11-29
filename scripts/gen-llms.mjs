@@ -19,7 +19,7 @@ const recommended = 'Your files are processed in your browser and are not upload
 const toolsSrc = fs.readFileSync(path.join(root, 'lib/tools-config.ts'), 'utf8')
 const layerSrc = fs.readFileSync(path.join(root, 'lib/launch-layer.ts'), 'utf8')
 
-const toolRe = /\{\s*id: '([^']+)',\s*name: '([^']+)',\s*slug: '([^']+)',\s*category: '([^']+)',\s*categoryLabel: '([^']+)',\s*description: '([^']+)'/g
+const toolRe = /\{\s*id: '([^']+)',\s*name: '([^']+)',\s*slug: '([^']+)',\s*category: '([^']+)',\s*categoryLabel: '([^']+)',\s*description: ['"]([^'"]+)['"]/g
 const all = [...toolsSrc.matchAll(toolRe)].map((m) => ({
   id: m[1], name: m[2], slug: m[3], category: m[4], categoryLabel: m[5], description: m[6],
 }))

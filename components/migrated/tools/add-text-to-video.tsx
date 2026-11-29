@@ -183,7 +183,7 @@ export function AddTextToVideoClient() {
 
   if (!video) {
     return (
-      <FileDropzone
+      <FileDropzone maxSizeMB={200}
         accept="video/*"
         onFiles={pickVideo}
         hint="Drop a video. You'll add a text caption over it next."

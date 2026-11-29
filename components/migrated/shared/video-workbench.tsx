@@ -190,6 +190,7 @@ export function VideoWorkbench({
       <Panel bodyClassName="p-6">
         <FileDropzone
           accept="video/*"
+          maxSizeMB={200}
           onFiles={onFiles}
           hint={hint ?? "MP4, MOV, or WebM. Everything runs in your browser."}
         />

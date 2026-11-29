@@ -109,7 +109,7 @@ export function AddImageToVideoClient() {
 
   if (!video) {
     return (
-      <FileDropzone
+      <FileDropzone maxSizeMB={200}
         accept="video/*"
         onFiles={pickVideo}
         hint="Step 1: drop the video. You'll add a logo or watermark image next."
@@ -146,7 +146,7 @@ export function AddImageToVideoClient() {
             </Button>
           </div>
         ) : (
-          <FileDropzone accept="image/*" onFiles={(f) => f[0] && setImage(f[0])} hint="Step 2: drop a PNG or JPG (PNG keeps transparency)." />
+          <FileDropzone maxSizeMB={200} accept="image/*" onFiles={(f) => f[0] && setImage(f[0])} hint="Step 2: drop a PNG or JPG (PNG keeps transparency)." />
         )}
       </Panel>
 

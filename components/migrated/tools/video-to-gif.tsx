@@ -137,7 +137,7 @@ export function VideoToGifClient() {
   if (!file) {
     return (
       <div className="space-y-3">
-        <FileDropzone
+        <FileDropzone maxSizeMB={200}
           accept="video/*"
           onFiles={pickFile}
           hint="Drop a short video clip (MP4, WebM, MOV). Keep it a few seconds for a small GIF."

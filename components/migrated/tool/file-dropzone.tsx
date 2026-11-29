@@ -14,6 +14,7 @@ export function FileDropzone({
   onFiles,
   hint,
   className,
+  maxSizeMB,
 }: {
   /** e.g. "image/*" or ".pdf" or "video/*" */
   accept?: string;
@@ -21,13 +22,25 @@ export function FileDropzone({
   onFiles: (files: File[]) => void;
   hint?: string;
   className?: string;
+  /** Optional per-file cap in megabytes. Oversized files are rejected in-browser. */
+  maxSizeMB?: number;
 }) {
   const inputRef = useRef<HTMLInputElement>(null);
   const [dragging, setDragging] = useState(false);
+  const [error, setError] = useState<string | null>(null);
 
   const handle = (list: FileList | null) => {
     if (!list || list.length === 0) return;
-    onFiles(Array.from(list));
+    const files = Array.from(list);
+    if (maxSizeMB) {
+      const tooBig = files.find((f) => f.size > maxSizeMB * 1024 * 1024);
+      if (tooBig) {
+        setError(`File size (${(tooBig.size / 1024 / 1024).toFixed(1)}MB) exceeds limit of ${maxSizeMB}MB`);
+        return;
+      }
+    }
+    setError(null);
+    onFiles(files);
   };
 
   return (
@@ -59,9 +72,11 @@ export function FileDropzone({
         Drop {multiple ? "files" : "a file"} here or click to browse
       </span>
       {hint && <span className="text-xs text-muted-foreground">{hint}</span>}
+      {maxSizeMB && <span className="text-[11px] text-muted-foreground">Max file size: {maxSizeMB} MB.</span>}
       <span className="text-[11px] text-muted-foreground">
         File processing runs in your browser after the page loads.
       </span>
+      {error && <span role="alert" className="text-xs text-destructive">{error}</span>}
       <input
         ref={inputRef}
         type="file"

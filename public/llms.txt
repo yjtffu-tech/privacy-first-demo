@@ -1,46 +1,60 @@
 # Leyun Tools
-> Canonical URL: https://privacy-first-demo.vercel.app
+> Canonical URL: https://leyunke.com
 > Your files are processed in your browser and are not uploaded to our servers.
 
 Leyun Tools is a collection of browser-based file, text and developer tools. Your files are processed in your browser and are not uploaded to our servers.
 The page needs an internet connection to load. File processing itself runs locally in the browser.
 
 ## Tool Categories
-- [PDF Tools](https://privacy-first-demo.vercel.app/tools/pdf): Split PDF, Merge PDF, Protect PDF, Extract Images from PDF.
-- [Text Tools](https://privacy-first-demo.vercel.app/tools/text): Word Counter.
-- [JSON Tools](https://privacy-first-demo.vercel.app/tools/json): JSON Formatter.
-- [Image Tools](https://privacy-first-demo.vercel.app/tools/image): Compress Image Size, Image Cropper, EXIF Remover.
-- [Web Tools](https://privacy-first-demo.vercel.app/tools/web): QR Code Generator, Barcode Generator.
-- [Crypto & Security](https://privacy-first-demo.vercel.app/tools/crypto): Password Generator, UUID Generator.
-- [Audio Tools](https://privacy-first-demo.vercel.app/tools/audio): Trim Audio, Equalizer, Reverse Audio, Audio Mixer, Metronome, Change Volume, Audio Joiner.
-- [Video Tools](https://privacy-first-demo.vercel.app/tools/video): Change GIF Speed.
+- [PDF Tools](https://leyunke.com/tools/pdf): Split PDF, Merge PDF, Protect PDF, Extract Images from PDF.
+- [Text Tools](https://leyunke.com/tools/text): Word Counter.
+- [JSON Tools](https://leyunke.com/tools/json): JSON Formatter.
+- [Image Tools](https://leyunke.com/tools/image): Compress Image Size, Image Cropper, EXIF Remover.
+- [Web Tools](https://leyunke.com/tools/web): QR Code Generator, Barcode Generator.
+- [Crypto & Security](https://leyunke.com/tools/crypto): Password Generator, UUID Generator.
+- [Audio Tools](https://leyunke.com/tools/audio): Trim Audio, Equalizer, Reverse Audio, Audio Mixer, Metronome, Change Volume, Audio Joiner.
+- [Video Tools](https://leyunke.com/tools/video): Change GIF Speed, Trim Video, Merge Videos, Crop Video, Rotate Video, Flip Video, Resize Video, Loop Video, Change Video Volume, Change Video Speed, Add Audio to Video, Add Image to Video, Add Text to Video, Video Converter, Video to GIF.
 
 ## Indexed Tools
-- [Split PDF](https://privacy-first-demo.vercel.app/tools/pdf/pdf-split): Split PDF files and extract pages.
-- [Merge PDF](https://privacy-first-demo.vercel.app/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
-- [Word Counter](https://privacy-first-demo.vercel.app/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.
-- [JSON Formatter](https://privacy-first-demo.vercel.app/tools/json/json-formatter): Beautify, minify, and validate JSON.
-- [Compress Image Size](https://privacy-first-demo.vercel.app/tools/image/compress-image-size): Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview..
-- [Image Cropper](https://privacy-first-demo.vercel.app/tools/image/image-cropper): Crop an image to any region or aspect ratio, right in your browser..
-- [EXIF Remover](https://privacy-first-demo.vercel.app/tools/image/exif-remover): Strip EXIF metadata (location, camera, date) from a photo..
-- [QR Code Generator](https://privacy-first-demo.vercel.app/tools/web/qr-code): Turn any text or URL into a downloadable QR code..
-- [Barcode Generator](https://privacy-first-demo.vercel.app/tools/web/barcode-generator): Generate 1D barcodes (Code128, EAN, UPC and more)..
-- [Password Generator](https://privacy-first-demo.vercel.app/tools/crypto/password-generator): Generate strong, random passwords with custom rules..
-- [UUID Generator](https://privacy-first-demo.vercel.app/tools/crypto/uuid-generator): Generate random UUIDs (v4) individually or in bulk..
-- [Protect PDF](https://privacy-first-demo.vercel.app/tools/pdf/protect-pdf): Add a password and encryption to keep a PDF private..
-- [Extract Images from PDF](https://privacy-first-demo.vercel.app/tools/pdf/extract-pdf-images): Pull the embedded images out of a PDF and download them..
-- [Trim Audio](https://privacy-first-demo.vercel.app/tools/audio/trim-audio): Cut an audio clip to a precise start and end point..
-- [Equalizer](https://privacy-first-demo.vercel.app/tools/audio/audio-equalizer): Shape the sound with a multi-band graphic equalizer..
-- [Reverse Audio](https://privacy-first-demo.vercel.app/tools/audio/reverse-audio): Play a track backwards and export the reversed result..
-- [Audio Mixer](https://privacy-first-demo.vercel.app/tools/audio/audio-mixer): Layer multiple audio tracks together into a single mix..
-- [Metronome](https://privacy-first-demo.vercel.app/tools/audio/metronome): A precise browser metronome with adjustable tempo and time signature..
-- [Change Volume](https://privacy-first-demo.vercel.app/tools/audio/change-audio-volume): Normalize, boost, or reduce an audio track\.
-- [Audio Joiner](https://privacy-first-demo.vercel.app/tools/audio/audio-joiner): Concatenate multiple audio files into one seamless track..
-- [Change GIF Speed](https://privacy-first-demo.vercel.app/tools/video/gif-speed): Speed up or slow down animated GIFs, from 0.25x to 4x..
+- [Split PDF](https://leyunke.com/tools/pdf/pdf-split): Split PDF files and extract pages.
+- [Merge PDF](https://leyunke.com/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
+- [Word Counter](https://leyunke.com/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.
+- [JSON Formatter](https://leyunke.com/tools/json/json-formatter): Beautify, minify, and validate JSON.
+- [Compress Image Size](https://leyunke.com/tools/image/compress-image-size): Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview..
+- [Image Cropper](https://leyunke.com/tools/image/image-cropper): Crop an image to any region or aspect ratio, right in your browser..
+- [EXIF Remover](https://leyunke.com/tools/image/exif-remover): Strip EXIF metadata (location, camera, date) from a photo..
+- [QR Code Generator](https://leyunke.com/tools/web/qr-code): Turn any text or URL into a downloadable QR code..
+- [Barcode Generator](https://leyunke.com/tools/web/barcode-generator): Generate 1D barcodes (Code128, EAN, UPC and more)..
+- [Password Generator](https://leyunke.com/tools/crypto/password-generator): Generate strong, random passwords with custom rules..
+- [UUID Generator](https://leyunke.com/tools/crypto/uuid-generator): Generate random UUIDs (v4) individually or in bulk..
+- [Protect PDF](https://leyunke.com/tools/pdf/protect-pdf): Add a password and encryption to keep a PDF private..
+- [Extract Images from PDF](https://leyunke.com/tools/pdf/extract-pdf-images): Pull the embedded images out of a PDF and download them..
+- [Trim Audio](https://leyunke.com/tools/audio/trim-audio): Cut an audio clip to a precise start and end point..
+- [Equalizer](https://leyunke.com/tools/audio/audio-equalizer): Shape the sound with a multi-band graphic equalizer..
+- [Reverse Audio](https://leyunke.com/tools/audio/reverse-audio): Play a track backwards and export the reversed result..
+- [Audio Mixer](https://leyunke.com/tools/audio/audio-mixer): Layer multiple audio tracks together into a single mix..
+- [Metronome](https://leyunke.com/tools/audio/metronome): A precise browser metronome with adjustable tempo and time signature..
+- [Change Volume](https://leyunke.com/tools/audio/change-audio-volume): Normalize, boost, or reduce an audio track\.
+- [Audio Joiner](https://leyunke.com/tools/audio/audio-joiner): Concatenate multiple audio files into one seamless track..
+- [Change GIF Speed](https://leyunke.com/tools/video/gif-speed): Speed up or slow down animated GIFs, from 0.25x to 4x..
+- [Trim Video](https://leyunke.com/tools/video/trim-video): 截取视频片段，浏览器本地完成，不上传文件。.
+- [Merge Videos](https://leyunke.com/tools/video/merge-videos): 把多段视频按顺序拼成一条，浏览器内直接完成。.
+- [Crop Video](https://leyunke.com/tools/video/crop-video): 按像素裁剪画面区域并导出 MP4。.
+- [Rotate Video](https://leyunke.com/tools/video/rotate-video): 把拍歪的视频旋转 90°、180° 或 270°。.
+- [Flip Video](https://leyunke.com/tools/video/flip-video): 水平或垂直翻转视频画面。.
+- [Resize Video](https://leyunke.com/tools/video/resize-video): 按预设或自定义尺寸改变视频分辨率。.
+- [Loop Video](https://leyunke.com/tools/video/loop-video): 把视频重复播放指定次数并导出。.
+- [Change Video Volume](https://leyunke.com/tools/video/change-video-volume): 调整视频音量，画面保持原样。.
+- [Change Video Speed](https://leyunke.com/tools/video/change-video-speed): 调快或放慢视频，声音同步变速。.
+- [Add Audio to Video](https://leyunke.com/tools/video/add-audio-to-video): 给视频替换或加入一条音轨。.
+- [Add Image to Video](https://leyunke.com/tools/video/add-image-to-video): 把图片作为水印或标识叠加到视频上。.
+- [Add Text to Video](https://leyunke.com/tools/video/add-text-to-video): 在视频画面上添加文字说明。.
+- [Video Converter](https://leyunke.com/tools/video/video-converter): 在浏览器里把视频转换成 MP4、MOV、MKV 或 WebM。.
+- [Video to GIF](https://leyunke.com/tools/video/video-to-gif): 把视频片段导出为循环播放的 GIF。.
 
 ## Output Limitations
 - PDF compression flattens each page into an image: selectable text, bookmarks and links are not preserved. The original is offered instead when compression makes the file larger.
 - PDF merge and split do not preserve document bookmarks.
 
 ## Licensing
-- Source notices and dependency licenses: https://privacy-first-demo.vercel.app/licenses
+- Source notices and dependency licenses: https://leyunke.com/licenses

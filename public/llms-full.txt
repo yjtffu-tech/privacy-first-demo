@@ -1,132 +1,216 @@
 # Leyun Tools — Full Tools Directory
-> Canonical URL: https://privacy-first-demo.vercel.app
+> Canonical URL: https://leyunke.com
 > Your files are processed in your browser and are not uploaded to our servers.
 > Only A-layer tools are listed here. Other tools on the site are hidden from search engines.
 
 ## Split PDF
-- URL: https://privacy-first-demo.vercel.app/tools/pdf/pdf-split
+- URL: https://leyunke.com/tools/pdf/pdf-split
 - Category: pdf
 - Description: Split PDF files and extract pages
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Merge PDF
-- URL: https://privacy-first-demo.vercel.app/tools/pdf/pdf-merge
+- URL: https://leyunke.com/tools/pdf/pdf-merge
 - Category: pdf
 - Description: Combine multiple PDF files into one document
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Word Counter
-- URL: https://privacy-first-demo.vercel.app/tools/text/word-counter
+- URL: https://leyunke.com/tools/text/word-counter
 - Category: text
 - Description: Count words, characters, sentences, and paragraphs in your text files
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## JSON Formatter
-- URL: https://privacy-first-demo.vercel.app/tools/json/json-formatter
+- URL: https://leyunke.com/tools/json/json-formatter
 - Category: json
 - Description: Beautify, minify, and validate JSON
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Compress Image Size
-- URL: https://privacy-first-demo.vercel.app/tools/image/compress-image-size
+- URL: https://leyunke.com/tools/image/compress-image-size
 - Category: image
 - Description: Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Image Cropper
-- URL: https://privacy-first-demo.vercel.app/tools/image/image-cropper
+- URL: https://leyunke.com/tools/image/image-cropper
 - Category: image
 - Description: Crop an image to any region or aspect ratio, right in your browser.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## EXIF Remover
-- URL: https://privacy-first-demo.vercel.app/tools/image/exif-remover
+- URL: https://leyunke.com/tools/image/exif-remover
 - Category: image
 - Description: Strip EXIF metadata (location, camera, date) from a photo.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## QR Code Generator
-- URL: https://privacy-first-demo.vercel.app/tools/web/qr-code
+- URL: https://leyunke.com/tools/web/qr-code
 - Category: web
 - Description: Turn any text or URL into a downloadable QR code.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Barcode Generator
-- URL: https://privacy-first-demo.vercel.app/tools/web/barcode-generator
+- URL: https://leyunke.com/tools/web/barcode-generator
 - Category: web
 - Description: Generate 1D barcodes (Code128, EAN, UPC and more).
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Password Generator
-- URL: https://privacy-first-demo.vercel.app/tools/crypto/password-generator
+- URL: https://leyunke.com/tools/crypto/password-generator
 - Category: crypto
 - Description: Generate strong, random passwords with custom rules.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## UUID Generator
-- URL: https://privacy-first-demo.vercel.app/tools/crypto/uuid-generator
+- URL: https://leyunke.com/tools/crypto/uuid-generator
 - Category: crypto
 - Description: Generate random UUIDs (v4) individually or in bulk.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Protect PDF
-- URL: https://privacy-first-demo.vercel.app/tools/pdf/protect-pdf
+- URL: https://leyunke.com/tools/pdf/protect-pdf
 - Category: pdf
 - Description: Add a password and encryption to keep a PDF private.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Extract Images from PDF
-- URL: https://privacy-first-demo.vercel.app/tools/pdf/extract-pdf-images
+- URL: https://leyunke.com/tools/pdf/extract-pdf-images
 - Category: pdf
 - Description: Pull the embedded images out of a PDF and download them.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Trim Audio
-- URL: https://privacy-first-demo.vercel.app/tools/audio/trim-audio
+- URL: https://leyunke.com/tools/audio/trim-audio
 - Category: audio
 - Description: Cut an audio clip to a precise start and end point.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Equalizer
-- URL: https://privacy-first-demo.vercel.app/tools/audio/audio-equalizer
+- URL: https://leyunke.com/tools/audio/audio-equalizer
 - Category: audio
 - Description: Shape the sound with a multi-band graphic equalizer.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Reverse Audio
-- URL: https://privacy-first-demo.vercel.app/tools/audio/reverse-audio
+- URL: https://leyunke.com/tools/audio/reverse-audio
 - Category: audio
 - Description: Play a track backwards and export the reversed result.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Audio Mixer
-- URL: https://privacy-first-demo.vercel.app/tools/audio/audio-mixer
+- URL: https://leyunke.com/tools/audio/audio-mixer
 - Category: audio
 - Description: Layer multiple audio tracks together into a single mix.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Metronome
-- URL: https://privacy-first-demo.vercel.app/tools/audio/metronome
+- URL: https://leyunke.com/tools/audio/metronome
 - Category: audio
 - Description: A precise browser metronome with adjustable tempo and time signature.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Change Volume
-- URL: https://privacy-first-demo.vercel.app/tools/audio/change-audio-volume
+- URL: https://leyunke.com/tools/audio/change-audio-volume
 - Category: audio
 - Description: Normalize, boost, or reduce an audio track\
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Audio Joiner
-- URL: https://privacy-first-demo.vercel.app/tools/audio/audio-joiner
+- URL: https://leyunke.com/tools/audio/audio-joiner
 - Category: audio
 - Description: Concatenate multiple audio files into one seamless track.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Change GIF Speed
-- URL: https://privacy-first-demo.vercel.app/tools/video/gif-speed
+- URL: https://leyunke.com/tools/video/gif-speed
 - Category: video
 - Description: Speed up or slow down animated GIFs, from 0.25x to 4x.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Trim Video
+- URL: https://leyunke.com/tools/video/trim-video
+- Category: video
+- Description: 截取视频片段，浏览器本地完成，不上传文件。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Merge Videos
+- URL: https://leyunke.com/tools/video/merge-videos
+- Category: video
+- Description: 把多段视频按顺序拼成一条，浏览器内直接完成。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Crop Video
+- URL: https://leyunke.com/tools/video/crop-video
+- Category: video
+- Description: 按像素裁剪画面区域并导出 MP4。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Rotate Video
+- URL: https://leyunke.com/tools/video/rotate-video
+- Category: video
+- Description: 把拍歪的视频旋转 90°、180° 或 270°。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Flip Video
+- URL: https://leyunke.com/tools/video/flip-video
+- Category: video
+- Description: 水平或垂直翻转视频画面。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Resize Video
+- URL: https://leyunke.com/tools/video/resize-video
+- Category: video
+- Description: 按预设或自定义尺寸改变视频分辨率。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Loop Video
+- URL: https://leyunke.com/tools/video/loop-video
+- Category: video
+- Description: 把视频重复播放指定次数并导出。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Change Video Volume
+- URL: https://leyunke.com/tools/video/change-video-volume
+- Category: video
+- Description: 调整视频音量，画面保持原样。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Change Video Speed
+- URL: https://leyunke.com/tools/video/change-video-speed
+- Category: video
+- Description: 调快或放慢视频，声音同步变速。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Audio to Video
+- URL: https://leyunke.com/tools/video/add-audio-to-video
+- Category: video
+- Description: 给视频替换或加入一条音轨。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Image to Video
+- URL: https://leyunke.com/tools/video/add-image-to-video
+- Category: video
+- Description: 把图片作为水印或标识叠加到视频上。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Text to Video
+- URL: https://leyunke.com/tools/video/add-text-to-video
+- Category: video
+- Description: 在视频画面上添加文字说明。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Video Converter
+- URL: https://leyunke.com/tools/video/video-converter
+- Category: video
+- Description: 在浏览器里把视频转换成 MP4、MOV、MKV 或 WebM。
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Video to GIF
+- URL: https://leyunke.com/tools/video/video-to-gif
+- Category: video
+- Description: 把视频片段导出为循环播放的 GIF。
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Known Limitations

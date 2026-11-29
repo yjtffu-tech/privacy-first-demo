@@ -95,7 +95,7 @@ export function AddAudioToVideoClient() {
 
   if (!video) {
     return (
-      <FileDropzone
+      <FileDropzone maxSizeMB={200}
         accept="video/*"
         onFiles={pickVideo}
         hint="Step 1: drop the video. You'll add an audio track next."
@@ -132,7 +132,7 @@ export function AddAudioToVideoClient() {
             </Button>
           </div>
         ) : (
-          <FileDropzone accept="audio/*" onFiles={(f) => f[0] && setAudio(f[0])} hint="Step 2: drop an MP3, WAV, or other audio file." />
+          <FileDropzone maxSizeMB={200} accept="audio/*" onFiles={(f) => f[0] && setAudio(f[0])} hint="Step 2: drop an MP3, WAV, or other audio file." />
         )}
       </Panel>
 

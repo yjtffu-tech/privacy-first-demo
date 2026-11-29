@@ -29,6 +29,20 @@ export const A_LAYER_MIGRATED_SLUGS = [
   'change-audio-volume',
   'audio-joiner',
   'gif-speed',
+  'trim-video',
+  'merge-videos',
+  'crop-video',
+  'rotate-video',
+  'flip-video',
+  'resize-video',
+  'loop-video',
+  'change-video-volume',
+  'change-video-speed',
+  'add-audio-to-video',
+  'add-image-to-video',
+  'add-text-to-video',
+  'video-converter',
+  'video-to-gif',
 ] as const
 
 export const A_LAYER_SLUGS: ReadonlySet<string> = new Set<string>([

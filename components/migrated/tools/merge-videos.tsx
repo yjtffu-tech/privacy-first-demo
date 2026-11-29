@@ -136,7 +136,7 @@ export function MergeVideosClient() {
   if (items.length === 0) {
     return (
       <div className="space-y-3">
-        <FileDropzone accept="video/*" multiple onFiles={addFiles} hint="Drop two or more clips. Reorder, then merge into one video." />
+        <FileDropzone maxSizeMB={200} accept="video/*" multiple onFiles={addFiles} hint="Drop two or more clips. Reorder, then merge into one video." />
         {error && <p className="rounded-md border border-destructive/30 bg-destructive/10 px-3 py-2 text-sm text-destructive">{error}</p>}
       </div>
     );
@@ -178,7 +178,7 @@ export function MergeVideosClient() {
           ))}
         </ul>
         <div className="mt-3">
-          <FileDropzone accept="video/*" multiple onFiles={addFiles} className="border-border/70 px-4 py-6" hint="Add more clips" />
+          <FileDropzone maxSizeMB={200} accept="video/*" multiple onFiles={addFiles} className="border-border/70 px-4 py-6" hint="Add more clips" />
         </div>
       </Panel>
 

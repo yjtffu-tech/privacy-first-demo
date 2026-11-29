@@ -300,7 +300,7 @@ export function TrimVideoClient() {
   if (!file || !videoUrl) {
     return (
       <Panel bodyClassName="p-6">
-        <FileDropzone
+        <FileDropzone maxSizeMB={200}
           accept="video/*"
           onFiles={onFiles}
           hint="MP4, MOV, or WebM work best. Trimming runs entirely in your browser."
