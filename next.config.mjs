@@ -12,12 +12,16 @@ const shouldNoindex = forceNoindex || isVercelPreview
 // Monaco and FFmpeg engines create blob Workers/audio URLs at runtime.
 const cspValue = [
   "default-src 'self'",
-  "connect-src 'self'",
+  // blob: is needed for client-side download of in-memory result files
+  // (URL.createObjectURL + fetch) and never reaches the network.
+  "connect-src 'self' blob:",
   "img-src 'self' data: blob:",
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "media-src 'self' blob:",
-  "script-src 'self' 'unsafe-inline'",
+  // 'unsafe-eval' is required for WebAssembly.instantiate (FFmpeg core).
+  // It does not permit external scripts; script-src stays 'self' + inline.
+  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
   "worker-src 'self' blob:",
   "form-action 'self'",
   "frame-src 'none'",

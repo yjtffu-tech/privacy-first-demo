@@ -6,7 +6,11 @@ type FFmpegInstance = import("@ffmpeg/ffmpeg").FFmpeg;
 export type EngineState = "idle" | "loading" | "ready" | "error";
 
 // Served from the same origin so video tools make no third-party requests.
-const CORE_BASE = "/ffmpeg-core";
+// The engine runs inside a blob module worker, where a root-relative path
+// cannot be resolved by import(); use an absolute origin URL instead.
+const CORE_BASE = typeof window !== "undefined"
+  ? `${window.location.origin}/ffmpeg-core`
+  : "/ffmpeg-core";
 /** Approximate core download size, for the progress caption before headers arrive. */
 const ENGINE_SIZE = 31 * 1024 * 1024;
 
@@ -31,10 +35,14 @@ async function createEngine(): Promise<FFmpegInstance> {
   });
   // The core is same-origin, so load it directly. toBlobURL() would make the
   // worker import a blob: script, which the site CSP intentionally blocks.
+  // classWorkerURL points at a self-hosted module worker served verbatim from
+  // public/, so the browser's native import(coreURL) is used instead of the
+  // bundler-rewritten dynamic import that fails at runtime.
   const coreURL = `${CORE_BASE}/ffmpeg-core.js`;
   const wasmURL = `${CORE_BASE}/ffmpeg-core.wasm`;
+  const classWorkerURL = `${CORE_BASE}/ffmpeg-worker.js`;
   emitLoad(50);
-  await ff.load({ coreURL, wasmURL });
+  await ff.load({ classWorkerURL, coreURL, wasmURL });
   return ff;
 }
 
