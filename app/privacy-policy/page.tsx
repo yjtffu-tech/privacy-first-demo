@@ -83,7 +83,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>5. Third-Party Assets</h2>
             <p>
-              The first-launch tool set runs in your browser without a server-side processing step. If a video tool that uses the FFmpeg WebAssembly engine is enabled in a future release, that engine will be downloaded from <code>unpkg.com</code> on first use. That request reveals your IP address and a standard request log to unpkg / Cloudflare. No file content is sent at that stage — the engine is downloaded to your browser, and processing then happens locally.
+              Video tools load the FFmpeg WebAssembly engine from <code>unpkg.com</code> on first use. That request reveals your IP address and a standard request log to unpkg / Cloudflare. No file content is sent at that stage — the engine is downloaded to your browser, and processing then happens locally. Tools that do not use this engine (images, PDF, text, audio, generators) do not make that request.
             </p>
             <p>
               The JSON tools load the Monaco editor from <code>cdn.jsdelivr.net</code> the first time you open one. That request reveals your IP address, user agent and the requested URL to jsDelivr&apos;s CDN, and no file or pasted content is sent with it. Cached copies are served from your browser afterwards. No other tool in the current release loads a third-party script or stylesheet.
@@ -114,7 +114,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>10. Open Source Licenses</h2>
             <p>
-              This site is built on open source software. The packages included in this build, their versions and their license texts are published at <a href="/licenses">/licenses</a>. No copyleft-licensed package is part of the current build.
+              This site is built on open source software. The packages included in this build, their versions and their license texts are published at <a href="/licenses">/licenses</a>. The GPL-2.0-or-later FFmpeg WebAssembly core used by video tools is loaded from a CDN at runtime; its attribution and source offer are recorded there.
             </p>
 
             <h2>11. Changes to This Policy</h2>

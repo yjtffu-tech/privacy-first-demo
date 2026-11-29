@@ -1,5 +1,6 @@
 /**
- * Build the 17 migrated A-layer tool registry entries from omnitools content.ts.
+ * Build migrated tool registry entries from omnitools content.ts.
+ * 17 A-layer tools + 14 FFmpeg video tools (GPL core, see THIRD_PARTY_NOTICES.md).
  * Output is appended into lib/tools-config.ts between generated markers.
  * SEO copy is rewritten to the audited, factual wording (no absolute claims).
  */
@@ -15,6 +16,10 @@ const SLUGS = [
   'password-generator', 'uuid-generator', 'protect-pdf', 'extract-pdf-images',
   'trim-audio', 'audio-equalizer', 'reverse-audio', 'audio-mixer', 'metronome',
   'change-audio-volume', 'audio-joiner', 'gif-speed',
+  'trim-video', 'merge-videos', 'crop-video', 'rotate-video', 'flip-video',
+  'resize-video', 'loop-video', 'change-video-volume', 'change-video-speed',
+  'add-audio-to-video', 'add-image-to-video', 'add-text-to-video',
+  'video-converter', 'video-to-gif',
 ]
 
 // slug -> {category, icon, formats, maxMB}
@@ -36,6 +41,21 @@ const META = {
   'change-audio-volume': { category: 'audio', label: 'Audio Tools', icon: 'Volume2', formats: ['.mp3', '.wav', '.ogg', '.m4a'], maxMB: 50 },
   'audio-joiner': { category: 'audio', label: 'Audio Tools', icon: 'ListPlus', formats: ['.mp3', '.wav', '.ogg', '.m4a'], maxMB: 50 },
   'gif-speed': { category: 'video', label: 'Video Tools', icon: 'Gauge', formats: ['.gif'], maxMB: 50 },
+  // FFmpeg tools. Source site has no upload cap; 200 MB keeps wasm memory in range.
+  'trim-video': { category: 'video', label: 'Video Tools', icon: 'Scissors', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'merge-videos': { category: 'video', label: 'Video Tools', icon: 'Combine', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'crop-video': { category: 'video', label: 'Video Tools', icon: 'Crop', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'rotate-video': { category: 'video', label: 'Video Tools', icon: 'RotateCw', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'flip-video': { category: 'video', label: 'Video Tools', icon: 'FlipHorizontal2', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'resize-video': { category: 'video', label: 'Video Tools', icon: 'Scaling', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'loop-video': { category: 'video', label: 'Video Tools', icon: 'Repeat', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'change-video-volume': { category: 'video', label: 'Video Tools', icon: 'Volume2', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'change-video-speed': { category: 'video', label: 'Video Tools', icon: 'Gauge', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'add-audio-to-video': { category: 'video', label: 'Video Tools', icon: 'Music', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'add-image-to-video': { category: 'video', label: 'Video Tools', icon: 'ImagePlus', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'add-text-to-video': { category: 'video', label: 'Video Tools', icon: 'Type', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'video-converter': { category: 'video', label: 'Video Tools', icon: 'FileVideo2', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
+  'video-to-gif': { category: 'video', label: 'Video Tools', icon: 'Film', formats: ['.mp4', '.mov', '.webm'], maxMB: 200 },
 }
 
 // Names/descriptions from the omnitools registry (parsed from source).

@@ -20,6 +20,18 @@
     "repository": "https://github.com/clauderic/dnd-kit",
     "publisher": "Claudéric Demers"
   },
+  "@ffmpeg/ffmpeg@0.12.15": {
+    "licenses": "MIT",
+    "repository": "https://github.com/ffmpegwasm/ffmpeg.wasm",
+    "publisher": "Jerome Wu",
+    "email": "jeromewus@gmail.com"
+  },
+  "@ffmpeg/util@0.12.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/ffmpegwasm/ffmpeg.wasm",
+    "publisher": "Jerome Wu",
+    "email": "jeromewus@gmail.com"
+  },
   "@hookform/resolvers@3.10.0": {
     "licenses": "MIT",
     "repository": "https://github.com/react-hook-form/resolvers",

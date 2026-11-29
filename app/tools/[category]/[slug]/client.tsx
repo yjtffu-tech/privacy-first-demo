@@ -112,6 +112,20 @@ import {
   WordCounter,
   XmlToJson,
   YamlToJson,
+  TrimVideoClient,
+  MergeVideosClient,
+  CropVideoClient,
+  RotateVideoClient,
+  FlipVideoClient,
+  ResizeVideoClient,
+  LoopVideoClient,
+  ChangeVideoVolumeClient,
+  ChangeVideoSpeedClient,
+  AddAudioToVideoClient,
+  AddImageToVideoClient,
+  AddTextToVideoClient,
+  VideoConverterClient,
+  VideoToGifClient,
 } from './lazy-tools';
 
 interface ToolPageClientProps {
@@ -292,6 +306,36 @@ export function ToolPageClient({
         return <AudioJoinerClient />;
       case 'gif-speed':
         return <GifSpeedClient />;
+
+      // ── Migrated FFmpeg video tools ──
+      case 'trim-video':
+        return <TrimVideoClient />;
+      case 'merge-videos':
+        return <MergeVideosClient />;
+      case 'crop-video':
+        return <CropVideoClient />;
+      case 'rotate-video':
+        return <RotateVideoClient />;
+      case 'flip-video':
+        return <FlipVideoClient />;
+      case 'resize-video':
+        return <ResizeVideoClient />;
+      case 'loop-video':
+        return <LoopVideoClient />;
+      case 'change-video-volume':
+        return <ChangeVideoVolumeClient />;
+      case 'change-video-speed':
+        return <ChangeVideoSpeedClient />;
+      case 'add-audio-to-video':
+        return <AddAudioToVideoClient />;
+      case 'add-image-to-video':
+        return <AddImageToVideoClient />;
+      case 'add-text-to-video':
+        return <AddTextToVideoClient />;
+      case 'video-converter':
+        return <VideoConverterClient />;
+      case 'video-to-gif':
+        return <VideoToGifClient />;
       default:
         return null;
     }
