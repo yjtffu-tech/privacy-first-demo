@@ -64,7 +64,7 @@ SOFTWARE.
 
 ## FFmpeg.wasm core — GPL-2.0-or-later
 
-Video tools load `@ffmpeg/core@0.12.10` from `unpkg.com` at first use. The
+Video tools serve `@ffmpeg/core@0.12.10` from this site at `/ffmpeg-core/`. The
 JavaScript bindings (`@ffmpeg/ffmpeg` 0.12.15, `@ffmpeg/util` 0.12.2) are MIT;
 the WebAssembly core binary is **GPL-2.0-or-later**. Its complete source is not
 contained in the npm package (four compiled files only) and is not in the

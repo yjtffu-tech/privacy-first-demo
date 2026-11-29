@@ -5,7 +5,8 @@ import { useCallback, useEffect, useState } from "react";
 type FFmpegInstance = import("@ffmpeg/ffmpeg").FFmpeg;
 export type EngineState = "idle" | "loading" | "ready" | "error";
 
-const CORE_BASE = "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd";
+// Served from the same origin so video tools make no third-party requests.
+const CORE_BASE = "/ffmpeg-core";
 /** Approximate core download size, for the progress caption before headers arrive. */
 const ENGINE_SIZE = 31 * 1024 * 1024;
 

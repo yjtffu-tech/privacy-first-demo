@@ -135,7 +135,7 @@ export function TrimVideoClient() {
         setTrimPercent(Math.round(clamp(progress, 0, 1) * 100));
       });
 
-      const base = "https://unpkg.com/@ffmpeg/core@0.12.10/dist/umd";
+      const base = "/ffmpeg-core";
       const coreURL = await toBlobURL(
         `${base}/ffmpeg-core.js`,
         "text/javascript",

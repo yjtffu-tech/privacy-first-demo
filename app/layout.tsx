@@ -2,6 +2,7 @@ import React from "react"
 import type { Metadata, Viewport } from 'next'
 import localFont from 'next/font/local'
 import { ThemeProvider } from '@/components/theme-provider'
+import { MonacoConfig } from '@/components/monaco-config'
 import { Header } from '@/components/layout'
 import { Footer } from '@/components/layout'
 import {
@@ -101,6 +102,7 @@ export default function RootLayout({
           enableSystem
           disableTransitionOnChange
         >
+          <MonacoConfig />
           <div className="relative flex min-h-screen flex-col">
             <Header />
             <main className="flex-1">

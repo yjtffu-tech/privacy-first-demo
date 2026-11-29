@@ -20,6 +20,10 @@ const originalRepo = /github\.com\/varundeva\/privacy-first/i
 // own regexes/replacement tables, so they are excluded from the claim scan.
 const sourceDirs = ['app', 'components', 'lib', 'public']
 const sourceExts = new Set(['.ts', '.tsx', '.mjs', '.js', '.json', '.txt', '.md'])
+// Vendored upstream assets are copied byte-for-byte for self-hosting (Monaco,
+// FFmpeg core). Their source text is not our site copy and must not be judged
+// by our claim/placeholder rules; our own attribution files remain scanned.
+const vendoredDirs = new Set(['public/monaco', 'public/ffmpeg-core'])
 const attributionPaths = new Set([
   'app/credits/page.tsx',
   'THIRD_PARTY_NOTICES.md',
@@ -35,6 +39,7 @@ function walk(dir, out = []) {
     const rel = path.join(dir, entry.name)
     if (entry.isDirectory()) {
       if (entry.name === 'node_modules' || entry.name === distDir) continue
+      if (vendoredDirs.has(rel.split(path.sep).join('/'))) continue
       walk(rel, out)
     } else if (sourceExts.has(path.extname(entry.name))) {
       out.push(rel)

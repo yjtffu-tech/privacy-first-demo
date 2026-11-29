@@ -345,6 +345,11 @@
     "repository": "https://github.com/lucide-icons/lucide",
     "publisher": "Eric Fennis"
   },
+  "monaco-editor@0.52.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/microsoft/monaco-editor",
+    "publisher": "Microsoft Corporation"
+  },
   "music-metadata@13.0.1": {
     "licenses": "MIT",
     "repository": "https://github.com/Borewit/music-metadata",

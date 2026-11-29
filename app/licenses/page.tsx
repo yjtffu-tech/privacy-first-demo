@@ -103,8 +103,8 @@ export default function LicensesPage() {
               own origin; the licence text is reproduced in the notices above.
             </li>
             <li>
-              <strong>Video tools</strong> load <code>@ffmpeg/core@0.12.10</code> from <code>unpkg.com</code> on
-              first use. The core is <strong>GPL-2.0-or-later</strong>; the npm package contains compiled files
+              <strong>Video tools</strong> serve <code>@ffmpeg/core@0.12.10</code> from this site at <code>/ffmpeg-core/</code>.
+              The core is <strong>GPL-2.0-or-later</strong>; the npm package contains compiled files
               only. Its build provenance (FFmpeg <code>n5.1.4</code>, x264/x264 ffmpeg.wasm forks) and a three-year
               written offer for the complete corresponding source are recorded in the upstream notices above.
               The full licence text is at <a href="/licenses/gpl-2.0.txt" className="underline">/licenses/gpl-2.0.txt</a>.
