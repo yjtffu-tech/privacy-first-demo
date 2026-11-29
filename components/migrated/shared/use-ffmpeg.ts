@@ -24,22 +24,16 @@ function emitLoad(p: number) { loadListeners.forEach((fn) => fn(p)) }
 
 async function createEngine(): Promise<FFmpegInstance> {
   const { FFmpeg } = await import("@ffmpeg/ffmpeg");
-  const { toBlobURL } = await import("@ffmpeg/util");
   const ff = new FFmpeg();
   ff.on("progress", ({ progress }) => {
     const p = Math.max(0, Math.min(1, progress));
     emitRun(Math.round(p * 100));
   });
-  const coreURL = await toBlobURL(`${CORE_BASE}/ffmpeg-core.js`, "text/javascript");
-  const wasmURL = await toBlobURL(
-    `${CORE_BASE}/ffmpeg-core.wasm`,
-    "application/wasm",
-    true,
-    ({ received, total }) => {
-      const denom = total > 0 ? total : ENGINE_SIZE;
-      emitLoad(Math.min(99, Math.round((received / denom) * 100)));
-    },
-  );
+  // The core is same-origin, so load it directly. toBlobURL() would make the
+  // worker import a blob: script, which the site CSP intentionally blocks.
+  const coreURL = `${CORE_BASE}/ffmpeg-core.js`;
+  const wasmURL = `${CORE_BASE}/ffmpeg-core.wasm`;
+  emitLoad(50);
   await ff.load({ coreURL, wasmURL });
   return ff;
 }

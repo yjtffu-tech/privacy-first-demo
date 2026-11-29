@@ -129,26 +129,16 @@ export function TrimVideoClient() {
       setEnginePercent(0);
 
       const { FFmpeg } = await import("@ffmpeg/ffmpeg");
-      const { toBlobURL } = await import("@ffmpeg/util");
       const ffmpeg = new FFmpeg();
       ffmpeg.on("progress", ({ progress }) => {
         setTrimPercent(Math.round(clamp(progress, 0, 1) * 100));
       });
 
+      // Same-origin core: load directly. Blob URLs are blocked by the CSP.
       const base = "/ffmpeg-core";
-      const coreURL = await toBlobURL(
-        `${base}/ffmpeg-core.js`,
-        "text/javascript",
-      );
-      const wasmURL = await toBlobURL(
-        `${base}/ffmpeg-core.wasm`,
-        "application/wasm",
-        true,
-        ({ received, total }) => {
-          const denom = total > 0 ? total : ENGINE_SIZE_BYTES;
-          setEnginePercent(Math.min(99, Math.round((received / denom) * 100)));
-        },
-      );
+      const coreURL = `${base}/ffmpeg-core.js`;
+      const wasmURL = `${base}/ffmpeg-core.wasm`;
+      setEnginePercent(50);
       await ffmpeg.load({ coreURL, wasmURL });
 
       ffmpegRef.current = ffmpeg;
