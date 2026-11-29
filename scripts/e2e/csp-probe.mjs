@@ -71,26 +71,39 @@ result.probe.mainThread = await page.evaluate(async (url) => {
 result.probe.worker = await page.evaluate((url) => {
   return new Promise((resolve) => {
     const src = `
+      const workerViolations = []
+      self.addEventListener('securitypolicyviolation', (e) => {
+        workerViolations.push({ directive: e.effectiveDirective, blocked: e.blockedURI, disposition: e.disposition })
+      })
       self.onmessage = async (ev) => {
-        try { await fetch(ev.data, { mode: 'no-cors', cache: 'no-store' }); postMessage('sent') }
-        catch (e) { postMessage('blocked:' + (e && e.name)) }
+        let status
+        try { await fetch(ev.data, { mode: 'no-cors', cache: 'no-store' }); status = 'sent' }
+        catch (e) { status = 'blocked:' + (e && e.name) }
+        // securitypolicyviolation inside a Worker is dispatched asynchronously,
+        // often after fetch() has already rejected. Let it land before reporting.
+        await new Promise((r) => setTimeout(r, 600))
+        postMessage({ status, violations: workerViolations })
       }`
     let w
     try {
       w = new Worker(URL.createObjectURL(new Blob([src], { type: 'text/javascript' })))
     } catch (e) {
-      resolve('worker-create-failed:' + (e && e.name))
+      resolve({ status: 'worker-create-failed:' + (e && e.name), violations: [] })
       return
     }
-    const timer = setTimeout(() => resolve('timeout'), 8000)
+    const timer = setTimeout(() => resolve({ status: 'timeout', violations: [] }), 8000)
     w.onmessage = (e) => { clearTimeout(timer); resolve(e.data) }
-    w.onerror = (e) => { clearTimeout(timer); resolve('worker-error:' + (e.message || 'unknown')) }
+    w.onerror = (e) => { clearTimeout(timer); resolve({ status: 'worker-error:' + (e.message || 'unknown'), violations: [] }) }
     w.postMessage(url)
   })
 }, TARGET)
 
 await page.waitForTimeout(1200)
 result.violations = await page.evaluate(() => window.__cspViolations || [])
+if (result.probe.worker && typeof result.probe.worker === 'object') {
+  result.violations.push(...(result.probe.worker.violations || []))
+  result.probe.worker = result.probe.worker.status
+}
 await browser.close()
 
 const connectViolations = result.violations.filter((v) => v.directive === 'connect-src')

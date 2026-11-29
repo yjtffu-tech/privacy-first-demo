@@ -74,8 +74,13 @@ export function QrCodeClient() {
         margin: 2,
         color: { dark, light },
       });
-      const blob = await (await fetch(url)).blob();
-      downloadBlob(blob, "qr-code.png");
+      // Decode the data URL locally. fetch(data:) is blocked by the site's
+      // connect-src 'self' CSP, and no network round-trip is needed here.
+      const base64 = url.slice(url.indexOf(",") + 1);
+      const binary = atob(base64);
+      const bytes = new Uint8Array(binary.length);
+      for (let i = 0; i < binary.length; i++) bytes[i] = binary.charCodeAt(i);
+      downloadBlob(new Blob([bytes], { type: "image/png" }), "qr-code.png");
     } catch {
       setError("Could not export the QR code as PNG.");
     }
