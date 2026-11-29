@@ -182,7 +182,13 @@ async (page) => {
     await btn.waitFor({ state: 'visible', timeout: 60000 })
     const kept = await page.getByText(/original was kept unchanged/i).count()
     const dl = await download('pdf-compress-text.pdf', () => btn.click())
-    return { ...dl, warning, kept: kept > 0, assertion: 'middle-page text warning appears' }
+    return {
+      ...dl,
+      warning,
+      kept: kept > 0,
+      assertion: 'text warning shown before choosing a level; result kept the original because compression did not pay off',
+      pass: warning > 0 && kept > 0,
+    }
   })
 
   await run('pdf-compress-scanned', '/tools/pdf/pdf-compress', async () => {
@@ -200,13 +206,26 @@ async (page) => {
   await run('pdf-compress-textloss', '/tools/pdf/pdf-compress', async () => {
     await upload('text-image.pdf')
     await page.getByText(/this pdf has selectable text/i).first().waitFor({ state: 'visible', timeout: 60000 })
-    const warning = await page.getByText(/selectable text, bookmarks, and links will not be preserved/i).count()
+    // Order matters: the warning must already be on screen before any level is
+    // chosen, otherwise the user only learns about text loss after compressing.
+    const warningBeforeClick = await page.getByText(/selectable text, bookmarks, and links will not be preserved/i).count()
+    // Preset buttons carry long accessible names ("Extreme ~70-90% 40% quality…"),
+    // so match on the level word. One preset on screen is enough: it proves the
+    // warning is visible while a level can still be chosen.
+    const presetVisible = await page.getByRole('button', { name: /extreme/i }).count()
     await click('extreme')
     const btn = page.getByRole('button', { name: /download (original|compressed) pdf/i })
     await btn.waitFor({ state: 'visible', timeout: 90000 })
     const label = await btn.innerText()
     const dl = await download('pdf-compress-textloss.pdf', () => btn.click())
-    return { ...dl, warning, label: label.trim(), assertion: 'warning shown before choosing a level; output shrank and lost the text layer' }
+    return {
+      ...dl,
+      warningBeforeClick,
+      presetVisible,
+      label: label.trim(),
+      assertion: 'text-layer warning visible before a level is chosen; output is the compressed file',
+      pass: warningBeforeClick > 0 && presetVisible >= 1 && /compressed/i.test(label),
+    }
   })
 
   await run('pdf-compress-album', '/tools/pdf/pdf-compress', async () => {

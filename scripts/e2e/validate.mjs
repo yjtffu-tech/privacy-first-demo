@@ -6,6 +6,7 @@ import * as pdfjs from 'pdfjs-dist/legacy/build/pdf.mjs'
 import { decompressFrames, parseGIF } from 'gifuct-js'
 import {
   hasExif,
+  readExifMeta,
   readPng,
   meanColor,
   decodeQr,
@@ -212,9 +213,37 @@ export async function validateDownload(kind, file, expected = {}) {
     } else if (kind === 'image-no-exif') {
       const png = readPng(file)
       const bytes = fs.statSync(file).size
-      info = { width: png.width, height: png.height, bytes, exif: hasExif(file) }
+      const out = await readExifMeta(file)
+      info = {
+        width: png.width,
+        height: png.height,
+        bytes,
+        format: 'png',
+        exifMarker: hasExif(file),
+        exifTags: out.tags,
+        gps: out.gps,
+      }
       checks.push(check('decodes as PNG', png.width > 0 && png.height > 0, `${png.width}x${png.height}, ${bytes} B`))
-      checks.push(check('no EXIF segment', info.exif === false, `EXIF present: ${info.exif}`))
+      checks.push(check('no EXIF marker', info.exifMarker === false, `EXIF marker present: ${info.exifMarker}`))
+      checks.push(check('EXIF parser finds no tags', out.tags.length === 0, `${out.tags.length} tags${out.tags.length ? ': ' + out.tags.slice(0, 6).join(',') : ''}`))
+      checks.push(check('EXIF parser finds no GPS', out.gps === null, `GPS: ${out.gps === null ? 'none' : JSON.stringify(out.gps)}`))
+      if (expected.source) {
+        // The other half of the proof: the fixture itself must parse to EXIF+GPS.
+        const src = path.isAbsolute(expected.source) ? expected.source : path.join(path.dirname(file), expected.source)
+        const input = await readExifMeta(src)
+        const srcBytes = fs.statSync(src).size
+        const srcHead = fs.readFileSync(src).subarray(0, 3)
+        info.input = { bytes: srcBytes, gps: input.gps, make: input.make, model: input.model, takenAt: input.dateTimeOriginal, tags: input.tags.length }
+        checks.push(check('input has EXIF tags', input.tags.length > 0, `${input.tags.length} tags: ${input.tags.slice(0, 6).join(',')}`))
+        checks.push(check('input has GPS', input.gps !== null, input.gps ? `${input.gps.latitude.toFixed(4)}, ${input.gps.longitude.toFixed(4)}` : 'none'))
+        if (expected.gpsTolerance) {
+          const ok = input.gps
+            && Math.abs(input.gps.latitude - expected.lat) <= expected.gpsTolerance
+            && Math.abs(input.gps.longitude - expected.lon) <= expected.gpsTolerance
+          checks.push(check('input GPS matches fixture spec', Boolean(ok), input.gps ? `${input.gps.latitude.toFixed(4)} / ${input.gps.longitude.toFixed(4)}` : 'none'))
+        }
+        checks.push(check('input is a JPEG', srcHead[0] === 0xff && srcHead[1] === 0xd8 && srcHead[2] === 0xff, `head ${srcHead.toString('hex')}`))
+      }
       if (expected.maxBytes) checks.push(check('size limit', bytes <= expected.maxBytes, `${bytes} <= ${expected.maxBytes}`))
     } else if (kind === 'image-size-order') {
       const dir = path.dirname(file)

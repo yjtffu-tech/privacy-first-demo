@@ -6,10 +6,17 @@
  * known region, per-frame GIF delays, PCM signal relationships.
  */
 import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
 import { PNG } from 'pngjs'
 import jsQR from 'jsqr'
 import { createRequire } from 'node:module'
 import { decompressFrames, parseGIF } from 'gifuct-js'
+
+// exifr ships CJS; resolving from the project root keeps the ESM entry working.
+const projectRoot = fileURLToPath(new URL('../..', import.meta.url))
+const requireFromRoot = createRequire(path.join(projectRoot, 'package.json'))
+const exifr = requireFromRoot('exifr')
 
 export function readPng(file) {
   return PNG.sync.read(fs.readFileSync(file))
@@ -192,5 +199,45 @@ export function hasExif(file) {
     }
     return false
   }
+  if (b[0] === 0x89 && b.subarray(1, 4).toString('latin1') === 'PNG') {
+    // PNG carries metadata in eXIf (or legacy tEXt/iTXt/XML:com.adobe.xmp) chunks.
+    return b.includes(Buffer.from('eXIf', 'latin1')) || b.includes(Buffer.from('XML:com.adobe.xmp', 'latin1'))
+  }
   return b.includes(Buffer.from('Exif\0\0', 'latin1'))
+}
+
+/**
+ * Read metadata with an actual EXIF parser, not a byte scan.
+ *
+ * Two-sided evidence needs both halves: the fixture must parse to real EXIF and
+ * GPS coordinates, the output must parse to none of it. PNG IHDR fields are
+ * excluded from the tag list because exifr reports them for any PNG and they
+ * say nothing about metadata.
+ */
+export async function readExifMeta(file) {
+  const buf = fs.readFileSync(file)
+  let gps = null
+  try {
+    gps = await exifr.gps(buf)
+  } catch {
+    gps = null
+  }
+  let parsed = null
+  try {
+    parsed = await exifr.parse(buf, { tiff: true, exif: true, gps: true, ifd0: true, interop: false, makernote: false })
+  } catch {
+    parsed = null
+  }
+  const PNG_ONLY = new Set(['ImageWidth', 'ImageHeight', 'BitDepth', 'ColorType', 'Compression', 'Filter', 'Interlace'])
+  const tags = parsed ? Object.keys(parsed).filter((k) => !PNG_ONLY.has(k)) : []
+  const pick = (k) => (parsed ? parsed[k] : undefined)
+  return {
+    gps: gps || null,
+    tags,
+    make: pick('Make') ?? null,
+    model: pick('Model') ?? null,
+    dateTimeOriginal: pick('DateTimeOriginal') ?? null,
+    gpsLatitude: pick('GPSLatitude') ?? null,
+    gpsLongitude: pick('GPSLongitude') ?? null,
+  }
 }
