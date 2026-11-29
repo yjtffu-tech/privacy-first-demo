@@ -2,6 +2,7 @@
 
 import { ToolShell } from '@/components/tools/ToolShell';
 import { RelatedTools } from '@/components/tools/RelatedTools';
+import { AudioOutputNote } from '@/components/tools/audio-output-note';
 
 import {
   // Lazy-loaded per tool: only the active tool chunk is fetched.
@@ -365,11 +366,19 @@ export function ToolPageClient({
     );
   }
 
+  // The metronome renders sound instead of a file, so the WAV note does not apply to it.
+  const writesAudioFile = category === 'audio' && toolId !== 'metronome';
+
   return (
     <div className="flex flex-col min-h-screen">
       <div className="flex-1">
         {toolContent}
       </div>
+      {writesAudioFile && (
+        <div className="mx-auto max-w-4xl px-4 sm:px-6 w-full">
+          <AudioOutputNote />
+        </div>
+      )}
       <div className="mx-auto max-w-4xl px-4 pb-24 sm:px-6 w-full">
         <RelatedTools
           categoryId={category}
