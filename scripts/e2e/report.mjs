@@ -15,6 +15,7 @@ const expectations = {
   'crop-tl.png': ['image-region', { width: 150, height: 100, color: [255, 0, 0], tolerance: 10 }],
   'crop-br.png': ['image-region', { width: 150, height: 100, color: [255, 255, 0], tolerance: 10 }],
   'exif-stripped.png': ['image-no-exif', { source: path.join(FIX, 'exif-gps.jpg'), lat: 22.5725, lon: 113.9356, gpsTolerance: 0.001 }],
+  'exif-stripped.jpg': ['image-no-exif', { container: 'jpeg', source: path.join(FIX, 'exif-gps.jpg'), lat: 22.5725, lon: 113.9356, gpsTolerance: 0.001 }],
   'qr-code.png': ['qr', { text: 'https://leyunke.com/e2e-qr', width: 320, height: 320 }],
   'barcode-generator.png': ['barcode', { text: 'SAMPLE-123' }],
   'uuid-generator.txt': ['uuid-list', { count: 10 }],
@@ -32,6 +33,9 @@ const expectations = {
   'audio-mixer.wav': ['audio-signal', { mode: 'mixer', against: 'tone-a.wav', other: 'tone-b.wav', fixtures: FIX }],
   'change-audio-volume.wav': ['audio-signal', { mode: 'volume', against: 'tone-a.wav', factor: 0.5, tolerance: 0.06, fixtures: FIX }],
   'volume-mp3.wav': ['audio-signal', { mode: 'volume', against: 'tone-a.wav', factor: 0.5, tolerance: 0.1, fixtures: FIX }],
+  // The authoritative gain check for MP3 input: compare 50% against a 100% run of
+  // the same file, which cancels the lossy decode and the resample.
+  'volume-mp3-unity.wav': ['audio-signal', { mode: 'gain-ratio', half: 'volume-mp3.wav', factor: 0.5, tolerance: 0.02 }],
   'audio-joiner.wav': [
     'audio-signal',
     {

@@ -102,6 +102,19 @@ async (page) => {
     return { ...dl, assertion: 'input had EXIF+GPS; output PNG has no EXIF segment' }
   })
 
+  // The JPEG path re-encodes the pixels, so it needs its own proof that the
+  // metadata did not survive the canvas round trip.
+  await run('exif-remover-jpeg', '/tools/image/exif-remover', async () => {
+    await upload('exif-gps.jpg')
+    await page.selectOption('#exif-format', 'jpeg')
+    const q = page.locator('#exif-quality')
+    if (await q.count()) await q.fill('0.6')
+    const btn = page.getByRole('button', { name: /download jpe?g/i })
+    await btn.waitFor({ state: 'visible', timeout: 30000 })
+    const dl = await download('exif-stripped.jpg', () => btn.click())
+    return { ...dl, assertion: 'JPEG output at 60% quality carries no EXIF either' }
+  })
+
   // --- text/option tools ---
   await run('qr-code', '/tools/web/qr-code', async () => {
     await page.locator('#qr-text').fill('https://leyunke.com/e2e-qr')
@@ -339,6 +352,17 @@ async (page) => {
     await setRange('#volume', 50)
     const dl = await download('volume-mp3.wav', () => btn.click())
     return { ...dl, assertion: 'MP3 input decodes, output RMS is 0.5x' }
+  })
+
+  // Same MP3 at 100% gives the control the 50% run is scored against, so the
+  // assertion no longer compares across a lossy decode and a resample.
+  await run('change-audio-volume-mp3-unity', '/tools/audio/change-audio-volume', async () => {
+    await upload('tone-a.mp3')
+    const btn = page.getByRole('button', { name: /apply & download/i })
+    await btn.waitFor({ state: 'visible', timeout: 30000 })
+    await setRange('#volume', 100)
+    const dl = await download('volume-mp3-unity.wav', () => btn.click())
+    return { ...dl, assertion: 'MP3 at 100% provides the reference for the 50% run' }
   })
 
   // --- wrong-input handling: every tool family gets one rejection test ---

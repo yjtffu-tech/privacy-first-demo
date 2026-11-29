@@ -8,6 +8,7 @@ import {
   hasExif,
   readExifMeta,
   readPng,
+  jpegSize,
   meanColor,
   decodeQr,
   decodeBarcode,
@@ -211,19 +212,20 @@ export async function validateDownload(kind, file, expected = {}) {
       const d = Math.max(Math.abs(info.mean.r - expected.color[0]), Math.abs(info.mean.g - expected.color[1]), Math.abs(info.mean.b - expected.color[2]))
       checks.push(check('region colour', d <= tol, `mean rgb(${info.mean.r},${info.mean.g},${info.mean.b}) vs expected rgb(${expected.color.join(',')}), max delta ${d} <= ${tol}`))
     } else if (kind === 'image-no-exif') {
-      const png = readPng(file)
       const bytes = fs.statSync(file).size
+      const jpegMode = expected.container === 'jpeg'
+      const dims = jpegMode ? jpegSize(file) : readPng(file)
       const out = await readExifMeta(file)
       info = {
-        width: png.width,
-        height: png.height,
+        width: dims.width,
+        height: dims.height,
         bytes,
-        format: 'png',
+        format: jpegMode ? 'jpeg' : 'png',
         exifMarker: hasExif(file),
         exifTags: out.tags,
         gps: out.gps,
       }
-      checks.push(check('decodes as PNG', png.width > 0 && png.height > 0, `${png.width}x${png.height}, ${bytes} B`))
+      checks.push(check(jpegMode ? 'decodes as JPEG' : 'decodes as PNG', dims.width > 0 && dims.height > 0, `${dims.width}x${dims.height}, ${bytes} B`))
       checks.push(check('no EXIF marker', info.exifMarker === false, `EXIF marker present: ${info.exifMarker}`))
       checks.push(check('EXIF parser finds no tags', out.tags.length === 0, `${out.tags.length} tags${out.tags.length ? ': ' + out.tags.slice(0, 6).join(',') : ''}`))
       checks.push(check('EXIF parser finds no GPS', out.gps === null, `GPS: ${out.gps === null ? 'none' : JSON.stringify(out.gps)}`))
@@ -308,6 +310,27 @@ export async function validateDownload(kind, file, expected = {}) {
         info.ratio = Number(ratio.toFixed(3))
         checks.push(check('gain applied', Math.abs(ratio - expected.factor) <= expected.tolerance, `${ratio.toFixed(3)} vs ${expected.factor}`))
         checks.push(check('duration preserved', Math.abs(out.duration - ref.duration) < 0.05, `${out.duration.toFixed(3)}s`))
+      } else if (expected.mode === 'gain-ratio') {
+        // Same MP3, same decode, same resample: only the gain differs, so the
+        // ratio between the two runs isolates the volume stage from every other
+        // step that made the input-to-output comparison loose.
+        const dir = path.dirname(file)
+        const half = readWav(path.join(dir, expected.half))
+        const unity = readWav(file)
+        const rHalf = rms(half.samples)
+        const rUnity = rms(unity.samples)
+        const ratio = rUnity > 0 ? rHalf / rUnity : 0
+        info = {
+          rms50: Number(rHalf.toFixed(5)),
+          rms100: Number(rUnity.toFixed(5)),
+          ratio: Number(ratio.toFixed(4)),
+          tolerance: expected.tolerance,
+          rate: unity.rate,
+        }
+        checks.push(check('100% run carries signal', rUnity > 0.01, `rms ${rUnity.toFixed(4)}`))
+        checks.push(check('50% vs 100% gain ratio', Math.abs(ratio - expected.factor) <= expected.tolerance, `${ratio.toFixed(4)} vs ${expected.factor} ±${expected.tolerance}`))
+        checks.push(check('both runs same sample rate', half.rate === unity.rate, `${half.rate} vs ${unity.rate}`))
+        checks.push(check('both runs same length', Math.abs(half.duration - unity.duration) < 0.02, `${half.duration.toFixed(3)}s vs ${unity.duration.toFixed(3)}s`))
       } else if (expected.mode === 'equalizer') {
         const band = expected.band
         const before = magnitudeAt(ref.samples, ref.rate, band)

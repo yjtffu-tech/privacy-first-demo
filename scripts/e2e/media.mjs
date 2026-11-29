@@ -22,6 +22,37 @@ export function readPng(file) {
   return PNG.sync.read(fs.readFileSync(file))
 }
 
+/**
+ * Width and height from a JPEG's SOF marker.
+ *
+ * The canvas path re-encodes to JPEG, so the acceptance check needs the output
+ * dimensions without pulling in a decoder: walk the segments until a SOFn
+ * marker, which stores height then width as big-endian 16-bit.
+ */
+export function jpegSize(file) {
+  const b = fs.readFileSync(file)
+  if (b[0] !== 0xff || b[1] !== 0xd8) throw new Error('not a JPEG')
+  let off = 2
+  while (off + 9 < b.length) {
+    if (b[off] !== 0xff) {
+      off++
+      continue
+    }
+    const marker = b[off + 1]
+    if (marker === 0xd8 || marker === 0x01 || (marker >= 0xd0 && marker <= 0xd7)) {
+      off += 2
+      continue
+    }
+    const len = b.readUInt16BE(off + 2)
+    const isSof = marker >= 0xc0 && marker <= 0xcf && marker !== 0xc4 && marker !== 0xc8 && marker !== 0xcc
+    if (isSof) {
+      return { height: b.readUInt16BE(off + 5), width: b.readUInt16BE(off + 7), marker: marker.toString(16) }
+    }
+    off += 2 + len
+  }
+  throw new Error('no SOF marker found')
+}
+
 /** Mean RGB of a rectangle, ignoring alpha. */
 export function meanColor(png, x, y, w, h) {
   let r = 0
