@@ -119,19 +119,21 @@ export function QrCodeClient() {
         }
         bodyClassName="flex min-h-[20rem] items-center justify-center p-6"
       >
-        {!hasContent ? (
-          <p className="text-sm text-muted-foreground">
-            Enter text or a URL to generate a QR code.
-          </p>
-        ) : error ? (
-          <p className="max-w-sm text-center text-sm text-danger">{error}</p>
-        ) : (
+        <div className="flex items-center justify-center">
           <canvas
             ref={canvasRef}
-            className="h-auto max-w-full rounded border border-border"
+            className={`h-auto max-w-full rounded border border-border ${error || !hasContent ? "hidden" : ""}`}
             aria-label="Generated QR code preview"
           />
-        )}
+          {!hasContent && (
+            <p className="text-sm text-muted-foreground">
+              Enter text or a URL to generate a QR code.
+            </p>
+          )}
+          {hasContent && error && (
+            <p className="max-w-sm text-center text-sm text-danger">{error}</p>
+          )}
+        </div>
       </Panel>
 
       <div className="flex flex-col gap-4">

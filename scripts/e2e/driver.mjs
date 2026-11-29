@@ -15,7 +15,8 @@ async (page) => {
   const OUT = withSlash(env.E2E_OUTPUT_DIR || './e2e-output')
   const results = []
   const errors = []
-  const ONLY = null
+  const onlyRaw = (env.E2E_ONLY || '').trim()
+  const ONLY = onlyRaw ? onlyRaw.split(',').map((s) => s.trim()).filter(Boolean) : null
   // Optional hooks let an outer runner attribute network traffic to a single case.
   const hooks = (typeof globalThis !== 'undefined' && globalThis.__E2E_HOOKS) || {}
   page.on('pageerror', (e) => errors.push(String(e.message || e)))
@@ -26,7 +27,7 @@ async (page) => {
     // its change handlers.
     await page.goto(BASE + path, { waitUntil: 'domcontentloaded' })
     await page.waitForFunction(() => !document.querySelector('[data-hydration-gate]'), null, { timeout: 25000 })
-    await page.locator('input[type=file], button, textarea').first().waitFor({ timeout: 20000 })
+    await page.locator('input[type=file]:visible, button:visible, textarea:visible').first().waitFor({ timeout: 20000 })
     await page.waitForTimeout(200)
   }
   const upload = async (file, nth = 0) => {
@@ -133,6 +134,29 @@ async (page) => {
     const btn = page.getByRole('button', { name: /^png$/i })
     const dl = await download('qr-code.png', () => btn.click())
     return { ...dl, assertion: 'PNG opens, 320x320' }
+  })
+
+  await run('qr-overflow-recovery', '/tools/web/qr-code', async () => {
+    await page.locator('#qr-text').fill('a'.repeat(3000))
+    await page.waitForTimeout(1200)
+    const errShown = await page.getByText(/too (big|long)|cannot|too much/i).count()
+    const btn = page.getByRole('button', { name: /^png$/i })
+    const disabledAtOverflow = await btn.isDisabled()
+    await page.locator('#qr-text').fill('https://leyunke.com/recovered')
+    await page.waitForTimeout(1200)
+    const errGone = await page.getByText(/too (big|long)|cannot|too much/i).count()
+    const enabledAfter = await btn.isEnabled()
+    let dl = { saved: 'qr-recovered.png', suggested: '', downloadError: null }
+    try {
+      dl = await download('qr-recovered.png', () => btn.click(), 8000)
+    } catch (e) {
+      dl.downloadError = String(e.message || e).slice(0, 200)
+    }
+    return {
+      ...dl, errShown, disabledAtOverflow, errGone, enabledAfter,
+      assertion: 'overflow shows an error and disables export; shortening the text recovers without a reload',
+      pass: errShown > 0 && disabledAtOverflow && errGone === 0 && enabledAfter && !dl.downloadError,
+    }
   })
 
   await run('barcode-generator', '/tools/web/barcode-generator', async () => {
@@ -426,10 +450,57 @@ async (page) => {
     return { disabled, assertion: 'mismatched confirmation keeps the action disabled', pass: disabled }
   })
 
+  await run('err-pdf-merge-bad-file', '/tools/pdf/pdf-merge', async () => {
+    await upload('merge-a.pdf')
+    await page.locator('input[type=file][multiple]').setInputFiles([FIX + 'truncated.pdf'])
+    await click('merge pdfs')
+    await page.waitForTimeout(1600)
+    const errorText = (await page.locator('main .border-destructive p').allInnerTexts()).join(' | ').slice(0, 200)
+    const downloadable = await page.getByRole('button', { name: /download/i }).count()
+    return {
+      errorText,
+      downloadable,
+      assertion: 'a truncated PDF inside a merge batch produces a visible error and no download action',
+      pass: /error|fail|could not|corrupt|invalid/i.test(errorText) && downloadable === 0,
+    }
+  })
+
+  await run('err-pdf-split-bad-file', '/tools/pdf/pdf-split', async () => {
+    await upload('fake.pdf')
+    await page.getByText('Error', { exact: true }).waitFor({ state: 'visible', timeout: 30000 })
+    const errorText = (await page.locator('main .border-destructive p').allInnerTexts()).join(' | ').slice(0, 200)
+    const downloadable = await page.getByRole('button', { name: /download/i }).count()
+    return {
+      errorText,
+      downloadable,
+      assertion: 'a text file renamed .pdf is rejected with a visible error and no download action',
+      pass: /error|fail|could not|corrupt|invalid/i.test(errorText) && downloadable === 0,
+    }
+  })
+
+  await run('err-pdf-protect-encrypted', '/tools/pdf/protect-pdf', async () => {
+    await upload('encrypted.pdf')
+    await page.locator('#pw').fill('E2E-pass-2026')
+    await page.locator('#pw2').fill('E2E-pass-2026')
+    await click('protect & download')
+    await page.waitForTimeout(1600)
+    const errorText = (await page.locator('main p.text-danger').allInnerTexts()).join(' | ').slice(0, 240)
+    const done = await visible('has been downloaded')
+    return {
+      errorText,
+      done,
+      assertion: 'an encrypted input is refused with a password-protected message and no success state',
+      pass: /password protected|already.*password/i.test(errorText) && !done,
+    }
+  })
+
   // --- hydration window: bundle blocked, file injected before React runs ---
   {
     const id = 'prehydration-injection'
     const path = '/tools/image/compress-image-size'
+    if (ONLY && !ONLY.includes(id)) {
+      results.push({ id, path, pass: true, skipped: 'excluded by E2E_ONLY' })
+    } else {
     const start = errors.length
     hooks.start?.(id, path)
     try {
@@ -464,6 +535,7 @@ async (page) => {
     } finally {
       await page.unroute('**/*.js')
       hooks.end?.(id)
+    }
     }
   }
 

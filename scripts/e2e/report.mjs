@@ -18,6 +18,7 @@ const expectations = {
   'exif-stripped.jpg': ['image-no-exif', { container: 'jpeg', source: path.join(FIX, 'exif-gps.jpg'), lat: 22.5725, lon: 113.9356, gpsTolerance: 0.001 }],
   'exif-auto.jpg': ['image-no-exif', { container: 'jpeg', source: path.join(FIX, 'exif-gps.jpg'), lat: 22.5725, lon: 113.9356, gpsTolerance: 0.001 }],
   'qr-code.png': ['qr', { text: 'https://leyunke.com/e2e-qr', width: 320, height: 320 }],
+  'qr-recovered.png': ['qr', { text: 'https://leyunke.com/recovered', width: 320, height: 320 }],
   'barcode-generator.png': ['barcode', { text: 'SAMPLE-123' }],
   'uuid-generator.txt': ['uuid-list', { count: 10 }],
   'protected.pdf': ['pdf', { encrypted: true, pages: 1, password: 'E2E-pass-2026', passwordRequired: true }],
