@@ -4,9 +4,16 @@ import { FileText, AlertCircle, CheckCircle, Scale } from 'lucide-react';
 export const metadata: Metadata = {
     title: 'Terms of Service',
     description: 'Read the Terms of Service for Leyun Tools. Understand your rights and responsibilities when using our free online tools.',
+    alternates: { canonical: '/terms-of-service' },
     openGraph: {
         title: 'Terms of Service | Leyun Tools',
         description: 'Read the Terms of Service for Leyun Tools.',
+        images: [{
+            url: `/api/og?title=${encodeURIComponent('Terms of Service')}&description=${encodeURIComponent('Read the Terms of Service for Leyun Tools.')}&category=web`,
+            width: 1200,
+            height: 630,
+            alt: 'Terms of Service | Leyun Tools',
+        }],
     },
 };
 
@@ -179,10 +186,10 @@ export default function TermsOfServicePage() {
 
                         <h2>9. Governing Law</h2>
                         <p>
-                            These Terms are entered into with [Operator legal name: to be confirmed] and shall be
-                            governed by the laws of [Governing law: to be confirmed], without regard to conflict of
+                            These Terms are entered into with Individual Hobbyist and shall be
+                            governed by the laws of the user's local jurisdiction, without regard to conflict of
                             law principles. Disputes shall be subject to the exclusive jurisdiction of the courts
-                            at [Venue: to be confirmed].
+                            of the user's local jurisdiction.
                         </p>
 
                         <h2>10. Severability</h2>

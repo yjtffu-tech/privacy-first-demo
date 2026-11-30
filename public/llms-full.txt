@@ -24,31 +24,31 @@
 ## JSON Formatter
 - URL: https://leyunke.com/tools/json/json-formatter
 - Category: json
-- Description: Beautify, minify, and validate JSON
+- Description: Paste text into the editor or pull a .json / .txt file from disk with Load File.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Compress Image Size
 - URL: https://leyunke.com/tools/image/compress-image-size
 - Category: image
-- Description: Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview.
+- Description: Drop a PNG, JPEG, or WebP onto the page and the file is decoded into an offscreen canvas inside the tab.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Image Cropper
 - URL: https://leyunke.com/tools/image/image-cropper
 - Category: image
-- Description: Crop an image to any region or aspect ratio, right in your browser.
+- Description: Load a picture and it is painted at its natural pixel dimensions on one canvas, with a transparent second canvas layered over it for the selection.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## EXIF Remover
 - URL: https://leyunke.com/tools/image/exif-remover
 - Category: image
-- Description: Strip EXIF metadata (location, camera, date) from a photo.
+- Description: A phone photo carries more than the scene you see.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## QR Code Generator
 - URL: https://leyunke.com/tools/web/qr-code
 - Category: web
-- Description: Turn any text or URL into a downloadable QR code.
+- Description: Type a link, a short note, or any string of characters and a QR code appears beside the controls, redrawn on every keystroke.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Barcode Generator
@@ -72,37 +72,37 @@
 ## Protect PDF
 - URL: https://leyunke.com/tools/pdf/protect-pdf
 - Category: pdf
-- Description: Add a password and encryption to keep a PDF private.
+- Description: A PDF can be locked so that a reader asks for a password before showing any page.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Extract Images from PDF
 - URL: https://leyunke.com/tools/pdf/extract-pdf-images
 - Category: pdf
-- Description: Pull the embedded images out of a PDF and download them.
+- Description: Drop a PDF and the page renders each sheet as an image, one after another, with a badge showing which page is in progress.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Trim Audio
 - URL: https://leyunke.com/tools/audio/trim-audio
 - Category: audio
-- Description: Cut an audio clip to a precise start and end point.
+- Description: Drop an MP3, WAV, M4A, or OGG file and the page decodes it into a waveform you can scrub through two sliders.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Equalizer
 - URL: https://leyunke.com/tools/audio/audio-equalizer
 - Category: audio
-- Description: Shape the sound with a multi-band graphic equalizer.
+- Description: Five fixed sliders shape the tone: 60 Hz labeled Sub, 230 Hz Bass, 910 Hz Low mid, 3.6 kHz Presence, and 14 kHz Air.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Reverse Audio
 - URL: https://leyunke.com/tools/audio/reverse-audio
 - Category: audio
-- Description: Play a track backwards and export the reversed result.
+- Description: Load a clip and press one button; the page reads the decoded samples from the last frame to the first and writes them into a fresh buffer of identical shape.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Audio Mixer
 - URL: https://leyunke.com/tools/audio/audio-mixer
 - Category: audio
-- Description: Layer multiple audio tracks together into a single mix.
+- Description: Add several audio files at once, then give each one its own volume, start delay, and mute state.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Metronome
@@ -114,19 +114,19 @@
 ## Change Volume
 - URL: https://leyunke.com/tools/audio/change-audio-volume
 - Category: audio
-- Description: Normalize, boost, or reduce an audio track\
+- Description: One slider controls the whole file.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Audio Joiner
 - URL: https://leyunke.com/tools/audio/audio-joiner
 - Category: audio
-- Description: Concatenate multiple audio files into one seamless track.
+- Description: Queue at least two clips, put them in the order you want by dragging or using the arrow buttons, then join them end to end into one file.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Change GIF Speed
 - URL: https://leyunke.com/tools/video/gif-speed
 - Category: video
-- Description: Speed up or slow down animated GIFs, from 0.25x to 4x.
+- Description: Drop an animated GIF and pick a multiplier between 0.25x and 4x; the slider moves in 0.05 steps and five shortcut buttons jump to 0.5x, 1x, 1.5x, 2x, and 3x.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Trim Video

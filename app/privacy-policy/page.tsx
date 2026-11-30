@@ -5,9 +5,16 @@ import { CONTACT_EMAIL, SITE_NAME } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Privacy Policy',
   description: `How ${SITE_NAME} handles data. Your files are processed in your browser and are not uploaded to our servers.`,
+  alternates: { canonical: '/privacy-policy' },
   openGraph: {
     title: `Privacy Policy | ${SITE_NAME}`,
     description: `How ${SITE_NAME} handles data.`,
+    images: [{
+      url: `/api/og?title=${encodeURIComponent('Privacy Policy')}&description=${encodeURIComponent(`How ${SITE_NAME} handles data.`)}&category=web`,
+      width: 1200,
+      height: 630,
+      alt: `Privacy Policy | ${SITE_NAME}`,
+    }],
   },
 };
 
@@ -60,7 +67,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>1. Introduction</h2>
             <p>
-              Welcome to {SITE_NAME}. This policy explains what data this website receives and how files are handled. It applies to this website only. The site operator is [Operator legal name: to be confirmed].
+              Welcome to {SITE_NAME}. This policy explains what data this website receives and how files are handled. It applies to this website only. The site operator is Individual Hobbyist.
             </p>
 
             <h2>2. How Files Are Handled</h2>

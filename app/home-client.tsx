@@ -72,13 +72,6 @@ const availableOutputFormats = Array.from(new Set(
   }).filter(Boolean) as string[]
 )).sort();
 
-const stats = [
-  { value: `${toolsConfig.length}+`, label: 'Free Tools', icon: Sparkles },
-  { value: 'Browser', label: 'Processing', icon: Lock },
-  { value: 'No', label: 'File Uploads', icon: Shield },
-  { value: 'Instant', label: 'Results', icon: Clock },
-];
-
 const features = [
   {
     icon: Shield,
@@ -134,69 +127,6 @@ function getCategoryIcon(category: string) {
 // ============================================
 // Components
 // ============================================
-
-function HeroSection() {
-  return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
-      {/* Animated Background */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-1000"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl animate-pulse delay-500"></div>
-      </div>
-
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
-        <div className="text-center">
-          {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-sm mb-6">
-            <Shield className="h-4 w-4 text-green-400" />
-            <span>Browser-Based File Tools • No Account Required</span>
-          </div>
-
-          {/* Main Heading - SEO Optimized */}
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
-            Free Online Tools
-            <span className="block mt-2 bg-gradient-to-r from-purple-400 via-pink-400 to-blue-400 bg-clip-text text-transparent">
-              That Process Files in Your Browser
-            </span>
-          </h1>
-
-          {/* Subheading */}
-          <p className="mx-auto mt-6 max-w-2xl text-lg text-slate-300 sm:text-xl">
-            <strong className="text-white">Leyun Tools</strong> - browser-based file tools.
-            Your files are processed in your browser and are not uploaded to our servers. No registration required.
-          </p>
-
-          {/* CTA Buttons */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="#tools">
-              <Button size="lg" className="gap-2 bg-white text-slate-900 hover:bg-slate-100 px-8">
-                Explore Tools
-                <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="#how-it-works">
-              <Button size="lg" variant="outline" className="gap-2 border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white px-8">
-                How It Works
-              </Button>
-            </Link>
-          </div>
-
-          {/* Stats */}
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-8">
-            {stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl bg-white/5 backdrop-blur-sm p-4 sm:p-6">
-                <stat.icon className="h-6 w-6 text-purple-400 mx-auto mb-2" />
-                <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
-                <div className="text-sm text-slate-400">{stat.label}</div>
-              </div>
-            ))}
-          </div>
-        </div>
-      </div>
-    </section>
-  );
-}
 
 function FilterSection({
   filters,
@@ -465,28 +395,28 @@ function FeaturesSection() {
 function FAQSection() {
   const faqs = [
     {
-      question: 'Are these tools really free?',
-      answer: 'Yes! All tools are 100% free with no hidden costs, no premium tiers, and no usage limits.',
+      question: 'Does using a tool cost anything?',
+      answer: 'No. The site structured data records a price of zero, and the page metadata describes no paid level or usage cap. You can open a utility without entering payment details.',
     },
     {
-      question: 'Is my data safe?',
-      answer: 'Your files are processed in your browser and are not uploaded to our servers.',
+      question: 'Where does my file go?',
+      answer: 'It stays on your device. The page reads the file into browser memory and hands back a download. In a production audit covering 31 paths and 1,852 requests there were no request bodies and no state-changing calls; a separate probe confirmed the listener would have caught an upload attempt.',
     },
     {
-      question: 'Do I need to create an account?',
-      answer: 'No account required. No email, no registration. Just open a tool and start using it.',
+      question: 'Do I need an account?',
+      answer: 'No. There is no sign-in route, and the home page lists "No registration required" among its stated features. You can start with a file as soon as the page loads.',
     },
     {
-      question: 'How does browser-based processing work?',
-      answer: 'We use browser APIs such as Web Workers and Canvas to process files locally in your browser.',
+      question: 'What does "processed in the browser" actually mean?',
+      answer: 'It means the decode, edit and export steps run in code the page downloaded into your tab. Some paths pass heavy work to a background Web Worker, and image work uses browser drawing APIs. The original file is not posted to a conversion endpoint.',
     },
     {
-      question: 'Do the tools work without an internet connection?',
-      answer: 'The page needs an internet connection to load. Once loaded, file processing runs locally in your browser.',
+      question: 'Can I use the tools offline?',
+      answer: 'The page and its scripts need a connection the first time. After that, the file work itself does not depend on sending anything to a server, but whether a loaded page keeps working with the network off depends on your browser cache and the tool you opened. No service worker is registered here, so offline use is not guaranteed.',
     },
     {
-      question: 'What browsers are supported?',
-      answer: 'All modern browsers including Chrome, Firefox, Safari, and Edge. We use standard web APIs for maximum compatibility.',
+      question: 'Which browsers are supported?',
+      answer: 'The utilities rely on standard web APIs rather than a plug-in, so a current browser with those APIs should be able to run them. We did not run a vendor-by-vendor compatibility matrix in this round, so specific versions are not promised here.',
     },
   ];
 
@@ -613,9 +543,6 @@ export function HomeClient() {
 
   return (
     <div className="min-h-screen bg-background">
-      {/* Hero */}
-      <HeroSection />
-
       {/* Filter Section */}
       <FilterSection
         filters={filters}

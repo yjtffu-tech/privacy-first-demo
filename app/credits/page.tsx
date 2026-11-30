@@ -19,6 +19,17 @@ import {
 export const metadata: Metadata = {
     title: 'Credits & Attributions',
     description: 'Open source libraries, packages, and technologies that power Leyun Tools. We are grateful to the amazing open source community.',
+    alternates: { canonical: '/credits' },
+    openGraph: {
+        title: 'Credits & Attributions | Leyun Tools',
+        description: 'Open source libraries, packages, and technologies that power Leyun Tools.',
+        images: [{
+            url: `/api/og?title=${encodeURIComponent('Credits & Attributions')}&description=${encodeURIComponent('Open source libraries, packages, and technologies that power Leyun Tools.')}&category=web`,
+            width: 1200,
+            height: 630,
+            alt: 'Credits & Attributions | Leyun Tools',
+        }],
+    },
 };
 
 interface Package {

@@ -24,6 +24,9 @@ const geistMono = localFont({
   src: './fonts/geist-mono-latin.woff2',
   variable: '--font-geist-mono',
   display: 'swap',
+  // Only used by B-layer code/mono spans further down the page. Preloading it
+  // would compete with the first-screen font and delay LCP on mobile networks.
+  preload: false,
 });
 
 export const viewport: Viewport = {

@@ -6,6 +6,17 @@ import { SITE_NAME } from '@/lib/site-config'
 export const metadata: Metadata = {
   title: 'Licenses & Third-Party Notices',
   description: `Open source notices and dependency licenses for ${SITE_NAME}.`,
+  alternates: { canonical: '/licenses' },
+  openGraph: {
+    title: `Licenses & Third-Party Notices | ${SITE_NAME}`,
+    description: `Open source notices and dependency licenses for ${SITE_NAME}.`,
+    images: [{
+      url: `/api/og?title=${encodeURIComponent('Licenses & Third-Party Notices')}&description=${encodeURIComponent(`Open source notices and dependency licenses for ${SITE_NAME}.`)}&category=web`,
+      width: 1200,
+      height: 630,
+      alt: `Licenses & Third-Party Notices | ${SITE_NAME}`,
+    }],
+  },
 }
 
 type LicenseEntry = {

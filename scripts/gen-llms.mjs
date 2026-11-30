@@ -56,7 +56,7 @@ const llms = [
   ...[...byCategory.entries()].map(([id, list]) => `- [${list[0].categoryLabel}](${siteUrl}/tools/${id}): ${list.map((t) => t.name).join(', ')}.`),
   '',
   '## Indexed Tools',
-  ...tools.map((t) => `- [${t.name}](${siteUrl}/tools/${t.category}/${t.slug}): ${t.description}.`),
+  ...tools.map((t) => `- [${t.name}](${siteUrl}/tools/${t.category}/${t.slug}): ${/[.!?]$/.test(t.description) ? t.description : `${t.description}.`}`),
   '',
   '## Output Limitations',
   '- PDF compression flattens each page into an image: selectable text, bookmarks and links are not preserved. The original is offered instead when compression makes the file larger.',

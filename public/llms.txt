@@ -19,24 +19,24 @@ The page needs an internet connection to load. File processing itself runs local
 - [Split PDF](https://leyunke.com/tools/pdf/pdf-split): Split PDF files and extract pages.
 - [Merge PDF](https://leyunke.com/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
 - [Word Counter](https://leyunke.com/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.
-- [JSON Formatter](https://leyunke.com/tools/json/json-formatter): Beautify, minify, and validate JSON.
-- [Compress Image Size](https://leyunke.com/tools/image/compress-image-size): Shrink PNG/JPG/WebP with a live quality slider and side-by-side preview..
-- [Image Cropper](https://leyunke.com/tools/image/image-cropper): Crop an image to any region or aspect ratio, right in your browser..
-- [EXIF Remover](https://leyunke.com/tools/image/exif-remover): Strip EXIF metadata (location, camera, date) from a photo..
-- [QR Code Generator](https://leyunke.com/tools/web/qr-code): Turn any text or URL into a downloadable QR code..
-- [Barcode Generator](https://leyunke.com/tools/web/barcode-generator): Generate 1D barcodes (Code128, EAN, UPC and more)..
-- [Password Generator](https://leyunke.com/tools/crypto/password-generator): Generate strong, random passwords with custom rules..
-- [UUID Generator](https://leyunke.com/tools/crypto/uuid-generator): Generate random UUIDs (v4) individually or in bulk..
-- [Protect PDF](https://leyunke.com/tools/pdf/protect-pdf): Add a password and encryption to keep a PDF private..
-- [Extract Images from PDF](https://leyunke.com/tools/pdf/extract-pdf-images): Pull the embedded images out of a PDF and download them..
-- [Trim Audio](https://leyunke.com/tools/audio/trim-audio): Cut an audio clip to a precise start and end point..
-- [Equalizer](https://leyunke.com/tools/audio/audio-equalizer): Shape the sound with a multi-band graphic equalizer..
-- [Reverse Audio](https://leyunke.com/tools/audio/reverse-audio): Play a track backwards and export the reversed result..
-- [Audio Mixer](https://leyunke.com/tools/audio/audio-mixer): Layer multiple audio tracks together into a single mix..
-- [Metronome](https://leyunke.com/tools/audio/metronome): A precise browser metronome with adjustable tempo and time signature..
-- [Change Volume](https://leyunke.com/tools/audio/change-audio-volume): Normalize, boost, or reduce an audio track\.
-- [Audio Joiner](https://leyunke.com/tools/audio/audio-joiner): Concatenate multiple audio files into one seamless track..
-- [Change GIF Speed](https://leyunke.com/tools/video/gif-speed): Speed up or slow down animated GIFs, from 0.25x to 4x..
+- [JSON Formatter](https://leyunke.com/tools/json/json-formatter): Paste text into the editor or pull a .json / .txt file from disk with Load File.
+- [Compress Image Size](https://leyunke.com/tools/image/compress-image-size): Drop a PNG, JPEG, or WebP onto the page and the file is decoded into an offscreen canvas inside the tab.
+- [Image Cropper](https://leyunke.com/tools/image/image-cropper): Load a picture and it is painted at its natural pixel dimensions on one canvas, with a transparent second canvas layered over it for the selection.
+- [EXIF Remover](https://leyunke.com/tools/image/exif-remover): A phone photo carries more than the scene you see.
+- [QR Code Generator](https://leyunke.com/tools/web/qr-code): Type a link, a short note, or any string of characters and a QR code appears beside the controls, redrawn on every keystroke.
+- [Barcode Generator](https://leyunke.com/tools/web/barcode-generator): Generate 1D barcodes (Code128, EAN, UPC and more).
+- [Password Generator](https://leyunke.com/tools/crypto/password-generator): Generate strong, random passwords with custom rules.
+- [UUID Generator](https://leyunke.com/tools/crypto/uuid-generator): Generate random UUIDs (v4) individually or in bulk.
+- [Protect PDF](https://leyunke.com/tools/pdf/protect-pdf): A PDF can be locked so that a reader asks for a password before showing any page.
+- [Extract Images from PDF](https://leyunke.com/tools/pdf/extract-pdf-images): Drop a PDF and the page renders each sheet as an image, one after another, with a badge showing which page is in progress.
+- [Trim Audio](https://leyunke.com/tools/audio/trim-audio): Drop an MP3, WAV, M4A, or OGG file and the page decodes it into a waveform you can scrub through two sliders.
+- [Equalizer](https://leyunke.com/tools/audio/audio-equalizer): Five fixed sliders shape the tone: 60 Hz labeled Sub, 230 Hz Bass, 910 Hz Low mid, 3.6 kHz Presence, and 14 kHz Air.
+- [Reverse Audio](https://leyunke.com/tools/audio/reverse-audio): Load a clip and press one button; the page reads the decoded samples from the last frame to the first and writes them into a fresh buffer of identical shape.
+- [Audio Mixer](https://leyunke.com/tools/audio/audio-mixer): Add several audio files at once, then give each one its own volume, start delay, and mute state.
+- [Metronome](https://leyunke.com/tools/audio/metronome): A precise browser metronome with adjustable tempo and time signature.
+- [Change Volume](https://leyunke.com/tools/audio/change-audio-volume): One slider controls the whole file.
+- [Audio Joiner](https://leyunke.com/tools/audio/audio-joiner): Queue at least two clips, put them in the order you want by dragging or using the arrow buttons, then join them end to end into one file.
+- [Change GIF Speed](https://leyunke.com/tools/video/gif-speed): Drop an animated GIF and pick a multiplier between 0.25x and 4x; the slider moves in 0.05 steps and five shortcut buttons jump to 0.5x, 1x, 1.5x, 2x, and 3x.
 - [Trim Video](https://leyunke.com/tools/video/trim-video): 截取视频片段，浏览器本地完成，不上传文件。.
 - [Merge Videos](https://leyunke.com/tools/video/merge-videos): 把多段视频按顺序拼成一条，浏览器内直接完成。.
 - [Crop Video](https://leyunke.com/tools/video/crop-video): 按像素裁剪画面区域并导出 MP4。.

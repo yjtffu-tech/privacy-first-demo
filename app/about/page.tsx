@@ -19,9 +19,16 @@ import { toolsConfig } from '@/lib/tools-config';
 export const metadata: Metadata = {
     title: 'About Us',
     description: 'Learn about Leyun Tools - our mission to provide free, privacy-respecting online tools that process your files entirely in your browser.',
+    alternates: { canonical: '/about' },
     openGraph: {
         title: 'About Us | Leyun Tools',
         description: 'Learn about Leyun Tools - our mission to provide free, privacy-respecting online tools.',
+        images: [{
+            url: `/api/og?title=${encodeURIComponent('About Us')}&description=${encodeURIComponent('Free, privacy-respecting online tools that process files in your browser.')}&category=web`,
+            width: 1200,
+            height: 630,
+            alt: 'About Us | Leyun Tools',
+        }],
     },
 };
 

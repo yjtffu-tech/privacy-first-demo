@@ -5,9 +5,16 @@ import { SITE_NAME } from '@/lib/site-config';
 export const metadata: Metadata = {
   title: 'Cookie Policy',
   description: `Cookies and local storage used by ${SITE_NAME}.`,
+  alternates: { canonical: '/cookie-policy' },
   openGraph: {
     title: `Cookie Policy | ${SITE_NAME}`,
     description: `Cookies and local storage used by ${SITE_NAME}.`,
+    images: [{
+      url: `/api/og?title=${encodeURIComponent('Cookie Policy')}&description=${encodeURIComponent(`Cookies and local storage used by ${SITE_NAME}.`)}&category=web`,
+      width: 1200,
+      height: 630,
+      alt: `Cookie Policy | ${SITE_NAME}`,
+    }],
   },
 };
 

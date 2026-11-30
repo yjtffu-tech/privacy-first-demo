@@ -3,6 +3,7 @@ import type { Metadata } from 'next';
 import { toolsConfig } from '@/lib/tools-config';
 import { SITE_NAME, SITE_URL, SHOULD_NOINDEX } from '@/lib/site-config';
 import { HomeClient } from './home-client';
+import { HeroSection } from './hero-section';
 
 const TITLE = `Free Online Tools — Files Not Uploaded | ${SITE_NAME}`
 const DESCRIPTION = `Free browser-based tools for images, PDFs, text and more. Your files are processed in your browser and are not uploaded to our servers.`
@@ -122,6 +123,10 @@ export default function Home() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(generateSoftwareSchema()) }}
       />
+
+      {/* Hero is server-rendered outside Suspense so the LCP paragraph ships in
+          the initial HTML instead of waiting for client JS to hydrate. */}
+      <HeroSection />
 
       <Suspense fallback={<Loading />}>
         <HomeClient />
