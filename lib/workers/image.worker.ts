@@ -52,10 +52,16 @@ function getMimeType(format: string): string {
 }
 
 /**
- * Convert ArrayBuffer to ImageBitmap using OffscreenCanvas
+ * Convert payload to ImageBitmap.
+ * SVG cannot be decoded by createImageBitmap(Blob) in Chrome, so the main
+ * thread pre-decodes it via an <img> element and transfers the ImageBitmap.
+ * All other raster formats keep the original in-worker path.
  */
-async function arrayBufferToImageBitmap(buffer: ArrayBuffer): Promise<ImageBitmap> {
-    const blob = new Blob([buffer]);
+async function payloadToImageBitmap(
+    payload: { imageData: ArrayBuffer; imageBitmap?: ImageBitmap }
+): Promise<ImageBitmap> {
+    if (payload.imageBitmap) return payload.imageBitmap;
+    const blob = new Blob([payload.imageData]);
     return await createImageBitmap(blob);
 }
 
@@ -74,8 +80,8 @@ async function convertImage(
             message: 'Loading image...',
         });
 
-        // Create ImageBitmap from ArrayBuffer
-        const imageBitmap = await arrayBufferToImageBitmap(payload.imageData);
+        // Create ImageBitmap from payload (SVG arrives pre-decoded from main thread)
+        const imageBitmap = await payloadToImageBitmap(payload);
         const { width, height } = imageBitmap;
 
         // Stage 2: Processing
@@ -164,8 +170,8 @@ async function resizeImage(
             message: 'Loading image...',
         });
 
-        // Create ImageBitmap from ArrayBuffer
-        const imageBitmap = await arrayBufferToImageBitmap(payload.imageData);
+        // Create ImageBitmap from payload (SVG arrives pre-decoded from main thread)
+        const imageBitmap = await payloadToImageBitmap(payload);
         const originalWidth = imageBitmap.width;
         const originalHeight = imageBitmap.height;
 

@@ -23,6 +23,9 @@ export interface ImageConversionPayload {
     targetFormat: ImageFormat;
     quality?: number; // 0-1 for lossy formats
     preserveTransparency?: boolean;
+    /** Pre-decoded on the main thread for formats createImageBitmap() cannot
+     * handle inside a worker (notably SVG, which Chrome rejects on a Blob). */
+    imageBitmap?: ImageBitmap;
 }
 
 export interface ImageConversionResult {
@@ -49,6 +52,9 @@ export interface ImageResizePayload {
     targetHeight: number;
     outputFormat: 'jpeg' | 'png' | 'webp';
     quality?: number; // 0-1 for lossy formats
+    /** Pre-decoded on the main thread for formats createImageBitmap() cannot
+     * handle inside a worker (notably SVG, which Chrome rejects on a Blob). */
+    imageBitmap?: ImageBitmap;
 }
 
 export interface ImageResizeResult {

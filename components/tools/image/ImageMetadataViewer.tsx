@@ -23,6 +23,19 @@ interface ImageMetadataViewerProps {
     onReset: () => void;
 }
 
+interface ExifData {
+    make?: string;
+    model?: string;
+    lensModel?: string;
+    dateTimeOriginal?: string;
+    iso?: number;
+    exposureTime?: number;
+    fNumber?: number;
+    focalLength?: number;
+    latitude?: number;
+    longitude?: number;
+}
+
 interface ImageMetadata {
     // Basic file info
     fileName: string;
@@ -38,6 +51,9 @@ interface ImageMetadata {
     // Color info (from canvas analysis)
     colorDepth?: number;
     hasAlpha?: boolean;
+
+    // EXIF (parsed lazily; undefined when the file has no EXIF block)
+    exif?: ExifData;
 }
 
 type ViewerState =
@@ -95,6 +111,38 @@ export function ImageMetadataViewer({ file, onReset }: ImageMetadataViewerProps)
                     }
                 }
 
+                // Parse EXIF lazily. A missing or malformed EXIF block must not
+                // break the rest of the metadata view, hence the local catch.
+                let exif: ExifData | undefined;
+                try {
+                    const { parse } = await import('exifr');
+                    const raw = await parse(file);
+                    if (raw) {
+                        const gps = raw.GPSLatitude != null && raw.GPSLongitude != null
+                            ? { latitude: Number(raw.GPSLatitude), longitude: Number(raw.GPSLongitude) }
+                            : {};
+                        exif = {
+                            make: raw.Make != null ? String(raw.Make) : undefined,
+                            model: raw.Model != null ? String(raw.Model) : undefined,
+                            lensModel: raw.LensModel != null ? String(raw.LensModel) : undefined,
+                            dateTimeOriginal: raw.DateTimeOriginal != null
+                                ? String(raw.DateTimeOriginal)
+                                : undefined,
+                            iso: raw.ISO != null ? Number(raw.ISO) : undefined,
+                            exposureTime: raw.ExposureTime != null
+                                ? Number(raw.ExposureTime)
+                                : undefined,
+                            fNumber: raw.FNumber != null ? Number(raw.FNumber) : undefined,
+                            focalLength: raw.FocalLength != null
+                                ? Number(raw.FocalLength)
+                                : undefined,
+                            ...gps,
+                        };
+                    }
+                } catch {
+                    // No EXIF block or unsupported format — leave exif undefined.
+                }
+
                 const metadata: ImageMetadata = {
                     fileName: file.name,
                     fileSize: file.size,
@@ -105,6 +153,7 @@ export function ImageMetadataViewer({ file, onReset }: ImageMetadataViewerProps)
                     aspectRatio,
                     colorDepth: 24, // Standard for most web images
                     hasAlpha,
+                    exif,
                 };
 
                 setState({
@@ -297,6 +346,46 @@ export function ImageMetadataViewer({ file, onReset }: ImageMetadataViewerProps)
                         <MetadataRow label="Color Mode" value="RGB" />
                     </div>
                 </Card>
+
+                {/* EXIF Information */}
+                {metadata.exif && (
+                    <Card className="p-4 md:col-span-2">
+                        <h4 className="font-semibold mb-4 flex items-center gap-2">
+                            <Camera className="h-4 w-4" />
+                            EXIF Information
+                        </h4>
+                        <div className="space-y-1">
+                            {(() => {
+                                const e = metadata.exif!;
+                                const camera = [e.make, e.model].filter(Boolean).join(' ');
+                                const expo = e.exposureTime
+                                    ? (e.exposureTime < 1
+                                        ? `1/${Math.round(1 / e.exposureTime)} s`
+                                        : `${e.exposureTime} s`)
+                                    : undefined;
+                                const gps = e.latitude != null && e.longitude != null
+                                    ? `${e.latitude.toFixed(6)}, ${e.longitude.toFixed(6)}`
+                                    : undefined;
+                                const rows: Array<[string, string | undefined]> = [
+                                    ['Camera', camera || undefined],
+                                    ['Lens', e.lensModel],
+                                    ['Date Taken', e.dateTimeOriginal],
+                                    ['ISO', e.iso != null ? String(e.iso) : undefined],
+                                    ['Exposure', expo],
+                                    ['Aperture', e.fNumber != null ? `f/${e.fNumber}` : undefined],
+                                    ['Focal Length', e.focalLength != null ? `${e.focalLength} mm` : undefined],
+                                    ['GPS', gps],
+                                ];
+                                const present = rows.filter(([, v]) => v);
+                                return present.length > 0
+                                    ? present.map(([label, value]) => (
+                                        <MetadataRow key={label} label={label} value={value!} copyable />
+                                    ))
+                                    : <p className="text-sm text-muted-foreground">No readable EXIF tags.</p>;
+                            })()}
+                        </div>
+                    </Card>
+                )}
             </div>
 
             {/* Quick Stats */}

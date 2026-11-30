@@ -132,6 +132,39 @@ class WorkerPool<TPayload, TResult> {
 }
 
 // ============================================
+// SVG decoding helper
+// ============================================
+
+/**
+ * Chrome's createImageBitmap(blob) cannot decode SVG inside a worker, and the
+ * old code passed an untyped Blob. Decode on the main thread via an <img>
+ * (CSP allows img-src blob:) and transfer the resulting ImageBitmap to the
+ * worker, where OffscreenCanvas does the actual format conversion.
+ */
+async function decodeSvgToBitmap(buffer: ArrayBuffer): Promise<ImageBitmap> {
+    const blob = new Blob([buffer], { type: 'image/svg+xml;charset=utf-8' });
+    const url = URL.createObjectURL(blob);
+    try {
+        const img = new Image();
+        await new Promise<void>((resolve, reject) => {
+            img.onload = () => resolve();
+            img.onerror = () => reject(new Error('Unable to decode SVG image'));
+            img.src = url;
+        });
+        if (!img.naturalWidth || !img.naturalHeight) {
+            throw new Error('SVG has no intrinsic size; set width/height or viewBox');
+        }
+        return await createImageBitmap(img);
+    } finally {
+        URL.revokeObjectURL(url);
+    }
+}
+
+function isSvgFile(sourceFormat: string, file: File): boolean {
+    return sourceFormat === 'svg' || file.type === 'image/svg+xml';
+}
+
+// ============================================
 // Image Worker Instance
 // ============================================
 
@@ -170,6 +203,12 @@ export async function convertImage(
     // Get source format from file extension
     const sourceFormat = file.name.split('.').pop()?.toLowerCase() || 'unknown';
 
+    // SVG must be decoded on the main thread via <img>; createImageBitmap(blob)
+    // rejects SVG inside the worker in Chrome.
+    const imageBitmap = isSvgFile(sourceFormat, file)
+        ? await decodeSvgToBitmap(arrayBuffer)
+        : undefined;
+
     const payload: ImageConversionPayload = {
         imageData: arrayBuffer,
         fileName: file.name,
@@ -177,10 +216,14 @@ export async function convertImage(
         targetFormat,
         quality: options?.quality,
         preserveTransparency: options?.preserveTransparency,
+        imageBitmap,
     };
 
-    // Transfer the ArrayBuffer to avoid copying
-    return pool.execute('convert', payload, options?.onProgress, [arrayBuffer]) as Promise<ImageConversionResult>;
+    // Transfer the ArrayBuffer and (for SVG) the pre-decoded ImageBitmap
+    const transferables: Transferable[] = imageBitmap
+        ? [arrayBuffer, imageBitmap]
+        : [arrayBuffer];
+    return pool.execute('convert', payload, options?.onProgress, transferables) as Promise<ImageConversionResult>;
 }
 
 /**
@@ -204,6 +247,11 @@ export async function resizeImage(
     // Get source format from file extension
     const sourceFormat = file.name.split('.').pop()?.toLowerCase() || 'unknown';
 
+    // SVG must be decoded on the main thread via <img> (see convertImage).
+    const imageBitmap = isSvgFile(sourceFormat, file)
+        ? await decodeSvgToBitmap(arrayBuffer)
+        : undefined;
+
     const payload: ImageResizePayload = {
         imageData: arrayBuffer,
         fileName: file.name,
@@ -212,10 +260,14 @@ export async function resizeImage(
         targetHeight,
         outputFormat: options?.outputFormat || 'jpeg',
         quality: options?.quality,
+        imageBitmap,
     };
 
-    // Transfer the ArrayBuffer to avoid copying
-    return pool.execute('resize', payload, options?.onProgress, [arrayBuffer]) as Promise<ImageResizeResult>;
+    // Transfer the ArrayBuffer and (for SVG) the pre-decoded ImageBitmap
+    const transferables: Transferable[] = imageBitmap
+        ? [arrayBuffer, imageBitmap]
+        : [arrayBuffer];
+    return pool.execute('resize', payload, options?.onProgress, transferables) as Promise<ImageResizeResult>;
 }
 
 /**

@@ -62,6 +62,10 @@ export function AddAudioToVideoClient() {
         "-map", "1:a:0",
         "-c:v", "copy",
         "-c:a", "aac",
+        // apad extends the audio with silence; with -shortest, ffmpeg then
+        // stops at the end of the (finite) video stream. Result: the full
+        // video is kept — short audio gets a silent tail, long audio is cut.
+        "-af", "apad",
         "-shortest",
         "output.mp4",
       ]);
@@ -164,8 +168,9 @@ export function AddAudioToVideoClient() {
       )}
 
       <p className="text-xs text-muted-foreground">
-        The video track is copied untouched; the new audio is encoded to AAC and
-        trimmed to the shorter of the two. The original video audio is replaced.
+        The video track is copied untouched and kept in full; the new audio is
+        encoded to AAC. If the audio is shorter, silence fills the rest; if it
+        is longer, it is cut at the video's end. The original audio is replaced.
       </p>
     </div>
   );

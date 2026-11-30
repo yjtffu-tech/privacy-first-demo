@@ -135,11 +135,17 @@ export function TrimVideoClient() {
       });
 
       // Same-origin core: load directly. Blob URLs are blocked by the CSP.
-      const base = "/ffmpeg-core";
+      // Use an absolute origin URL because the module worker resolves import()
+      // against the document, and point classWorkerURL at the self-hosted
+      // worker so the CSP-compliant ESM core is used (same as use-ffmpeg).
+      const base = typeof window !== "undefined"
+        ? `${window.location.origin}/ffmpeg-core`
+        : "/ffmpeg-core";
       const coreURL = `${base}/ffmpeg-core.js`;
       const wasmURL = `${base}/ffmpeg-core.wasm`;
+      const classWorkerURL = `${base}/ffmpeg-worker.js`;
       setEnginePercent(50);
-      await ffmpeg.load({ coreURL, wasmURL });
+      await ffmpeg.load({ classWorkerURL, coreURL, wasmURL });
 
       ffmpegRef.current = ffmpeg;
       setEnginePercent(100);
