@@ -35,35 +35,35 @@ export const metadata: Metadata = {
 const values = [
     {
         icon: Lock,
-        title: 'Privacy First',
-        description: 'Your files are processed in your browser and are not uploaded to our servers. All processing happens in your browser.',
+        title: 'The device does the work.',
+        description: 'Your file is read into page memory. The utilities do not ship the original to a remote converter.',
         color: 'from-green-500 to-emerald-600',
     },
     {
         icon: Zap,
-        title: 'Fast & Efficient',
-        description: 'Modern web technologies ensure quick processing without server delays.',
+        title: 'Waiting stays short.',
+        description: 'Work runs in the browser, so there is no round trip to a server between choosing a file and seeing the output.',
         color: 'from-yellow-500 to-orange-600',
     },
     {
         icon: Heart,
-        title: 'Free Forever',
-        description: 'No subscriptions, no hidden fees. Our tools are completely free to use.',
+        title: 'Free without a sign-up.',
+        description: 'There is no subscription and no account screen in front of the tools.',
         color: 'from-red-500 to-pink-600',
     },
     {
         icon: Code,
-        title: 'Open Source',
-        description: 'Transparency through open-source code. Audit, contribute, and improve.',
+        title: 'Inspectable.',
+        description: 'The project publishes its dependency licenses and third-party notices for review.',
         color: 'from-purple-500 to-violet-600',
     },
 ];
 
 const stats = [
-    { value: `${toolsConfig.length}+`, label: 'Private Tools' },
-    { value: '100%', label: 'Browser-based' },
-    { value: '0', label: 'Files stored' },
-    { value: 'Free', label: 'Forever' },
+    { value: `${toolsConfig.length}`, label: 'entries in the registry' },
+    { value: '9', label: 'subject groups' },
+    { value: '0', label: 'uploaded file copies' },
+    { value: 'Free', label: 'no paid tier' },
 ];
 
 export default function AboutPage() {
@@ -84,8 +84,7 @@ export default function AboutPage() {
                     </h1>
 
                     <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">
-                        Simple online tools should not require giving up privacy. Leyun Tools is built around
-                        that idea: files are processed in your browser and are not uploaded to our servers.
+                        Small file utilities with one rule: the file you pick stays with you.
                     </p>
                 </div>
             </section>
@@ -97,31 +96,28 @@ export default function AboutPage() {
                         <div>
                             <div className="inline-flex items-center gap-2 rounded-full bg-primary/10 px-4 py-1.5 text-sm font-medium text-primary mb-6">
                                 <Target className="h-4 w-4" />
-                                Our Mission
+                                Why this exists
                             </div>
                             <h2 className="text-3xl font-bold sm:text-4xl">
-                                Making Privacy the Default, Not the Exception
+                                Privacy should be the starting point, not a setting
                             </h2>
                             <p className="mt-6 text-lg text-muted-foreground leading-relaxed">
-                                Online converters often ask people to upload sensitive files to a remote server.
-                                Leyun Tools takes a different approach: processing runs in the browser.
+                                Most converters ask for an upload first. This collection starts somewhere else: the work is done where the file already is, in the browser you opened.
                             </p>
                             <p className="mt-4 text-lg text-muted-foreground leading-relaxed">
-                                Leyun Tools was created to show that useful online tools do not need access to
-                                file contents. Browser technologies such as Web Workers, Canvas API and WebAssembly
-                                allow processing to run locally on the device.
+                                Web APIs leave enough room for resizing, splitting, counting and encoding without sending a copy anywhere. That is the whole idea behind the project — useful utilities that never need to read your documents on a remote machine.
                             </p>
                             <div className="mt-8 flex flex-wrap gap-4">
                                 <Button asChild>
                                     <Link href="/tools">
-                                        Try Our Tools
+                                        Open the tool index
                                         <ArrowRight className="ml-2 h-4 w-4" />
                                     </Link>
                                 </Button>
                                 <Button variant="outline" asChild>
                                     <Link href="/licenses">
                                         <Github className="mr-2 h-4 w-4" />
-                                        View Licenses
+                                        Read the notices
                                     </Link>
                                 </Button>
                             </div>
@@ -148,9 +144,9 @@ export default function AboutPage() {
             <section className="py-16 sm:py-24">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6">
                     <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold sm:text-4xl">Our Core Values</h2>
+                        <h2 className="text-3xl font-bold sm:text-4xl">What guides the build</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            Each design choice is guided by these principles.
+                            Four commitments run through the collection.
                         </p>
                     </div>
 
@@ -175,9 +171,9 @@ export default function AboutPage() {
             <section className="py-16 sm:py-24 bg-muted/30">
                 <div className="mx-auto max-w-7xl px-4 sm:px-6">
                     <div className="text-center mb-12">
-                        <h2 className="text-3xl font-bold sm:text-4xl">How It Works</h2>
+                        <h2 className="text-3xl font-bold sm:text-4xl">What happens when you use a tool</h2>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            A technical look at how file processing stays on the device.
+                            Three stages, all on your device.
                         </p>
                     </div>
 
@@ -187,11 +183,10 @@ export default function AboutPage() {
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                                     1
                                 </div>
-                                <h3 className="font-semibold">You Select Files</h3>
+                                <h3 className="font-semibold">Pick a file.</h3>
                             </div>
                             <p className="text-muted-foreground pl-14">
-                                When you choose a file, it&apos;s loaded directly into your browser&apos;s memory.
-                                No upload to any server occurs.
+                                Choosing a file loads it into the browser&apos;s memory. Nothing is sent to a server at this stage.
                             </p>
                         </div>
 
@@ -200,11 +195,10 @@ export default function AboutPage() {
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                                     2
                                 </div>
-                                <h3 className="font-semibold">Local Processing</h3>
+                                <h3 className="font-semibold">Let the page work.</h3>
                             </div>
                             <p className="text-muted-foreground pl-14">
-                                Our tools use Web Workers to process your files in a separate thread,
-                                keeping the UI responsive while conversion happens locally.
+                                Decoding and edits happen locally. Jobs that would block the interface can be handed to a background worker.
                             </p>
                         </div>
 
@@ -213,11 +207,10 @@ export default function AboutPage() {
                                 <div className="flex h-10 w-10 items-center justify-center rounded-full bg-primary text-primary-foreground font-bold">
                                     3
                                 </div>
-                                <h3 className="font-semibold">Download Result</h3>
+                                <h3 className="font-semibold">Keep the result.</h3>
                             </div>
                             <p className="text-muted-foreground pl-14">
-                                The processed file is generated in your browser and downloaded directly.
-                                Close the tab and all data is gone.
+                                The finished file is produced in the browser and downloaded from there. Closing the tab ends the session.
                             </p>
                         </div>
                     </div>
@@ -231,19 +224,17 @@ export default function AboutPage() {
                         <Scale className="h-8 w-8 text-white dark:text-gray-900" />
                     </div>
 
-                    <h2 className="text-3xl font-bold sm:text-4xl">Licensing & Transparency</h2>
+                    <h2 className="text-3xl font-bold sm:text-4xl">Licensing and notices</h2>
 
                     <p className="mt-6 text-lg text-muted-foreground max-w-2xl mx-auto">
-                        Leyun Tools is built on open source software. You can review the project
-                        licenses and third-party notices that apply to the tools and dependencies
-                        used here.
+                        The collection is built on open-source components. A separate notices page sets out the licenses and third-party attributions that apply to the tools and their dependencies.
                     </p>
 
                     <div className="mt-8">
                         <Button size="lg" variant="outline" asChild>
                             <Link href="/licenses">
                                 <Scale className="mr-2 h-5 w-5" />
-                                View Licenses & Notices
+                                View licenses and notices
                             </Link>
                         </Button>
                     </div>
@@ -255,22 +246,22 @@ export default function AboutPage() {
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
                     <Globe className="h-12 w-12 text-white/80 mx-auto mb-6" />
                     <h2 className="text-3xl font-bold text-white sm:text-4xl">
-                        Ready to Try Leyun Tools?
+                        Ready to try one?
                     </h2>
                     <p className="mt-4 text-lg text-white/80 max-w-2xl mx-auto">
-                        Convert images, manipulate PDFs, and more — all without sacrificing your privacy.
+                        Convert a picture, work on a PDF, or check a hash — the file stays in your tab throughout.
                     </p>
                     <div className="mt-8 flex flex-wrap justify-center gap-4">
                         <Button size="lg" variant="secondary" asChild>
                             <Link href="/tools">
-                                Browse All Tools
+                                Browse the tool index
                                 <ArrowRight className="ml-2 h-5 w-5" />
                             </Link>
                         </Button>
                         <Button size="lg" variant="outline" className="bg-transparent text-white border-white hover:bg-white/10" asChild>
                             <Link href="/contact">
                                 <Users className="mr-2 h-5 w-5" />
-                                Contact Us
+                                Contact us
                             </Link>
                         </Button>
                     </div>

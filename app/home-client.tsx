@@ -75,23 +75,23 @@ const availableOutputFormats = Array.from(new Set(
 const features = [
   {
     icon: Shield,
-    title: 'Private by Design',
-    description: 'Your files are processed in your browser and are not uploaded to our servers.',
+    title: 'The file stays put.',
+    description: 'Selecting a document or picture puts it in page memory. There is no step that hands the original to a remote converter.',
   },
   {
     icon: Zap,
-    title: 'Lightning Fast',
-    description: 'Web Workers process files off the main thread for instant results.',
+    title: 'Heavy work moves aside.',
+    description: 'Where a job would block the page, it is passed to a background worker so the controls keep responding.',
   },
   {
     icon: Globe,
-    title: 'Browser-Based',
-    description: 'Open a tool, add a file, and download the result — no installation required.',
+    title: 'Nothing to install.',
+    description: 'Open the address, use the utility, save the output. There is no desktop package or browser extension to manage.',
   },
   {
     icon: Lock,
-    title: 'No Registration',
-    description: 'No accounts, no email. Your files are processed in your browser and are not uploaded to our servers.',
+    title: 'No sign-up gate.',
+    description: 'No account screen stands between you and the first file. The tools are open the moment the page loads.',
   },
 ];
 
@@ -149,7 +149,7 @@ function FilterSection({
           <div className="relative">
             <Search className="absolute left-4 top-1/2 h-5 w-5 -translate-y-1/2 text-muted-foreground" />
             <Input
-              placeholder="Search tools... (e.g., 'jpg to png', 'convert webp')"
+              placeholder="Try 'jpg to png' or 'word counter'"
               value={filters.search}
               onChange={(e) => onFilterChange('search', e.target.value)}
               className="h-12 pl-12 text-base"
@@ -173,7 +173,7 @@ function FilterSection({
               className="gap-2"
             >
               <Sparkles className="h-4 w-4" />
-              All Tools
+              Everything
               <Badge variant="secondary" className="ml-1 text-xs">{toolsConfig.length}</Badge>
             </Button>
             {toolCategories.map((category) => {
@@ -212,7 +212,7 @@ function FilterSection({
             <div className="grid gap-6 md:grid-cols-2 p-6 rounded-xl bg-background border">
               {/* Input Format */}
               <div>
-                <label className="block text-sm font-medium mb-3">Input Format (I have a...)</label>
+                <label className="block text-sm font-medium mb-3">I have this format</label>
                 <div className="flex flex-wrap gap-2">
                   {availableInputFormats.map((formatId) => {
                     const meta = formatMetadata[formatId] || { label: formatId.toUpperCase(), icon: '📁' };
@@ -234,7 +234,7 @@ function FilterSection({
 
               {/* Output Format */}
               <div>
-                <label className="block text-sm font-medium mb-3">Output Format (I want...)</label>
+                <label className="block text-sm font-medium mb-3">I want this format</label>
                 <div className="flex flex-wrap gap-2">
                   {availableOutputFormats.map((formatId) => {
                     const meta = formatMetadata[formatId] || { label: formatId.toUpperCase(), color: 'bg-slate-500' };
@@ -260,7 +260,7 @@ function FilterSection({
           {activeFiltersCount > 0 && (
             <Button variant="ghost" size="sm" onClick={onClearFilters} className="gap-2">
               <X className="h-4 w-4" />
-              Clear all filters
+              Drop all filters
             </Button>
           )}
         </div>
@@ -329,9 +329,9 @@ function ToolCard({ tool }: { tool: Tool }) {
 
           {/* CTA */}
           <div className="mt-4 pt-4 border-t flex items-center justify-between text-xs">
-            <span className="text-muted-foreground">Runs in Your Browser</span>
+            <span className="text-muted-foreground">Handled in your browser</span>
             <span className="flex items-center gap-1 font-medium text-purple-600 dark:text-purple-400 group-hover:gap-2 transition-all">
-              Open Tool
+              Open this utility
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
           </div>
@@ -348,9 +348,9 @@ function ToolsGrid({ tools }: { tools: Tool[] }) {
         <div className="mx-auto mb-4 flex h-16 w-16 items-center justify-center rounded-full bg-muted">
           <Search className="h-8 w-8 text-muted-foreground" />
         </div>
-        <h3 className="text-lg font-semibold">No tools found</h3>
+        <h3 className="text-lg font-semibold">Nothing matched that combination</h3>
         <p className="mt-2 text-muted-foreground">
-          Try adjusting your search or filters to find what you're looking for.
+          Loosen a filter and look again.
         </p>
       </div>
     );
@@ -370,9 +370,9 @@ function FeaturesSection() {
     <section id="how-it-works" className="py-20 bg-muted/30">
       <div className="mx-auto max-w-6xl px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold sm:text-4xl">Why Choose Our Tools?</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">The thinking behind the collection</h2>
           <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-            Built with privacy and performance as core principles. No compromises.
+            Four choices shape every utility here.
           </p>
         </div>
 
@@ -404,7 +404,7 @@ function FAQSection() {
     },
     {
       question: 'Do I need an account?',
-      answer: 'No. There is no sign-in route, and the home page lists "No registration required" among its stated features. You can start with a file as soon as the page loads.',
+      answer: 'No. There is no sign-in route, and the home page lists "No sign-up gate" among its stated features. You can start with a file as soon as the page loads.',
     },
     {
       question: 'What does "processed in the browser" actually mean?',
@@ -424,9 +424,9 @@ function FAQSection() {
     <section className="py-20">
       <div className="mx-auto max-w-4xl px-4 sm:px-6">
         <div className="text-center mb-12">
-          <h2 className="text-3xl font-bold sm:text-4xl">Frequently Asked Questions</h2>
+          <h2 className="text-3xl font-bold sm:text-4xl">Questions worth asking first</h2>
           <p className="mt-4 text-lg text-muted-foreground">
-            Everything you need to know about our browser-based tools.
+            Short answers on price, files, accounts, local processing, connectivity and browser support.
           </p>
         </div>
 
@@ -559,11 +559,11 @@ export function HomeClient() {
             <div>
               <h2 className="text-2xl font-bold">
                 {filters.search || filters.category || filters.inputFormat || filters.outputFormat
-                  ? 'Search Results'
-                  : 'All Tools'}
+                  ? 'Matching tools'
+                  : 'Everything'}
               </h2>
               <p className="mt-1 text-muted-foreground">
-                {filteredTools.length} tool{filteredTools.length !== 1 ? 's' : ''} available
+                Showing {filteredTools.length} of {toolsConfig.length} utilities
               </p>
             </div>
           </div>

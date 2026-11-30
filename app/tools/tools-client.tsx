@@ -153,7 +153,7 @@ function Breadcrumb() {
         Home
       </Link>
       <span>/</span>
-      <span className="text-foreground font-medium">All Tools</span>
+      <span className="text-foreground font-medium">All utilities</span>
     </nav>
   );
 }
@@ -161,10 +161,9 @@ function Breadcrumb() {
 function PageHeader() {
   return (
     <div className="mb-8">
-      <h1 className="text-3xl font-bold sm:text-4xl">All Tools</h1>
+      <h1 className="text-3xl font-bold sm:text-4xl">The full tool index</h1>
       <p className="mt-2 text-lg text-muted-foreground">
-        Browse our collection of {toolsConfig.length} free online tools.
-        All tools process files in your browser for maximum privacy.
+        {toolsConfig.length} browser-side utilities, sorted into nine subject groups. Pick one and the file stays on your device.
       </p>
     </div>
   );
@@ -195,7 +194,7 @@ function FilterSidebar({
       {hasActiveFilters && (
         <Button variant="ghost" size="sm" onClick={onClearFilters} className="w-full justify-start gap-2">
           <X className="h-4 w-4" />
-          Clear all filters
+          Drop every filter
         </Button>
       )}
 
@@ -203,7 +202,7 @@ function FilterSidebar({
       <div>
         <h3 className="font-semibold mb-3 flex items-center gap-2">
           <LayoutGrid className="h-4 w-4" />
-          Categories
+          Browse by group
         </h3>
         <div className="space-y-1">
           <button
@@ -248,7 +247,7 @@ function FilterSidebar({
         <div>
           <h3 className="font-semibold mb-3 flex items-center gap-2">
             <Filter className="h-4 w-4" />
-            I have a...
+            What I have
           </h3>
           <div className="space-y-1">
             {availableInputFormats.map((formatId) => {
@@ -282,7 +281,7 @@ function FilterSidebar({
         <div>
           <h3 className="font-semibold mb-3 flex items-center gap-2">
             <SlidersHorizontal className="h-4 w-4" />
-            I want...
+            What I need
           </h3>
           <div className="space-y-1">
             {availableOutputFormats.map((formatId) => {
@@ -430,7 +429,7 @@ function ToolsGrid({ tools, viewMode }: { tools: Tool[]; viewMode: ViewMode }) {
         </div>
         <h3 className="text-lg font-semibold">No tools found</h3>
         <p className="mt-2 text-muted-foreground max-w-md mx-auto">
-          Try adjusting your filters or search to find what you're looking for.
+          Try a different search term or loosen a filter.
         </p>
       </div>
     );
@@ -612,7 +611,7 @@ export function ToolsClient() {
               <div className="relative flex-1 w-full">
                 <Search className="absolute left-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
                 <Input
-                  placeholder="Search tools..."
+                  placeholder="Search by name, format or keyword"
                   value={filters.search}
                   onChange={(e) => handleFilterChange('search', e.target.value)}
                   className="pl-10"
@@ -670,7 +669,7 @@ export function ToolsClient() {
 
             {/* Results Count */}
             <div className="text-sm text-muted-foreground mb-4">
-              Showing {filteredTools.length} of {toolsConfig.length} tools
+              Showing {filteredTools.length} of {toolsConfig.length} utilities
             </div>
 
             {/* Tools Grid */}
