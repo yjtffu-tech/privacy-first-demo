@@ -8,7 +8,7 @@
  *
  *   exif-gps.jpg     real baseline JPEG, EXIF + GPS, 480x360
  *   color-blocks.png 600x400, four solid quadrants (red/green/blue/yellow)
- *   tone-a.mp3       MP3 encoding of tone-a.wav (44.1 kHz mono 128 kbps)
+ *   tone-a.mp3       copy of assets/tone-a.mp3, the same signal as tone-a.wav
  *   not-an-image.txt plain text, for wrong-input tests
  *   broken.json      invalid JSON, for the formatter error path
  *
@@ -19,16 +19,6 @@ import path from 'node:path'
 import { PNG } from 'pngjs'
 import jpeg from 'jpeg-js'
 import piexif from 'piexifjs'
-import { createRequire } from 'node:module'
-
-// lamejs's ESM entry assumes the browser globals its own modules attach to
-// window; loading the parts explicitly keeps the encoder usable in Node.
-const require = createRequire(import.meta.url)
-globalThis.MPEGMode = require('lamejs/src/js/MPEGMode')
-globalThis.Lame = require('lamejs/src/js/Lame')
-globalThis.BitStream = require('lamejs/src/js/BitStream')
-globalThis.Encoder = require('lamejs/src/js/Encoder')
-const lamejs = require('lamejs')
 
 const dir = process.argv[2] || path.resolve(import.meta.dirname, '../../../../e2e-fixtures')
 if (!fs.existsSync(dir)) throw new Error(`fixtures dir not found: ${dir}`)
@@ -117,37 +107,15 @@ if (!fs.existsSync(dir)) throw new Error(`fixtures dir not found: ${dir}`)
   console.log('color-blocks.png', buf.length, 'bytes')
 }
 
-// --- tone-a.mp3: same signal as tone-a.wav, different container
+// --- tone-a.mp3: the same signal as tone-a.wav, in a container the audio tools
+// accept as input. The file is a committed asset rather than something encoded
+// here: an MP3 encoder would be a dependency carried for one test file, and the
+// fixture is compared by size and duration, so a fixed copy is more exact.
 {
-  const wav = fs.readFileSync(path.join(dir, 'tone-a.wav'))
-  let off = 12
-  let dataOff = 0
-  let dataLen = 0
-  let channels = 1
-  while (off + 8 <= wav.length) {
-    const id = wav.subarray(off, off + 4).toString()
-    const size = wav.readUInt32LE(off + 4)
-    if (id === 'fmt ') channels = wav.readUInt16LE(off + 10)
-    if (id === 'data') {
-      dataOff = off + 8
-      dataLen = size
-    }
-    off += 8 + size + (size % 2)
+  const buf = fs.readFileSync(path.join(import.meta.dirname, 'assets', 'tone-a.mp3'))
+  if (buf.length < 4 || buf[0] !== 0xff || (buf[1] & 0xe0) !== 0xe0) {
+    throw new Error(`assets/tone-a.mp3 is not an MP3 frame stream (${buf.length} bytes)`)
   }
-  if (channels !== 1) throw new Error('tone-a.wav must be mono')
-  const pcm = new Int16Array(dataLen / 2)
-  for (let i = 0; i < pcm.length; i++) pcm[i] = wav.readInt16LE(dataOff + i * 2)
-  const enc = new lamejs.Mp3Encoder(1, 44100, 128)
-  const chunks = []
-  const block = 1152
-  for (let i = 0; i < pcm.length; i += block) {
-    const part = pcm.subarray(i, i + block)
-    const mp3 = enc.encodeBuffer(part)
-    if (mp3.length) chunks.push(Buffer.from(mp3))
-  }
-  const tail = enc.flush()
-  if (tail.length) chunks.push(Buffer.from(tail))
-  const buf = Buffer.concat(chunks)
   fs.writeFileSync(path.join(dir, 'tone-a.mp3'), buf)
   console.log('tone-a.mp3', buf.length, 'bytes')
 }

@@ -336,11 +336,6 @@
     "publisher": "Stuart Knightley",
     "email": "stuart@stuartk.com"
   },
-  "lamejs@1.2.1": {
-    "licenses": "LGPL-3.0",
-    "repository": "https://github.com/zhuker/lamejs",
-    "publisher": "Alex Zhukov"
-  },
   "license-checker@25.0.1": {
     "licenses": "BSD-3-Clause",
     "repository": "https://github.com/davglass/license-checker",

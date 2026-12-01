@@ -127,10 +127,10 @@ export default function LicensesPage() {
             </li>
           </ul>
           <p className="mt-4 text-sm text-muted-foreground">
-            The list above covers installed packages, including development-only packages used to build and to
-            test the site (for example <code>lamejs</code>, <code>LGPL-3.0</code>, used only by the local
-            end-to-end audio checks and not shipped to browsers). The GPL-licensed FFmpeg core is the one copyleft
-            component; it is loaded from the CDN at runtime and is credited under the written offer above.
+            The list above covers installed packages, including development-only ones used to build and to
+            test the site. The FFmpeg engine is the one copyleft component in the browser bundle: its build
+            is served from this site&apos;s own origin rather than a third-party CDN, and it is credited
+            under the written offer above.
           </p>
         </section>
       </div>
