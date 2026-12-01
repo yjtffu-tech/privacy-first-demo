@@ -126,7 +126,7 @@ export async function generateMetadata(props: CategoryPageProps): Promise<Metada
     };
   }
 
-  const title = `Free ${category.label} - Private by Design Online Utilities | No Upload Required`;
+  const title = `Free ${category.label} - Processed in Your Browser`;
   const description = `Free browser-based ${category.label.toLowerCase()}. ${category.description}. Process files entirely on your device with zero cloud uploads and full data privacy.`;
 
   return {

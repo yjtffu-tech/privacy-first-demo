@@ -575,6 +575,63 @@ async (page) => {
     }
   }
 
+  // --- shared layout ---
+  // ToolShell decides which sections a page gets from the data it is handed, so
+  // pages legitimately differ: 39 of 119 carry the full set, others stop at the
+  // sections they have copy for. What must never drift is the pairing and the
+  // order, and every page has to end with its related-tools block. A page that
+  // reaches the screen through another render path loses that block entirely,
+  // which is how the Markdown tool once shipped with none of the sections.
+  await run('layout-tool-sections', '/tools/pdf/excel-to-csv', async () => {
+    const targets = [
+      '/tools/image/compress-image-size',
+      '/tools/pdf/pdf-to-text',
+      '/tools/text/case-converter',
+      '/tools/json/json-formatter',
+      '/tools/crypto/base64-encoder',
+      '/tools/date/age-calculator',
+      '/tools/web/color-converter',
+      '/tools/audio/trim-audio',
+      '/tools/video/add-audio-to-video',
+      '/tools/pdf/excel-to-csv',
+      '/tools/pdf/word-to-html',
+      '/tools/pdf/markdown-to-html',
+    ]
+    const problems = []
+    const seen = []
+    for (const path of targets) {
+      await open(path)
+      const heads = await page.evaluate(() =>
+        [...document.querySelectorAll('main h2')].map((el) => el.textContent.trim().replace(/\s+/g, ' ')))
+      const at = (pred) => heads.findIndex(pred)
+      const iFeatures = heads.indexOf('Key Features')
+      const iUseCases = heads.indexOf('Common Use Cases')
+      const iHowTo = at((h) => /^How to Use \S/.test(h))
+      const iFaq = heads.indexOf('Frequently Asked Questions')
+      const iMore = at((h) => /^More \S/.test(h))
+      const section = { path, count: heads.length, sections: heads }
+      seen.push(section)
+
+      if (iMore < 0) problems.push(`${path}: no related-tools block`)
+      // Copy that depends on another section implies that section.
+      if (iUseCases >= 0 && iFeatures < 0) problems.push(`${path}: use cases without key features`)
+      if (iFaq >= 0 && iFeatures < 0) problems.push(`${path}: faq without key features`)
+      if (iHowTo >= 0 && iFeatures < 0) problems.push(`${path}: steps without key features`)
+      // Whatever the page has, it reads in this order.
+      const order = [iFeatures, iUseCases, iHowTo, iFaq, iMore].filter((i) => i >= 0)
+      const sorted = order.every((v, k) => k === 0 || order[k - 1] < v)
+      if (!sorted) problems.push(`${path}: sections out of order [${heads.join(' | ')}]`)
+    }
+    if (problems.length) throw new Error(problems.join(' ;; '))
+    const full = seen.filter((s) => s.count === 5).length
+    return {
+      checked: targets.length,
+      seen,
+      fullSets: `${full}/${targets.length}`,
+      assertion: 'related-tools block present, dependent sections paired, sections in reading order',
+    }
+  })
+
   const summary = { results, totalErrors: errors.length, errors: errors.slice(0, 10) }
   // Persist the driver result through a browser download: the MCP runner has no Node fs binding.
   await download('e2e-results.json', async () => {

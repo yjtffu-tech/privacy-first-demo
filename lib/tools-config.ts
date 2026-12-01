@@ -160,7 +160,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp'],
     maxFileSize: 50,
     seo: {
-      title: 'Image Resizer - Resize Images Online Free | No Upload Required',
+      title: 'Image Resizer - Resize Images Online Free',
       metaDescription: 'Resize images online for free. Change photo dimensions by pixels, percentage, or social media presets. No upload needed - private by design browser-based tool.',
       h1: 'Resize Images Online - Free Photo Resizer Tool',
       features: [
@@ -252,7 +252,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.jpg', '.jpeg'],
     maxFileSize: 50,
     seo: {
-      title: 'JPG to PNG Converter - Free Online Image Converter | No Upload Required',
+      title: 'JPG to PNG Converter - Free Online Image Converter',
       metaDescription: 'Convert JPG to PNG online for free. No upload needed - your images stay private. Add transparency support, preserve quality, and download instantly.',
       h1: 'Convert JPG to PNG Online - Free & Private',
       features: [
