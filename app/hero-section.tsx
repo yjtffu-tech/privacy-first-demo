@@ -13,7 +13,7 @@ import { toolsConfig } from '@/lib/tools-config'
 
 const stats = [
   { value: `${toolsConfig.length}`, label: 'entries in the registry', icon: Sparkles },
-  { value: '10', label: 'subject groups', icon: Lock },
+  { value: '9', label: 'subject groups', icon: Lock },
   { value: '0', label: 'file uploads', icon: Shield },
   { value: 'Local', label: 'processing', icon: Clock },
 ]

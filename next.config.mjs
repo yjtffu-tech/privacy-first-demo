@@ -72,6 +72,24 @@ const nextConfig = {
       ...cacheHeaders,
     ]
   },
+  // Office converters were first published under /tools/document/* before the
+  // category was folded into the document group at /tools/pdf/*. Permanent
+  // redirects keep the earlier URLs and whatever they earned pointing at the
+  // real pages instead of returning 404.
+  async redirects() {
+    return [
+      {
+        source: '/tools/document/:slug',
+        destination: '/tools/pdf/:slug',
+        permanent: true,
+      },
+      {
+        source: '/tools/document',
+        destination: '/tools/pdf',
+        permanent: true,
+      },
+    ]
+  },
   // Explicit empty Turbopack config: Next 16 defaults to Turbopack and rejects
   // a webpack-only config. ffmpeg/wasm tools are not in the first release.
   turbopack: {},

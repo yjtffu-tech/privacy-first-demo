@@ -28,20 +28,20 @@
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Excel to CSV
-- URL: https://leyunke.com/tools/document/excel-to-csv
-- Category: document
+- URL: https://leyunke.com/tools/pdf/excel-to-csv
+- Category: pdf
 - Description: Export any sheet of an xlsx or xls workbook as a CSV file
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Markdown to HTML
-- URL: https://leyunke.com/tools/document/markdown-to-html
-- Category: document
+- URL: https://leyunke.com/tools/pdf/markdown-to-html
+- Category: pdf
 - Description: Render Markdown as clean HTML you can preview, copy or download
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Word to HTML
-- URL: https://leyunke.com/tools/document/word-to-html
-- Category: document
+- URL: https://leyunke.com/tools/pdf/word-to-html
+- Category: pdf
 - Description: Turn a .docx file into structured HTML
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 

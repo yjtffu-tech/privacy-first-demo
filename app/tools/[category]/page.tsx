@@ -38,6 +38,18 @@ const categoryFaqs: Record<string, { question: string; answer: string }[]> = {
       question: 'How fast is browser-based PDF compression and conversion?',
       answer: 'Processing speed is instantaneous or limited only by your computer’s CPU, with zero time wasted waiting for uploads or cloud download queues.',
     },
+    {
+      question: 'Can a supplier price list or client workbook be converted here?',
+      answer: 'Yes. The spreadsheet is parsed by the page script in the tab you are reading this on, and the CSV is assembled in memory before the download starts. No copy of the workbook is posted to a server for conversion.',
+    },
+    {
+      question: 'What is lost when an Excel sheet becomes a CSV file?',
+      answer: 'CSV stores text only. Colours, borders, column widths, merged ranges, pivot tables and charts do not survive. Each cell keeps the text the original app displayed, which is why dates and currency values look the same but lose their cell formatting.',
+    },
+    {
+      question: 'How are workbooks with several worksheets handled?',
+      answer: 'Every sheet is listed in a picker. You can export them one at a time, or download a single ZIP that contains one CSV per sheet, which keeps sheet names as file names.',
+    },
   ],
   text: [
     {
@@ -87,20 +99,6 @@ const categoryFaqs: Record<string, { question: string; answer: string }[]> = {
     {
       question: 'Do web utilities support offline debugging?',
       answer: 'Yes. URL parsers, User-Agent analyzers, HTML entity encoders, and CSS unit converters execute fully offline in your browser.',
-    },
-  ],
-  document: [
-    {
-      question: 'Can a supplier price list or client workbook be converted here?',
-      answer: 'Yes. The spreadsheet is parsed by the page script in the tab you are reading this on, and the CSV is assembled in memory before the download starts. No copy of the workbook is posted to a server for conversion.',
-    },
-    {
-      question: 'What is lost when an Excel sheet becomes a CSV file?',
-      answer: 'CSV stores text only. Colours, borders, column widths, merged ranges, pivot tables and charts do not survive. Each cell keeps the text the original app displayed, which is why dates and currency values look the same but lose their cell formatting.',
-    },
-    {
-      question: 'How are workbooks with several worksheets handled?',
-      answer: 'Every sheet is listed in a picker. You can export them one at a time, or download a single ZIP that contains one CSV per sheet, which keeps sheet names as file names.',
     },
   ],
 };

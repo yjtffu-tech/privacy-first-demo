@@ -34,7 +34,6 @@ import {
   Calendar,
   Lock,
   Globe,
-  FileSpreadsheet,
 } from 'lucide-react';
 
 // ============================================
@@ -139,7 +138,6 @@ function getCategoryIcon(category: string) {
     case 'json': return FileText;
     case 'crypto': return Lock;
     case 'web': return Globe;
-    case 'document': return FileSpreadsheet;
     default: return Sparkles;
   }
 }
@@ -165,7 +163,7 @@ function PageHeader() {
     <div className="mb-8">
       <h1 className="text-3xl font-bold sm:text-4xl">The full tool index</h1>
       <p className="mt-2 text-lg text-muted-foreground">
-        {toolsConfig.length} browser-side utilities, sorted into ten subject groups. Pick one and the file stays on your device.
+        {toolsConfig.length} browser-side utilities, sorted into nine subject groups. Pick one and the file stays on your device.
       </p>
     </div>
   );

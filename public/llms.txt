@@ -6,10 +6,9 @@ Leyun Tools is a collection of browser-based file, text and developer tools. You
 The page needs an internet connection to load. File processing itself runs locally in the browser.
 
 ## Tool Categories
-- [PDF Tools](https://leyunke.com/tools/pdf): Split PDF, Merge PDF, Protect PDF, Extract Images from PDF.
+- [PDF Tools](https://leyunke.com/tools/pdf): Split PDF, Merge PDF, Excel to CSV, Markdown to HTML, Word to HTML, Protect PDF, Extract Images from PDF.
 - [Text Tools](https://leyunke.com/tools/text): Word Counter.
 - [JSON Tools](https://leyunke.com/tools/json): JSON Formatter.
-- [Document Tools](https://leyunke.com/tools/document): Excel to CSV, Markdown to HTML, Word to HTML.
 - [Image Tools](https://leyunke.com/tools/image): Compress Image Size, Image Cropper, EXIF Remover.
 - [Web Tools](https://leyunke.com/tools/web): QR Code Generator, Barcode Generator.
 - [Crypto & Security](https://leyunke.com/tools/crypto): Password Generator, UUID Generator.
@@ -21,9 +20,9 @@ The page needs an internet connection to load. File processing itself runs local
 - [Merge PDF](https://leyunke.com/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
 - [Word Counter](https://leyunke.com/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.
 - [JSON Formatter](https://leyunke.com/tools/json/json-formatter): Paste text into the editor or pull a .json / .txt file from disk with Load File.
-- [Excel to CSV](https://leyunke.com/tools/document/excel-to-csv): Export any sheet of an xlsx or xls workbook as a CSV file.
-- [Markdown to HTML](https://leyunke.com/tools/document/markdown-to-html): Render Markdown as clean HTML you can preview, copy or download.
-- [Word to HTML](https://leyunke.com/tools/document/word-to-html): Turn a .docx file into structured HTML.
+- [Excel to CSV](https://leyunke.com/tools/pdf/excel-to-csv): Export any sheet of an xlsx or xls workbook as a CSV file.
+- [Markdown to HTML](https://leyunke.com/tools/pdf/markdown-to-html): Render Markdown as clean HTML you can preview, copy or download.
+- [Word to HTML](https://leyunke.com/tools/pdf/word-to-html): Turn a .docx file into structured HTML.
 - [Compress Image Size](https://leyunke.com/tools/image/compress-image-size): Drop a PNG, JPEG, or WebP onto the page and the file is decoded into an offscreen canvas inside the tab.
 - [Image Cropper](https://leyunke.com/tools/image/image-cropper): Load a picture and it is painted at its natural pixel dimensions on one canvas, with a transparent second canvas layered over it for the selection.
 - [EXIF Remover](https://leyunke.com/tools/image/exif-remover): A phone photo carries more than the scene you see.

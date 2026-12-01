@@ -28,7 +28,7 @@ export interface Tool {
   };
 }
 
-export type ToolCategoryId = 'image' | 'pdf' | 'text' | 'date' | 'video' | 'audio' | 'json' | 'crypto' | 'web' | 'document';
+export type ToolCategoryId = 'image' | 'pdf' | 'text' | 'date' | 'video' | 'audio' | 'json' | 'crypto' | 'web';
 
 export interface ToolCategory {
   id: ToolCategoryId;
@@ -52,8 +52,8 @@ export const toolCategories: ToolCategory[] = [
   },
   {
     id: 'pdf',
-    label: 'PDF Tools',
-    description: 'Split, merge, and convert PDF files',
+    label: 'Document Tools',
+    description: 'PDF, Word, Excel and Markdown files, handled in the browser',
     icon: 'FileText',
     color: 'bg-red-500',
   },
@@ -105,13 +105,6 @@ export const toolCategories: ToolCategory[] = [
     description: 'GIF and video utilities that run in the browser',
     icon: 'Video',
     color: 'bg-purple-500',
-  },
-  {
-    id: 'document',
-    label: 'Document Tools',
-    description: 'Spreadsheet and office file conversion',
-    icon: 'FileSpreadsheet',
-    color: 'bg-teal-600',
   },
 ];
 
@@ -3952,7 +3945,7 @@ export const toolsConfig: Tool[] = [
     id: 'excel-to-csv',
     name: 'Excel to CSV',
     slug: 'excel-to-csv',
-    category: 'document',
+    category: 'pdf',
     categoryLabel: 'Document Tools',
     description: 'Export any sheet of an xlsx or xls workbook as a CSV file',
     longDescription: 'Choose a workbook, pick the sheet and the column separator, then download the result as CSV. The spreadsheet parser runs inside the browser tab and reads the file from local memory. Workbooks with several sheets can be exported one sheet at a time or as a ZIP holding one CSV per sheet. CSV is plain text, so colours, merged ranges, column widths and formulas disappear: the displayed values survive, the styling does not.',
@@ -4004,7 +3997,7 @@ export const toolsConfig: Tool[] = [
     id: 'markdown-to-html',
     name: 'Markdown to HTML',
     slug: 'markdown-to-html',
-    category: 'document',
+    category: 'pdf',
     categoryLabel: 'Document Tools',
     description: 'Render Markdown as clean HTML you can preview, copy or download',
     longDescription: 'Paste Markdown or open a .md file and the page renders it as HTML while you type. GitHub-flavoured tables, task lists, fenced code blocks and links are supported, and raw HTML inside the source is cleaned before it reaches the preview. Copy the fragment for a CMS, or download a complete standalone HTML file with a readable default stylesheet already inlined.',
@@ -4056,7 +4049,7 @@ export const toolsConfig: Tool[] = [
     id: 'word-to-html',
     name: 'Word to HTML',
     slug: 'word-to-html',
-    category: 'document',
+    category: 'pdf',
     categoryLabel: 'Document Tools',
     description: 'Turn a .docx file into structured HTML',
     longDescription: 'Opens a .docx package, reads the document XML and rebuilds it as HTML: heading levels, paragraphs, bold and italic runs, bullet and numbered lists, tables with merged cells, and external links. Colours, fonts, page layout, images and footnotes are dropped, and the page says so before you convert, so the output stays honest about what a structure-level conversion can keep.',
