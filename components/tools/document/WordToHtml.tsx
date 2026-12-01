@@ -95,11 +95,18 @@ function safeHref(target: string): string | null {
 interface Ctx {
     rels: Record<string, string>;
     numbering: Record<string, 'ol' | 'ul'>;
+    /** styleId -> canonical style name, so localized ids still resolve. */
+    styles: Record<string, string>;
     stats: Stats;
 }
 
 /** Walk run-level nodes and emit inline HTML. */
 function walkRuns(nodes: XNode[], ctx: Ctx, out: string[]) {
+    // Word writes links inserted through the dialog as HYPERLINK fields rather
+    // than <w:hyperlink>, so the field markers are turned back into an anchor.
+    let fieldLink: string | null = null;
+    let linkOpen = false;
+
     for (const node of nodes) {
         const info = nodeOf(node);
         if (!info) continue;
@@ -111,6 +118,8 @@ function walkRuns(nodes: XNode[], ctx: Ctx, out: string[]) {
             let italic = false;
             let underline = false;
             let strike = false;
+            let openTag = '';
+            let closeTag = '';
             for (const child of kids) {
                 const inner = nodeOf(child);
                 if (!inner) continue;
@@ -129,17 +138,35 @@ function walkRuns(nodes: XNode[], ctx: Ctx, out: string[]) {
                     text += '\n';
                 } else if (inner.tag === 'tab') {
                     text += '\t';
+                } else if (inner.tag === 'fldChar') {
+                    const type = String(inner.attrs['@_fldCharType'] ?? '');
+                    if (type === 'separate' && fieldLink && !linkOpen) {
+                        openTag = `<a href="${escapeHtml(fieldLink)}">`;
+                        linkOpen = true;
+                    } else if (type === 'end') {
+                        if (linkOpen) closeTag = '</a>';
+                        linkOpen = false;
+                        fieldLink = null;
+                    }
+                } else if (inner.tag === 'instrText') {
+                    const instruction = rawText(inner.kids);
+                    const match = instruction.match(/HYPERLINK\s+"([^"]+)"/i);
+                    if (match) fieldLink = safeHref(match[1]);
                 } else if (inner.tag === 'drawing' || inner.tag === 'pict' || inner.tag === 'object') {
                     ctx.stats.imagesDropped += 1;
                 }
             }
-            if (!text) continue;
+            if (!text) {
+                if (openTag) out.push(openTag);
+                if (closeTag) out.push(closeTag);
+                continue;
+            }
             let html = escapeHtml(text).replace(/\n/g, '<br>').replace(/\t/g, '&emsp;');
             if (strike) html = `<s>${html}</s>`;
             if (underline) html = `<u>${html}</u>`;
             if (italic) html = `<em>${html}</em>`;
             if (bold) html = `<strong>${html}</strong>`;
-            out.push(html);
+            out.push(`${openTag}${html}${closeTag}`);
         } else if (tag === 'hyperlink') {
             const relId = attrs['@_id'] ?? attrs['@_anchor'];
             const target = relId ? ctx.rels[relId] ?? (attrs['@_anchor'] ? `#${attrs['@_anchor']}` : '') : '';
@@ -156,7 +183,7 @@ function walkRuns(nodes: XNode[], ctx: Ctx, out: string[]) {
     }
 }
 
-function headingLevel(kids: XNode[]): { level: number; isList: boolean; numId: string | null } {
+function headingLevel(kids: XNode[], styles: Record<string, string>): { level: number; isList: boolean; numId: string | null } {
     let level = 0;
     let isList = false;
     let numId: string | null = null;
@@ -167,8 +194,12 @@ function headingLevel(kids: XNode[]): { level: number; isList: boolean; numId: s
             const item = nodeOf(prop);
             if (!item) continue;
             if (item.tag === 'pStyle') {
-                const value = String(item.attrs['@_val'] ?? '');
-                const match = value.match(/^heading\s*(\d)/i) ?? value.match(/^h(\d)$/i);
+                // A Chinese-locale Word writes built-in headings as numeric style
+                // ids ("2" for heading 1), so the id has to be resolved through
+                // styles.xml before it means anything.
+                const raw = String(item.attrs['@_val'] ?? '');
+                const value = styles[raw] ?? raw;
+                const match = value.match(/^heading\s*(\d)/i) ?? value.match(/^h(\d)$/i) ?? value.match(/^标题\s*(\d)/);
                 if (match) level = Math.min(6, Math.max(1, Number(match[1])));
                 if (/^title$/i.test(value)) level = 1;
             }
@@ -177,10 +208,16 @@ function headingLevel(kids: XNode[]): { level: number; isList: boolean; numId: s
                 if (!level) level = Math.min(6, Math.max(1, depth + 1));
             }
             if (item.tag === 'numPr') {
-                isList = true;
+                // numId="0" explicitly clears inherited numbering; treating it as
+                // a list item turns ordinary paragraphs into stray bullets.
+                let id: string | null = null;
                 for (const detail of item.kids) {
                     const field = nodeOf(detail);
-                    if (field && field.tag === 'numId') numId = String(field.attrs['@_val'] ?? '');
+                    if (field && field.tag === 'numId') id = String(field.attrs['@_val'] ?? '');
+                }
+                if (id && id !== '0') {
+                    isList = true;
+                    numId = id;
                 }
             }
         }
@@ -205,7 +242,7 @@ function buildHtml(bodyKids: XNode[], ctx: Ctx): string {
         const { tag, kids } = info;
 
         if (tag === 'p') {
-            const { level, isList, numId } = headingLevel(kids);
+            const { level, isList, numId } = headingLevel(kids, ctx.styles);
             const buf: string[] = [];
             walkRuns(kids, ctx, buf);
             const content = buf.join('');
@@ -312,6 +349,18 @@ function readNumbering(xml: string): Record<string, 'ol' | 'ul'> {
     return result;
 }
 
+/** styleId -> style name. Locale-specific ids ("2") carry the real name here. */
+function readStyles(xml: string): Record<string, string> {
+    const result: Record<string, string> = {};
+    const styleRe = /<(?:\w+:)?style\b([^>]*)>([\s\S]*?)<\/(?:\w+:)?style>/g;
+    for (const block of xml.matchAll(styleRe)) {
+        const id = block[1].match(/\b(?:\w+:)?styleId="([^"]+)"/);
+        const name = block[2].match(/<(?:\w+:)?name\b[^>]*\b(?:\w+:)?val="([^"]+)"/);
+        if (id && name) result[id[1]] = name[1];
+    }
+    return result;
+}
+
 function readRels(xml: string): Record<string, string> {
     const result: Record<string, string> = {};
     // Attribute order varies between producers, so pull Id and Target out of
@@ -349,8 +398,10 @@ export function WordToHtml({ file, onReset }: WordToHtmlProps) {
 
                 const relFile = zip.file('word/_rels/document.xml.rels');
                 const numberingFile = zip.file('word/numbering.xml');
+                const stylesFile = zip.file('word/styles.xml');
                 const rels = relFile ? readRels(await relFile.async('string')) : {};
                 const numbering = numberingFile ? readNumbering(await numberingFile.async('string')) : {};
+                const styles = stylesFile ? readStyles(await stylesFile.async('string')) : {};
 
                 const parser = new XMLParser({
                     ignoreAttributes: false,
@@ -381,7 +432,7 @@ export function WordToHtml({ file, onReset }: WordToHtmlProps) {
                     nestedTables: 0,
                     ms: 0,
                 };
-                const html = buildHtml(bodyKids, { rels, numbering, stats });
+                const html = buildHtml(bodyKids, { rels, numbering, styles, stats });
                 stats.characters = html.replace(/<[^>]+>/g, '').length;
                 stats.ms = Math.round(performance.now() - started);
 
