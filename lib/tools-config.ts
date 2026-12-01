@@ -4015,6 +4015,7 @@ export const toolsConfig: Tool[] = [
         'Raw HTML in the source is sanitised before rendering',
         'Copy the HTML fragment or download a full document',
         'Downloaded file carries an inlined stylesheet',
+        'Remote images become a placeholder instead of being fetched',
         'Opens .md, .markdown and .txt files up to 5 MB',
       ],
       useCases: [
@@ -4036,7 +4037,11 @@ export const toolsConfig: Tool[] = [
         },
         {
           question: 'Does the downloaded file need any external assets?',
-          answer: 'No. The stylesheet is inlined in a style block and no fonts or scripts are requested, so the file renders the same way on a machine without internet access.',
+          answer: 'No. The stylesheet is inlined in a style block and no fonts or scripts are requested, so the file renders the same way on a machine without internet access. Images that point at another server are written out as a placeholder block, so the file stays self-contained even when the Markdown it came from did not.',
+        },
+        {
+          question: 'Why are images in the preview replaced by a box?',
+          answer: 'An image in a Markdown file is a request to whichever server hosts it, and that server sees your IP address and the time you opened the page. Remote images therefore render as a placeholder that keeps the original address and the alt text visible. A checkbox loads them for the current document if you want to check how they look; relative paths stay placeholders because they point at a folder beside your file rather than at this page.',
         },
         {
           question: 'Is my text sent anywhere during conversion?',

@@ -65,9 +65,103 @@ function documentTitle(html: string, fallback: string) {
     return text || fallback;
 }
 
+/* A Markdown file can point at any host, so an <img> in a pasted document is a
+   request to a third party the moment the preview renders it: the server behind
+   it learns the reader's IP address and when the page was opened. Remote images
+   therefore render as a placeholder by default. Relative paths never resolve to
+   the reader's own file, so they stay placeholders whatever the switch says. */
+
+type ImageCounts = { remote: number; local: number; shown: number };
+
+const PLACEHOLDER_BOX =
+    'display:flex;flex-direction:column;gap:.2rem;margin:.25rem 0 .75rem;padding:.6rem .75rem;' +
+    'border:1px dashed var(--border,#cbd5e1);border-radius:8px;background:var(--muted,#f8fafc);' +
+    'font-size:.78rem;line-height:1.5;color:var(--muted-foreground,#52606d);word-break:break-word';
+const PLACEHOLDER_TITLE = 'font-weight:600;color:var(--foreground,#1f2933)';
+const PLACEHOLDER_URL = 'font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:.72rem;word-break:break-all';
+const PLACEHOLDER_ALT = 'font-style:italic;color:var(--foreground,#1f2933)';
+
+function isRemote(src: string) {
+    return /^https?:\/\//i.test(src) || /^\/\//.test(src);
+}
+
+function isInlineImage(src: string) {
+    return /^data:image\//i.test(src);
+}
+
+function buildPlaceholder(src: string, alt: string, remote: boolean) {
+    const box = document.createElement('span');
+    box.setAttribute('style', PLACEHOLDER_BOX);
+    box.setAttribute('data-md-image', remote ? 'remote' : 'local');
+    box.setAttribute('role', 'img');
+    box.setAttribute('aria-label', alt || src);
+
+    const title = document.createElement('span');
+    title.setAttribute('style', PLACEHOLDER_TITLE);
+    title.textContent = remote ? 'Remote image, not loaded' : 'Relative image path, not loaded';
+    box.appendChild(title);
+
+    if (alt) {
+        const caption = document.createElement('span');
+        caption.setAttribute('style', PLACEHOLDER_ALT);
+        caption.textContent = alt;
+        box.appendChild(caption);
+    }
+
+    const url = document.createElement('span');
+    url.setAttribute('style', PLACEHOLDER_URL);
+    url.textContent = src.length > 180 ? `${src.slice(0, 180)}…` : src;
+    if (src) box.appendChild(url);
+
+    const note = document.createElement('span');
+    note.textContent = remote
+        ? 'Showing it would tell that server your IP address and when this page was opened.'
+        : 'A relative path points at a folder next to the file, not at this page, so there is nothing to fetch here.';
+    box.appendChild(note);
+
+    return box;
+}
+
+/** Swap every <img> for a placeholder unless it is self-contained or allowed. */
+function rewriteImages(html: string, allowRemote: boolean): { html: string; counts: ImageCounts } {
+    // A detached div still starts the image requests this function exists to
+    // prevent, so the tree is built in a DOMParser document, which loads
+    // nothing until the markup is inserted into the page.
+    const doc = new DOMParser().parseFromString(html, 'text/html');
+    const counts: ImageCounts = { remote: 0, local: 0, shown: 0 };
+
+    for (const img of Array.from(doc.body.querySelectorAll('img'))) {
+        const src = (img.getAttribute('src') ?? '').trim();
+        const alt = (img.getAttribute('alt') ?? '').trim();
+
+        if (isInlineImage(src)) {
+            img.removeAttribute('srcset');
+            counts.shown += 1;
+            continue;
+        }
+        const remote = isRemote(src);
+        if (remote && allowRemote) {
+            // Keep the image but tell the host as little as possible.
+            img.setAttribute('referrerpolicy', 'no-referrer');
+            img.setAttribute('loading', 'lazy');
+            img.removeAttribute('srcset');
+            counts.shown += 1;
+            continue;
+        }
+        img.replaceWith(buildPlaceholder(src, alt, remote));
+        if (remote) counts.remote += 1;
+        else counts.local += 1;
+    }
+
+    return { html: doc.body.innerHTML, counts };
+}
+
 export function MarkdownToHtml() {
     const [input, setInput] = useState('');
     const [html, setHtml] = useState('');
+    const [previewHtml, setPreviewHtml] = useState('');
+    const [images, setImages] = useState<ImageCounts>({ remote: 0, local: 0, shown: 0 });
+    const [loadRemote, setLoadRemote] = useState(false);
     const [view, setView] = useState<View>('preview');
     const [error, setError] = useState<string | null>(null);
     const [copied, setCopied] = useState(false);
@@ -80,6 +174,8 @@ export function MarkdownToHtml() {
         const source = input.trim();
         if (!source) {
             setHtml('');
+            setPreviewHtml('');
+            setImages({ remote: 0, local: 0, shown: 0 });
             setError(null);
             return;
         }
@@ -95,8 +191,15 @@ export function MarkdownToHtml() {
                     FORBID_TAGS: ['style', 'script', 'iframe', 'object', 'embed', 'form'],
                     FORBID_ATTR: ['style', 'onerror', 'onload'],
                 });
+                // Two variants from one parse: the blocked one is the output
+                // that gets copied and downloaded, the other only feeds the
+                // preview when the reader opts in.
+                const blocked = rewriteImages(cleaned, false);
+                const live = rewriteImages(cleaned, true);
                 if (cancelled) return;
-                setHtml(cleaned);
+                setHtml(blocked.html);
+                setPreviewHtml(live.html);
+                setImages(blocked.counts);
                 setError(null);
             } catch (problem) {
                 if (cancelled) return;
@@ -164,6 +267,9 @@ ${html}
     const handleReset = useCallback(() => {
         setInput('');
         setHtml('');
+        setPreviewHtml('');
+        setImages({ remote: 0, local: 0, shown: 0 });
+        setLoadRemote(false);
         setError(null);
         if (fileRef.current) fileRef.current.value = '';
     }, []);
@@ -258,16 +364,48 @@ ${html}
                             <div
                                 data-testid="markdown-preview"
                                 className="p-4 text-sm [&_a]:text-primary [&_a]:underline [&_blockquote]:border-l-2 [&_blockquote]:pl-3 [&_blockquote]:text-muted-foreground [&_code]:rounded [&_code]:bg-muted [&_code]:px-1 [&_code]:py-0.5 [&_code]:text-xs [&_h1]:mt-5 [&_h1]:mb-2 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:mt-5 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-4 [&_h3]:mb-2 [&_h3]:text-lg [&_h3]:font-semibold [&_hr]:my-4 [&_img]:max-w-full [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_pre]:overflow-auto [&_pre]:rounded-lg [&_pre]:bg-slate-900 [&_pre]:p-3 [&_pre]:text-xs [&_pre]:text-slate-100 [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_th]:border [&_th]:bg-muted [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_ul]:list-disc [&_ul]:pl-5"
-                                dangerouslySetInnerHTML={{ __html: html }}
+                                dangerouslySetInnerHTML={{ __html: loadRemote && previewHtml ? previewHtml : html }}
                             />
                         )}
                     </div>
                 </Card>
             </div>
 
+            {images.remote > 0 && (
+                <label className="mt-4 flex items-start gap-3 rounded-lg border bg-muted/30 p-3 text-sm">
+                    <input
+                        type="checkbox"
+                        checked={loadRemote}
+                        onChange={(event) => setLoadRemote(event.target.checked)}
+                        className="mt-0.5 h-4 w-4 rounded border-input"
+                    />
+                    <span>
+                        <span className="font-medium">Load remote images in the preview</span>
+                        <span className="mt-1 block text-xs text-muted-foreground">
+                            {images.remote === 1
+                                ? 'One image in this document sits on another server.'
+                                : `${images.remote} images in this document sit on other servers.`}{' '}
+                            Fetching them tells those servers your IP address and when you opened
+                            this page. They stay as placeholders until you tick this box, and the
+                            HTML you copy or download keeps the placeholders either way.
+                        </span>
+                    </span>
+                </label>
+            )}
+
+            {images.local > 0 && (
+                <p className="mt-2 text-xs text-muted-foreground">
+                    {images.local === 1 ? 'One image uses a' : `${images.local} images use`} relative
+                    path. Those point at a folder beside your Markdown file, not at this page, so
+                    they stay as placeholders.
+                </p>
+            )}
+
             <p className="mt-4 text-xs text-muted-foreground">
                 Raw HTML inside the Markdown is sanitised before it reaches the preview, so pasted
-                widgets and event handlers are removed. Scripts are never executed on this page.
+                widgets and event handlers are removed. Scripts are never executed on this page, and
+                images that point at another server are replaced with a placeholder that keeps the
+                address visible, in the preview and in the downloaded file.
             </p>
         </div>
     );
