@@ -10,6 +10,8 @@ export const A_LAYER_HOST_SLUGS = [
   'word-counter',
   'json-formatter',
   'excel-to-csv',
+  'markdown-to-html',
+  'word-to-html',
 ] as const
 
 export const A_LAYER_MIGRATED_SLUGS = [

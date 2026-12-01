@@ -322,6 +322,25 @@ async (page) => {
     return { ...dl, assertion: 'one CSV per sheet packed into a ZIP' }
   })
 
+  await run('word-to-html', '/tools/document/word-to-html', async () => {
+    await upload('supplier-brief.docx')
+    await page.locator('h1', { hasText: 'Supplier brief' }).first().waitFor({ timeout: 30000 })
+    const bullets = await page.locator('ul li').count()
+    const steps = await page.locator('ol li').count()
+    const cells = await page.locator('table td').count()
+    const dl = await download('supplier-brief.html', () => click('download \\.html'))
+    return { ...dl, bullets, steps, cells, assertion: 'h1 from Heading1 style, lists and table rebuilt' }
+  })
+
+  await run('markdown-to-html', '/tools/document/markdown-to-html', async () => {
+    await page.locator('input[type=file]').first().setInputFiles(FIX + 'sample.md')
+    await page.locator('h1', { hasText: 'Field notes' }).first().waitFor({ timeout: 30000 })
+    const cells = await page.locator('table td').count()
+    const boxes = await page.locator('input[type=checkbox]').count()
+    const dl = await download('converted.html', () => page.getByTitle('Download HTML file').click())
+    return { ...dl, cells, boxes, assertion: 'GFM table, task list and code fence rendered' }
+  })
+
   // --- audio tools ---
   await run('trim-audio', '/tools/audio/trim-audio', async () => {
     await upload('tone-a.wav')

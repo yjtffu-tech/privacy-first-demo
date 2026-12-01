@@ -257,6 +257,13 @@
     "licenses": "BSD-3-Clause",
     "repository": "https://github.com/kpdecker/jsdiff"
   },
+  "dompurify@3.5.0": {
+    "licenses": "(MPL-2.0 OR Apache-2.0)",
+    "repository": "https://github.com/cure53/DOMPurify",
+    "publisher": "Dr.-Ing. Mario Heiderich, Cure53",
+    "email": "mario@cure53.de",
+    "url": "https://cure53.de/"
+  },
   "embla-carousel-react@8.5.1": {
     "licenses": "MIT",
     "repository": "https://github.com/davidjerleke/embla-carousel",
@@ -344,6 +351,11 @@
     "licenses": "ISC",
     "repository": "https://github.com/lucide-icons/lucide",
     "publisher": "Eric Fennis"
+  },
+  "marked@18.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/markedjs/marked",
+    "publisher": "Christopher Jeffrey"
   },
   "monaco-editor@0.52.2": {
     "licenses": "MIT",

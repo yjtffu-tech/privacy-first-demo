@@ -33,6 +33,18 @@
 - Description: Export any sheet of an xlsx or xls workbook as a CSV file
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
+## Markdown to HTML
+- URL: https://leyunke.com/tools/document/markdown-to-html
+- Category: document
+- Description: Render Markdown as clean HTML you can preview, copy or download
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Word to HTML
+- URL: https://leyunke.com/tools/document/word-to-html
+- Category: document
+- Description: Turn a .docx file into structured HTML
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## Compress Image Size
 - URL: https://leyunke.com/tools/image/compress-image-size
 - Category: image

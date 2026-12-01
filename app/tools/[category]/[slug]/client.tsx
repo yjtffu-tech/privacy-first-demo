@@ -39,6 +39,8 @@ import {
   CsvGridView,
   CsvToJson,
   ExcelToCsv,
+  MarkdownToHtml,
+  WordToHtml,
   DateFormatConverter,
   FindAndReplace,
   GifToJpgConverter,
@@ -272,6 +274,10 @@ export function ToolPageClient({
       case 'jwt-debugger':
         return <JwtDebugger {...commonProps} />;
 
+      // Document Tools
+      case 'markdown-to-html':
+        return <MarkdownToHtml {...commonProps} />;
+
       // ── Migrated A-layer tools ──
       case 'compress-image-size':
         return <CompressImageSizeClient />;
@@ -399,6 +405,7 @@ export function ToolPageClient({
             case 'pdf-flatten': return <PdfFlatten file={file} onReset={onReset} />;
             case 'pdf-crop': return <PdfCrop file={file} onReset={onReset} />;
             case 'excel-to-csv': return <ExcelToCsv file={file} onReset={onReset} />;
+            case 'word-to-html': return <WordToHtml file={file} onReset={onReset} />;
             default:
               return (
                 <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">
