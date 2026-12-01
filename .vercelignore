@@ -1,0 +1,15 @@
+# Dependencies are installed by Vercel from pnpm-lock.yaml.
+node_modules
+
+# Local build output and the throwaway dev caches.
+.next
+.next-*
+out
+
+# CLI metadata and VCS history are never part of the source bundle.
+.vercel
+.git
+
+# Local scratch files.
+*.tsbuildinfo
+npm-debug.log*
