@@ -200,7 +200,7 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
         return (
             <Card className="p-8">
                 <div className="flex items-center gap-4">
-                    <Loader2 className="h-6 w-6 animate-spin text-emerald-600" />
+                    <Loader2 className="h-6 w-6 animate-spin text-primary" />
                     <div>
                         <p className="font-semibold">Reading {file.name}</p>
                         <p className="text-sm text-muted-foreground">
@@ -216,8 +216,8 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
         <div className="space-y-6">
             <Card className="p-6">
                 <div className="flex items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-emerald-100 dark:bg-emerald-900/30">
-                        <FileSpreadsheet className="h-6 w-6 text-emerald-600 dark:text-emerald-400" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                        <FileSpreadsheet className="h-6 w-6 text-primary" />
                     </div>
                     <div className="min-w-0 flex-1">
                         <h3 className="font-semibold truncate">{file.name}</h3>
@@ -282,7 +282,7 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
                 </label>
 
                 <div className="mt-6 flex flex-col gap-3 sm:flex-row">
-                    <Button className="flex-1 gap-2 bg-emerald-600 hover:bg-emerald-700" onClick={handleDownload} disabled={!view}>
+                    <Button className="flex-1 gap-2" onClick={handleDownload} disabled={!view}>
                         <Download className="h-4 w-4" />
                         Download current sheet as CSV
                     </Button>

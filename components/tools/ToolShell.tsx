@@ -22,8 +22,32 @@ interface ToolShellProps {
   faq?: { question: string; answer: string }[];
   category?: string;
   categoryLabel?: string;
-  children: (props: { file: File; onReset: () => void }) => React.ReactNode;
+  /**
+   * Tools that do not start from an uploaded file (a live editor, for example)
+   * render their own workspace here. The header, the SEO sections and the
+   * privacy banner still come from this shell so the page keeps the same shape
+   * as every other tool.
+   */
+  standalone?: React.ReactNode;
+  /** Replaces the default file-oriented wording of the three "How to Use" cards. */
+  steps?: { title: string; body: string }[];
+  children?: (props: { file: File; onReset: () => void }) => React.ReactNode;
 }
+
+const DEFAULT_STEPS = [
+  {
+    title: 'Select Your File',
+    body: 'Drag and drop or browse your local file into the secure tool workspace.',
+  },
+  {
+    title: 'Configure Options',
+    body: 'Set quality, output format, or formatting options for your task.',
+  },
+  {
+    title: 'Instant Download',
+    body: 'Save your processed output immediately with zero server upload.',
+  },
+];
 
 /**
  * ToolShell - Container component for file-based tools
@@ -38,9 +62,12 @@ export function ToolShell({
   faq = [],
   category,
   categoryLabel,
+  standalone,
+  steps,
   children,
 }: ToolShellProps) {
   const [selectedFile, setSelectedFile] = useState<File | null>(null);
+  const resolvedSteps = steps ?? DEFAULT_STEPS;
 
   const handleFileSelect = useCallback((file: File) => {
     setSelectedFile(file);
@@ -64,14 +91,16 @@ export function ToolShell({
       <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 w-full space-y-16">
         {/* Tool Interface */}
         <div className="min-h-[400px]">
-          {!selectedFile ? (
+          {standalone ? (
+            standalone
+          ) : !selectedFile ? (
             <FileUploader
               acceptedFormats={acceptedFormats}
               maxFileSize={maxFileSize}
               onFileSelect={handleFileSelect}
             />
           ) : (
-            children({ file: selectedFile, onReset: handleReset })
+            children?.({ file: selectedFile, onReset: handleReset })
           )}
         </div>
 
@@ -133,33 +162,15 @@ export function ToolShell({
                 <p className="text-sm text-muted-foreground">Three simple steps to process your files securely in browser.</p>
               </div>
               <div className="grid gap-4 sm:grid-cols-3">
-                <Card className="p-5 space-y-2 text-center border">
-                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
-                    1
-                  </div>
-                  <h3 className="font-semibold text-sm">Select Your File</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Drag and drop or browse your local file into the secure tool workspace.
-                  </p>
-                </Card>
-                <Card className="p-5 space-y-2 text-center border">
-                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
-                    2
-                  </div>
-                  <h3 className="font-semibold text-sm">Configure Options</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Set quality, output format, or formatting options for your task.
-                  </p>
-                </Card>
-                <Card className="p-5 space-y-2 text-center border">
-                  <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
-                    3
-                  </div>
-                  <h3 className="font-semibold text-sm">Instant Download</h3>
-                  <p className="text-xs text-muted-foreground leading-relaxed">
-                    Save your processed output immediately with zero server upload.
-                  </p>
-                </Card>
+                {resolvedSteps.map((step, index) => (
+                  <Card key={index} className="p-5 space-y-2 text-center border">
+                    <div className="mx-auto flex h-8 w-8 items-center justify-center rounded-full bg-primary/10 text-primary font-bold text-sm">
+                      {index + 1}
+                    </div>
+                    <h3 className="font-semibold text-sm">{step.title}</h3>
+                    <p className="text-xs text-muted-foreground leading-relaxed">{step.body}</p>
+                  </Card>
+                ))}
               </div>
             </div>
 

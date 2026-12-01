@@ -463,7 +463,7 @@ ${state.html}
         return (
             <Card className="p-8">
                 <div className="flex items-center gap-4">
-                    <Loader2 className="h-6 w-6 animate-spin text-blue-600" />
+                    <Loader2 className="h-6 w-6 animate-spin text-primary" />
                     <div>
                         <p className="font-semibold">Reading {file.name}</p>
                         <p className="text-sm text-muted-foreground">
@@ -481,8 +481,8 @@ ${state.html}
         <div className="space-y-6">
             <Card className="p-6">
                 <div className="flex flex-wrap items-start gap-4">
-                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-blue-100 dark:bg-blue-900/30">
-                        <FileText className="h-6 w-6 text-blue-600 dark:text-blue-400" />
+                    <div className="flex h-12 w-12 shrink-0 items-center justify-center rounded-xl bg-primary/10">
+                        <FileText className="h-6 w-6 text-primary" />
                     </div>
                     <div className="min-w-0 flex-1">
                         <h3 className="truncate font-semibold">{file.name}</h3>
@@ -495,7 +495,7 @@ ${state.html}
                             {copied ? <Check className="h-4 w-4" /> : <Copy className="h-4 w-4" />}
                             {copied ? 'Copied' : 'Copy HTML'}
                         </Button>
-                        <Button className="gap-2 bg-blue-600 hover:bg-blue-700" onClick={handleDownload}>
+                        <Button className="gap-2" onClick={handleDownload}>
                             <Download className="h-4 w-4" />
                             Download .html
                         </Button>
@@ -556,7 +556,7 @@ ${state.html}
                 ) : (
                     <div
                         data-testid="word-preview"
-                        className="max-h-[520px] overflow-auto p-4 text-sm [&_a]:text-teal-700 [&_a]:underline [&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-3 [&_h3]:mb-1 [&_h3]:text-lg [&_h3]:font-semibold [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_td]:align-top [&_th]:border [&_th]:bg-muted [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_ul]:list-disc [&_ul]:pl-5"
+                        className="max-h-[520px] overflow-auto p-4 text-sm [&_a]:text-primary [&_a]:underline [&_h1]:mt-4 [&_h1]:mb-2 [&_h1]:text-2xl [&_h1]:font-bold [&_h2]:mt-4 [&_h2]:mb-2 [&_h2]:text-xl [&_h2]:font-semibold [&_h3]:mt-3 [&_h3]:mb-1 [&_h3]:text-lg [&_h3]:font-semibold [&_li]:my-1 [&_ol]:list-decimal [&_ol]:pl-5 [&_p]:my-2 [&_table]:my-3 [&_table]:w-full [&_table]:border-collapse [&_td]:border [&_td]:px-2 [&_td]:py-1 [&_td]:align-top [&_th]:border [&_th]:bg-muted [&_th]:px-2 [&_th]:py-1 [&_th]:text-left [&_ul]:list-disc [&_ul]:pl-5"
                         dangerouslySetInnerHTML={{ __html: html }}
                     />
                 )}

@@ -4,6 +4,23 @@ import { ToolShell } from '@/components/tools/ToolShell';
 import { RelatedTools } from '@/components/tools/RelatedTools';
 import { AudioOutputNote } from '@/components/tools/audio-output-note';
 
+// The Markdown editor works from typed input rather than an upload, so the
+// generic "select a file / configure / download" wording would misdescribe it.
+const MARKDOWN_STEPS = [
+  {
+    title: 'Paste or Open',
+    body: 'Type or paste Markdown into the left pane, or open a .md file from your device.',
+  },
+  {
+    title: 'Review the HTML',
+    body: 'The right pane re-renders as you type; the source toggle shows the exact markup produced.',
+  },
+  {
+    title: 'Copy or Download',
+    body: 'Copy the fragment into a CMS, or save a standalone HTML file with its styles already inlined.',
+  },
+];
+
 import {
   // Lazy-loaded per tool: only the active tool chunk is fetched.
   CompressImageSizeClient,
@@ -274,10 +291,6 @@ export function ToolPageClient({
       case 'jwt-debugger':
         return <JwtDebugger {...commonProps} />;
 
-      // Document Tools
-      case 'markdown-to-html':
-        return <MarkdownToHtml {...commonProps} />;
-
       // ── Migrated A-layer tools ──
       case 'compress-image-size':
         return <CompressImageSizeClient />;
@@ -365,6 +378,8 @@ export function ToolPageClient({
         faq={faq}
         category={category}
         categoryLabel={categoryLabel}
+        standalone={toolId === 'markdown-to-html' ? <MarkdownToHtml /> : undefined}
+        steps={toolId === 'markdown-to-html' ? MARKDOWN_STEPS : undefined}
       >
         {({ file, onReset }) => {
           switch (toolId) {
