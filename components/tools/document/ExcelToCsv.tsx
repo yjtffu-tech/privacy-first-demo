@@ -21,6 +21,9 @@ interface ExcelToCsvProps {
 
 type Delimiter = ',' | ';' | '\t';
 
+/** Raw keeps the number as a number; display keeps the cell's number format. */
+type ValueMode = 'raw' | 'display';
+
 interface SheetView {
     csv: string;
     rows: string[][];
@@ -56,12 +59,113 @@ function clip(value: string) {
     return value.length > CELL_LIMIT ? `${value.slice(0, CELL_LIMIT)}…` : value;
 }
 
+type Cell = import('xlsx').CellObject;
+type Sheet = import('xlsx').WorkSheet;
+
+const DATE_LIKE = /[ymdhs]/i;
+// Built-in number format ids that mean "this number is a date or a time".
+const DATE_FORMAT_IDS = new Set([
+    14, 15, 16, 17, 18, 19, 20, 21, 22, 27, 28, 29, 30, 31, 32, 33, 34, 35, 36, 45, 46, 47, 50, 51,
+    52, 53, 54, 55, 56, 57, 58,
+]);
+
+/** A date or time cell: its raw serial number means nothing to a reader. */
+function isDateCell(cell: Cell) {
+    if (cell.t === 'd') return true;
+    if (cell.t !== 'n') return false;
+    if (typeof cell.z === 'string' && DATE_LIKE.test(cell.z)) return true;
+    if (typeof cell.z === 'number' && DATE_FORMAT_IDS.has(cell.z)) return true;
+    return typeof cell.w === 'string' && /^\d{4}[-/年]\d{1,2}[-/月]/.test(cell.w);
+}
+
+/** One cell as text, following the chosen value mode. */
+function cellText(cell: Cell | undefined, mode: ValueMode): string {
+    if (!cell) return '';
+    if (mode === 'display') return cell.w ?? '';
+    // Dates keep their label instead of turning into a serial like 46327.
+    if (isDateCell(cell)) return cell.w ?? String(cell.v ?? '');
+    if (cell.v === undefined || cell.v === null) return '';
+    if (typeof cell.v === 'boolean') return cell.v ? 'TRUE' : 'FALSE';
+    return String(cell.v);
+}
+
+/** Every populated row of the sheet as plain strings, skipping empty rows. */
+function toMatrix(sheet: Sheet, mode: ValueMode): string[][] {
+    const ref = sheet['!ref'];
+    if (!ref) return [];
+    const range = decodeRange(ref);
+    const rows: string[][] = [];
+    for (let r = range.s.r; r <= range.e.r; r += 1) {
+        const row: string[] = [];
+        for (let c = range.s.c; c <= range.e.c; c += 1) {
+            const address = encodeCell(r, c);
+            row.push(cellText(sheet[address] as Cell | undefined, mode));
+        }
+        while (row.length && row[row.length - 1] === '') row.pop();
+        if (row.length) rows.push(row);
+    }
+    return rows;
+}
+
+function decodeRange(ref: string) {
+    const [from, to = from] = ref.split(':');
+    const parse = (a: string) => {
+        const match = a.match(/^([A-Z]+)(\d+)$/i);
+        if (!match) return { r: 0, c: 0 };
+        let c = 0;
+        for (const ch of match[1].toUpperCase()) c = c * 26 + (ch.charCodeAt(0) - 64);
+        return { r: Number(match[2]) - 1, c: c - 1 };
+    };
+    return { s: parse(from), e: parse(to) };
+}
+
+function encodeCell(r: number, c: number) {
+    let n = c + 1;
+    let letters = '';
+    while (n > 0) {
+        const rem = (n - 1) % 26;
+        letters = String.fromCharCode(65 + rem) + letters;
+        n = Math.floor((n - 1) / 26);
+    }
+    return `${letters}${r + 1}`;
+}
+
+/**
+ * A cell that starts with =, +, @ or a control character is prefixed with an
+ * apostrophe so spreadsheet apps show it as text instead of running it.
+ */
+function guardFormula(value: string) {
+    if (!value) return value;
+    const first = value[0];
+    if (first === '=' || first === '@' || first === '+' || first === '\t' || first === '\r') {
+        return /^[+-]?\d/.test(value) ? value : `'${value}`;
+    }
+    if (first === '-' && !/^-\d/.test(value)) return `'${value}`;
+    return value;
+}
+
+function encodeField(value: string, delimiter: Delimiter) {
+    const guarded = guardFormula(value);
+    const needsQuotes =
+        guarded.includes('"') ||
+        guarded.includes('\n') ||
+        guarded.includes('\r') ||
+        guarded.includes(delimiter);
+    return needsQuotes ? `"${guarded.replace(/"/g, '""')}"` : guarded;
+}
+
+/** CRLF line endings, as RFC 4180 and older spreadsheet apps expect. */
+function toCsv(rows: string[][], delimiter: Delimiter) {
+    return rows.map((row) => row.map((cell) => encodeField(cell, delimiter)).join(delimiter)).join('\r\n');
+}
+
 export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
     const workbookRef = useRef<{ XLSX: typeof import('xlsx'); wb: import('xlsx').WorkBook } | null>(null);
     const [state, setState] = useState<State>({ status: 'reading' });
     const [sheetNames, setSheetNames] = useState<string[]>([]);
     const [active, setActive] = useState(0);
     const [delimiter, setDelimiter] = useState<Delimiter>(',');
+    const [valueMode, setValueMode] = useState<ValueMode>('raw');
     const [withBom, setWithBom] = useState(true);
     const [view, setView] = useState<SheetView | null>(null);
     const [zipping, setZipping] = useState(false);
@@ -77,7 +181,9 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
             try {
                 const buffer = await file.arrayBuffer();
                 const XLSX = await import('xlsx');
-                const wb = XLSX.read(buffer, { type: 'array' });
+                // cellNF keeps the number format, which is what tells a date
+                // apart from a plain number in raw mode.
+                const wb = XLSX.read(buffer, { type: 'array', cellNF: true });
                 if (cancelled) return;
                 if (!wb.SheetNames.length) {
                     throw new Error('This workbook contains no visible sheets.');
@@ -113,21 +219,14 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
             setView(null);
             return;
         }
-        const { XLSX } = data;
-        const csv = XLSX.utils.sheet_to_csv(sheet, { FS: delimiter, blankrows: false });
-        const matrix = XLSX.utils.sheet_to_json(sheet, {
-            header: 1,
-            raw: false,
-            defval: '',
-            blankrows: false,
-        }) as string[][];
+        const matrix = toMatrix(sheet, valueMode);
         setView({
-            csv,
+            csv: toCsv(matrix, delimiter),
             rows: matrix.slice(0, PREVIEW_ROWS),
             rowCount: matrix.length,
             colCount: matrix.reduce((max, row) => Math.max(max, row.length), 0),
         });
-    }, [state.status, sheetNames, active, delimiter]);
+    }, [state.status, sheetNames, active, delimiter, valueMode]);
 
     const saveBlob = useCallback((blob: Blob, fileName: string) => {
         const url = URL.createObjectURL(blob);
@@ -159,7 +258,7 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
             for (const name of data.wb.SheetNames) {
                 const sheet = data.wb.Sheets[name];
                 if (!sheet) continue;
-                const csv = data.XLSX.utils.sheet_to_csv(sheet, { FS: delimiter, blankrows: false });
+                const csv = toCsv(toMatrix(sheet, valueMode), delimiter);
                 zip.file(`${safeName(name, 'sheet')}.csv`, withBom ? `\uFEFF${csv}` : csv);
             }
             const blob = await zip.generateAsync({ type: 'blob' });
@@ -172,7 +271,7 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
         } finally {
             setZipping(false);
         }
-    }, [delimiter, withBom, file.name, saveBlob]);
+    }, [delimiter, valueMode, withBom, file.name, saveBlob]);
 
     if (state.status === 'error') {
         return (
@@ -265,6 +364,33 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
                     </label>
                 </div>
 
+                <div className="mt-4 space-y-1.5 text-sm">
+                    <span className="font-medium">Cell values</span>
+                    <div className="flex flex-wrap items-center gap-3">
+                        <div className="flex rounded-md border p-0.5 text-xs">
+                            <button
+                                type="button"
+                                onClick={() => setValueMode('raw')}
+                                className={`rounded px-2 py-1 ${valueMode === 'raw' ? 'bg-muted font-medium' : 'text-muted-foreground'}`}
+                            >
+                                Raw
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setValueMode('display')}
+                                className={`rounded px-2 py-1 ${valueMode === 'display' ? 'bg-muted font-medium' : 'text-muted-foreground'}`}
+                            >
+                                As displayed
+                            </button>
+                        </div>
+                        <span className="text-muted-foreground">
+                            {valueMode === 'raw'
+                                ? '1154.3 stays a number, so sums and pivots work straight away.'
+                                : '1,154.30 keeps the cell formatting, which many readers treat as text.'}
+                        </span>
+                    </div>
+                </div>
+
                 <label className="mt-4 flex items-start gap-3 text-sm">
                     <input
                         type="checkbox"
@@ -343,12 +469,17 @@ export function ExcelToCsv({ file, onReset }: ExcelToCsvProps) {
                     <Info className="mt-0.5 h-4 w-4 shrink-0" />
                     <div className="space-y-1">
                         <p>
-                            Cells are exported as the text your spreadsheet app displays, so number
-                            formats and dates keep their appearance but lose their cell formatting.
+                            {valueMode === 'raw'
+                                ? 'Numbers are written without their cell formatting, so a cell showing 1,154.30 becomes 1154.3 and stays a number elsewhere. Dates keep a readable label.'
+                                : 'Values keep the text your spreadsheet app shows, so 1154.3 can come out as 1,154.30 and be read as text by other tools.'}
                         </p>
                         <p>
                             Formula cells carry the last value calculated by the app that saved the
                             file. Formulas themselves are not evaluated here.
+                        </p>
+                        <p>
+                            A cell starting with =, +, @ or a control character gets a leading
+                            apostrophe, so a spreadsheet shows it as text instead of running it.
                         </p>
                         <p>Merged cells repeat the value in the first column only, the same as a plain CSV export.</p>
                     </div>

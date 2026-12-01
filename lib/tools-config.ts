@@ -3948,7 +3948,7 @@ export const toolsConfig: Tool[] = [
     category: 'pdf',
     categoryLabel: 'Document Tools',
     description: 'Export any sheet of an xlsx or xls workbook as a CSV file',
-    longDescription: 'Choose a workbook, pick the sheet and the column separator, then download the result as CSV. The spreadsheet parser runs inside the browser tab and reads the file from local memory. Workbooks with several sheets can be exported one sheet at a time or as a ZIP holding one CSV per sheet. CSV is plain text, so colours, merged ranges, column widths and formulas disappear: the displayed values survive, the styling does not.',
+    longDescription: 'Choose a workbook, pick the sheet and the column separator, then download the result as CSV. The spreadsheet parser runs inside the browser tab and reads the file from local memory. Workbooks with several sheets can be exported one sheet at a time or as a ZIP holding one CSV per sheet. CSV is plain text, so colours, merged ranges, column widths and formulas disappear: the cell values survive, the styling does not. Numbers can be written as raw values or as the text the sheet displays.',
     keywords: ['excel to csv', 'xlsx to csv', 'convert excel to csv', 'spreadsheet to csv', 'xls to csv'],
     icon: 'FileSpreadsheet',
     acceptedFormats: ['.xlsx', '.xls'],
