@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo } from 'react';
+import { useState, useMemo, useEffect } from 'react';
 import { Card } from '@/components/ui/card';
 import { Button } from '@/components/ui/button';
 import { Input } from '@/components/ui/input';
@@ -33,16 +33,18 @@ interface DateFormatConverterProps {
 }
 
 export function DateFormatConverter({ title, description, features, useCases, faq }: DateFormatConverterProps) {
-    const [inputDate, setInputDate] = useState(new Date().toString());
+    // Deterministic SSR initial value; real "now" is set after mount to avoid hydration mismatch.
+    const [inputDate, setInputDate] = useState('1970-01-01T00:00:00.000Z');
     const [status, setStatus] = useState<'valid' | 'invalid'>('valid');
+    useEffect(() => { setInputDate(new Date().toString()); }, []);
 
     const FORMATS = [
         { name: 'ISO 8601', example: '2024-01-24T13:30:00.000Z', get: (d: Date) => d.toISOString() },
         { name: 'UTC String', example: 'Sat, 24 Jan 2024 13:30:00 GMT', get: (d: Date) => d.toUTCString() },
-        { name: 'Date String', example: 'Sat Jan 24 2024', get: (d: Date) => d.toDateString() },
-        { name: 'Time String', example: '13:30:00 GMT+0000', get: (d: Date) => d.toTimeString() },
-        { name: 'Locale Date', example: '1/24/2024', get: (d: Date) => d.toLocaleDateString() },
-        { name: 'Locale Time', example: '1:30:00 PM', get: (d: Date) => d.toLocaleTimeString() },
+        { name: 'Date String', example: 'Sat Jan 24 2024', get: (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC', weekday: 'short', month: 'short', day: '2-digit', year: 'numeric' }) },
+        { name: 'Time String', example: '13:30:00', get: (d: Date) => d.toLocaleTimeString('en-US', { timeZone: 'UTC', hour12: false }) },
+        { name: 'Locale Date', example: '1/24/2024', get: (d: Date) => d.toLocaleDateString('en-US', { timeZone: 'UTC' }) },
+        { name: 'Locale Time', example: '1:30:00 PM', get: (d: Date) => d.toLocaleTimeString('en-US', { timeZone: 'UTC' }) },
         { name: 'Unix Timestamp (s)', example: '1706103000', get: (d: Date) => Math.floor(d.getTime() / 1000).toString() },
         { name: 'Unix Timestamp (ms)', example: '1706103000000', get: (d: Date) => d.getTime().toString() },
         { name: 'JSON', example: '"2024-01-24T13:30:00.000Z"', get: (d: Date) => d.toJSON() },

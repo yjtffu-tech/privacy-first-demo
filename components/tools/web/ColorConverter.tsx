@@ -36,20 +36,12 @@ export function ColorConverter({ title, description, features, useCases, faq }: 
     const [color, setColor] = useState('#6366f1'); // Default indigo-500
     const [copiedKey, setCopiedKey] = useState<string | null>(null);
 
-    // Color conversion logic
+    // Color conversion logic — pure hex parsing, no DOM access so SSR and client render identically.
     const colorResults = useMemo(() => {
-        if (typeof window === 'undefined') return null;
-        const div = document.createElement('div');
-        div.style.color = color;
-        // In some browsers, color is only applied if added to body
-        document.body.appendChild(div);
-        const rgb = window.getComputedStyle(div).color;
-        document.body.removeChild(div);
-
-        // Parse RGB
-        const rgbMatch = rgb.match(/\d+/g);
-        if (!rgbMatch) return null;
-        const [r, g, b] = rgbMatch.map(Number);
+        const raw = color.trim().replace(/^#/, '');
+        const expanded = raw.length === 3 ? raw.split('').map(c => c + c).join('') : raw;
+        if (!/^[0-9a-fA-F]{6}$/.test(expanded)) return null;
+        const [r, g, b] = [0, 2, 4].map(i => parseInt(expanded.slice(i, i + 2), 16));
 
         // RGB to HEX
         const toHex = (n: number) => n.toString(16).padStart(2, '0');

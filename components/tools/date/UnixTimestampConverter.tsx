@@ -35,7 +35,8 @@ interface UnixTimestampConverterProps {
 }
 
 export function UnixTimestampConverter({ title, description, features, useCases, faq }: UnixTimestampConverterProps) {
-    const [now, setNow] = useState(Math.floor(Date.now() / 1000));
+    // Deterministic SSR initial values; real clock set after mount to avoid hydration mismatch.
+    const [now, setNow] = useState(0);
     const [isPaused, setIsPaused] = useState(false);
 
     // Converter State
@@ -43,13 +44,24 @@ export function UnixTimestampConverter({ title, description, features, useCases,
     const [convertedDate, setConvertedDate] = useState<string>('');
 
     // Date to Timestamp State
-    const [year, setYear] = useState(new Date().getFullYear());
-    const [month, setMonth] = useState(new Date().getMonth() + 1);
-    const [day, setDay] = useState(new Date().getDate());
-    const [hour, setHour] = useState(new Date().getHours());
-    const [minute, setMinute] = useState(new Date().getMinutes());
-    const [second, setSecond] = useState(new Date().getSeconds());
+    const [year, setYear] = useState(1970);
+    const [month, setMonth] = useState(1);
+    const [day, setDay] = useState(1);
+    const [hour, setHour] = useState(0);
+    const [minute, setMinute] = useState(0);
+    const [second, setSecond] = useState(0);
     const [generatedTimestamp, setGeneratedTimestamp] = useState<number | null>(null);
+
+    useEffect(() => {
+        const d = new Date();
+        setNow(Math.floor(d.getTime() / 1000));
+        setYear(d.getFullYear());
+        setMonth(d.getMonth() + 1);
+        setDay(d.getDate());
+        setHour(d.getHours());
+        setMinute(d.getMinutes());
+        setSecond(d.getSeconds());
+    }, []);
 
     // Live clock
     useEffect(() => {

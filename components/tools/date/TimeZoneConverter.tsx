@@ -57,15 +57,21 @@ const COMMON_ZONES = [
 ];
 
 export function TimeZoneConverter({ title, description, features, useCases, faq }: TimeZoneConverterProps) {
-    const [baseDate, setBaseDate] = useState(new Date());
+    // Deterministic SSR initial value; real local time / timezone set after mount.
+    const [baseDate, setBaseDate] = useState(new Date('2024-01-24T13:30:00.000Z'));
     const [selectedZones, setSelectedZones] = useState<string[]>([
-        Intl.DateTimeFormat().resolvedOptions().timeZone, // User's local
         'UTC',
         'America/New_York',
         'Europe/London',
         'Asia/Tokyo'
     ]);
     const [sliderValue, setSliderValue] = useState(0); // Minutes offset from baseDate start
+    const [localZone, setLocalZone] = useState('UTC');
+
+    useEffect(() => {
+        setBaseDate(new Date());
+        setLocalZone(Intl.DateTimeFormat().resolvedOptions().timeZone);
+    }, []);
 
     // Reset slider when base date changes drastically (not via slider)
     // Actually simplicity: Slider just adds minutes to the base "anchor".
@@ -212,7 +218,7 @@ export function TimeZoneConverter({ title, description, features, useCases, faq 
                         }
 
                         // Extract parts strictly
-                        const isLocal = zone === Intl.DateTimeFormat().resolvedOptions().timeZone;
+                        const isLocal = zone === localZone;
 
                         return (
                             <Card key={zone} className={`p-4 flex flex-col justify-between transition-colors relative group h-[160px] ${isLocal ? 'border-blue-200 bg-blue-50/50 dark:border-blue-900 dark:bg-blue-900/10' : ''}`}>

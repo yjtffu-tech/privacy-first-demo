@@ -29,48 +29,47 @@ interface WeekNumberCalculatorProps {
 }
 
 export function WeekNumberCalculator({ title, description, features, useCases, faq }: WeekNumberCalculatorProps) {
-    const [dateInput, setDateInput] = useState(new Date().toISOString().split('T')[0]);
+    // Deterministic SSR initial value; real today set after mount to avoid hydration mismatch.
+    const [dateInput, setDateInput] = useState('2024-01-24');
+    const [today, setToday] = useState('2024-01-24');
+    useEffect(() => { const t = new Date().toISOString().split('T')[0]; setToday(t); setDateInput(t); }, []);
 
-    // Calculate week number
+    // Use UTC getters/setters so server (UTC) and client (any TZ) compute identical values.
     const getISOWeek = (dateFunc: Date) => {
         const date = new Date(dateFunc.valueOf());
-        const dayNr = (date.getDay() + 6) % 7;
-        date.setDate(date.getDate() - dayNr + 3);
+        const dayNr = (date.getUTCDay() + 6) % 7;
+        date.setUTCDate(date.getUTCDate() - dayNr + 3);
         const firstThursday = date.valueOf();
-        date.setMonth(0, 1);
-        if (date.getDay() !== 4) {
-            date.setMonth(0, 1 + ((4 - date.getDay()) + 7) % 7);
+        date.setUTCMonth(0, 1);
+        if (date.getUTCDay() !== 4) {
+            date.setUTCMonth(0, 1 + ((4 - date.getUTCDay()) + 7) % 7);
         }
         return 1 + Math.ceil((firstThursday - date.valueOf()) / 604800000);
     };
 
     const getWeekData = (dateStr: string) => {
-        const d = new Date(dateStr);
+        const d = new Date(`${dateStr}T00:00:00.000Z`);
         if (isNaN(d.getTime())) return null;
 
-        const weekNum = getISOWeek(d);
-        const totalWeeks = getISOWeek(new Date(d.getFullYear(), 11, 28)); // Weeks in current year
+        const weekNum = getISOWeek(new Date(d.valueOf()));
+        const totalWeeks = getISOWeek(new Date(Date.UTC(d.getUTCFullYear(), 11, 28)));
 
-        // Calculate week range (start Monday - end Sunday)
-        const curr = new Date(d);
-        const first = curr.getDate() - curr.getDay() + 1; // First day is the day of the month - the day of the week + 1
-        const monday = new Date(curr.setDate(first)); // This might need adjustment for Sunday (0)
-        // Adjust for ISO (Monday start)
-        const day = d.getDay();
-        const diff = d.getDate() - day + (day === 0 ? -6 : 1); // adjust when day is sunday
-        const weekStart = new Date(d.setDate(diff));
-        const weekEnd = new Date(weekStart);
-        weekEnd.setDate(weekStart.getDate() + 6);
+        // ISO week: Monday start, Sunday end
+        const day = d.getUTCDay();
+        const diff = d.getUTCDate() - day + (day === 0 ? -6 : 1);
+        const weekStart = new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth(), diff));
+        const weekEnd = new Date(weekStart.valueOf());
+        weekEnd.setUTCDate(weekStart.getUTCDate() + 6);
 
         return {
             week: weekNum,
-            year: d.getFullYear(), // Note: ISO year might be different, keeping simple
-            range: `${weekStart.toLocaleDateString()} - ${weekEnd.toLocaleDateString()}`,
-            pct: Math.round((weekNum / 52) * 100) // Approx
+            year: d.getUTCFullYear(),
+            range: `${weekStart.toLocaleDateString('en-US', { timeZone: 'UTC' })} - ${weekEnd.toLocaleDateString('en-US', { timeZone: 'UTC' })}`,
+            pct: Math.round((weekNum / 52) * 100)
         };
     };
 
-    const currentWeek = useMemo(() => getWeekData(new Date().toISOString().split('T')[0]), []);
+    const currentWeek = useMemo(() => getWeekData(today), [today]);
     const selectedWeek = useMemo(() => getWeekData(dateInput), [dateInput]);
 
     return (
