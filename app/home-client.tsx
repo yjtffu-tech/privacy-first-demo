@@ -26,6 +26,7 @@ import {
   Clock,
   CheckCircle2,
   ArrowUpRight,
+  FileSpreadsheet,
 } from 'lucide-react';
 
 // ============================================
@@ -120,6 +121,7 @@ function getCategoryIcon(category: string) {
     case 'json': return FileText;
     case 'crypto': return Lock;
     case 'web': return Globe;
+    case 'document': return FileSpreadsheet;
     default: return Zap;
   }
 }

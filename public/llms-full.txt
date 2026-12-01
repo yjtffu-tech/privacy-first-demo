@@ -27,6 +27,12 @@
 - Description: Paste text into the editor or pull a .json / .txt file from disk with Load File.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
+## Excel to CSV
+- URL: https://leyunke.com/tools/document/excel-to-csv
+- Category: document
+- Description: Export any sheet of an xlsx or xls workbook as a CSV file
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## Compress Image Size
 - URL: https://leyunke.com/tools/image/compress-image-size
 - Category: image

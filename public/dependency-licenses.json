@@ -481,6 +481,11 @@
     "publisher": "Emil Kowalski",
     "email": "e@emilkowal.ski"
   },
+  "xlsx@0.20.3": {
+    "licenses": "Apache-2.0",
+    "repository": "https://git.sheetjs.com/SheetJS/sheetjs",
+    "publisher": "sheetjs"
+  },
   "zod@3.25.76": {
     "licenses": "MIT",
     "repository": "https://github.com/colinhacks/zod",

@@ -38,6 +38,7 @@ import {
   CssUnitConverter,
   CsvGridView,
   CsvToJson,
+  ExcelToCsv,
   DateFormatConverter,
   FindAndReplace,
   GifToJpgConverter,
@@ -397,6 +398,7 @@ export function ToolPageClient({
             case 'pdf-header-footer': return <PdfHeaderFooter file={file} onReset={onReset} />;
             case 'pdf-flatten': return <PdfFlatten file={file} onReset={onReset} />;
             case 'pdf-crop': return <PdfCrop file={file} onReset={onReset} />;
+            case 'excel-to-csv': return <ExcelToCsv file={file} onReset={onReset} />;
             default:
               return (
                 <div className="rounded-lg border border-dashed p-8 text-center text-muted-foreground">

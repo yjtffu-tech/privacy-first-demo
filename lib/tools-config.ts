@@ -28,7 +28,7 @@ export interface Tool {
   };
 }
 
-export type ToolCategoryId = 'image' | 'pdf' | 'text' | 'date' | 'video' | 'audio' | 'json' | 'crypto' | 'web';
+export type ToolCategoryId = 'image' | 'pdf' | 'text' | 'date' | 'video' | 'audio' | 'json' | 'crypto' | 'web' | 'document';
 
 export interface ToolCategory {
   id: ToolCategoryId;
@@ -105,6 +105,13 @@ export const toolCategories: ToolCategory[] = [
     description: 'GIF and video utilities that run in the browser',
     icon: 'Video',
     color: 'bg-purple-500',
+  },
+  {
+    id: 'document',
+    label: 'Document Tools',
+    description: 'Spreadsheet and office file conversion',
+    icon: 'FileSpreadsheet',
+    color: 'bg-teal-600',
   },
 ];
 
@@ -3934,6 +3941,61 @@ export const toolsConfig: Tool[] = [
         {
           question: 'Why use REM instead of PX?',
           answer: 'REM units are relative to the root font size, making them better for accessibility. When a user changes their browser font size settings, REM-based layouts will scale proportionally, whereas PX-based layouts stay fixed.',
+        },
+      ],
+    },
+  },
+  // ─────────────────────────────────────────
+  // Document tools - Office file conversion
+  // ─────────────────────────────────────────
+  {
+    id: 'excel-to-csv',
+    name: 'Excel to CSV',
+    slug: 'excel-to-csv',
+    category: 'document',
+    categoryLabel: 'Document Tools',
+    description: 'Export any sheet of an xlsx or xls workbook as a CSV file',
+    longDescription: 'Choose a workbook, pick the sheet and the column separator, then download the result as CSV. The spreadsheet parser runs inside the browser tab and reads the file from local memory. Workbooks with several sheets can be exported one sheet at a time or as a ZIP holding one CSV per sheet. CSV is plain text, so colours, merged ranges, column widths and formulas disappear: the displayed values survive, the styling does not.',
+    keywords: ['excel to csv', 'xlsx to csv', 'convert excel to csv', 'spreadsheet to csv', 'xls to csv'],
+    icon: 'FileSpreadsheet',
+    acceptedFormats: ['.xlsx', '.xls'],
+    maxFileSize: 10,
+    seo: {
+      title: 'Excel to CSV Converter - Export Any Sheet as CSV',
+      metaDescription: 'Convert xlsx and xls workbooks to CSV in the browser. Pick the sheet, choose comma, semicolon or tab, add a UTF-8 BOM, then download one sheet or all of them as a ZIP.',
+      h1: 'Convert an Excel workbook to CSV',
+      features: [
+        'Reads .xlsx and legacy .xls workbooks',
+        'Sheet picker for multi-sheet files',
+        'Comma, semicolon or tab as separator',
+        'Optional UTF-8 byte order mark for older Excel builds',
+        'Row and column preview before download',
+        'One CSV per sheet, or every sheet in a single ZIP',
+      ],
+      useCases: [
+        'Importing a supplier price list into a shop backend that only accepts CSV',
+        'Feeding one worksheet into a database or analytics script',
+        'Splitting a workbook into separate files so each team gets only its own sheet',
+        'Keeping Chinese or accented text readable when a colleague opens the file in Excel',
+        'Archiving spreadsheet data as plain text that any tool can diff',
+        'Checking what a sheet actually contains before migrating it',
+      ],
+      faq: [
+        {
+          question: 'Which Excel file types can be opened?',
+          answer: 'Both the modern .xlsx format and the older .xls format, up to 10 MB per file. Password-protected workbooks cannot be decrypted in the browser, so remove the password in a spreadsheet app first.',
+        },
+        {
+          question: 'Why do dates look different after conversion?',
+          answer: 'CSV has no date type. Each cell is written as the text the original app displayed, so a cell showing 2026-12-01 stays 2026-12-01, while a cell showing a short numeric date stays short. If a column must be a fixed format, reformat it in the spreadsheet before exporting.',
+        },
+        {
+          question: 'Are formulas recalculated?',
+          answer: 'No. A formula cell exports the last value the saving application stored. Formulas that were never calculated, or that reference external workbooks, may come out empty.',
+        },
+        {
+          question: 'Is the workbook uploaded anywhere?',
+          answer: 'The file is read by the page script itself, inside the browser tab, and the converted text is written straight to the download. Nothing is sent to a server for conversion.',
         },
       ],
     },

@@ -9,6 +9,7 @@ export const A_LAYER_HOST_SLUGS = [
   'pdf-split',
   'word-counter',
   'json-formatter',
+  'excel-to-csv',
 ] as const
 
 export const A_LAYER_MIGRATED_SLUGS = [

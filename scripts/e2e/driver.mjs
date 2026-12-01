@@ -305,6 +305,23 @@ async (page) => {
     return { valid, assertion: 'sample.json loads and validates' }
   })
 
+  // --- document tools ---
+  await run('excel-to-csv', '/tools/document/excel-to-csv', async () => {
+    await upload('product-list.xlsx')
+    await page.getByText('Kettle, steel').first().waitFor({ timeout: 30000 })
+    const sheets = await page.locator('select').first().locator('option').allTextContents()
+    const dl = await download('products.csv', () => click('download current sheet'))
+    return { ...dl, sheets: sheets.join('|'), assertion: 'Products + Notes listed, CSV downloaded' }
+  })
+
+  await run('excel-to-csv-zip', '/tools/document/excel-to-csv', async () => {
+    await upload('product-list.xlsx')
+    const btn = page.getByRole('button', { name: /all 2 sheets as zip/i })
+    await btn.waitFor({ state: 'visible', timeout: 30000 })
+    const dl = await download('all-sheets.zip', () => btn.click())
+    return { ...dl, assertion: 'one CSV per sheet packed into a ZIP' }
+  })
+
   // --- audio tools ---
   await run('trim-audio', '/tools/audio/trim-audio', async () => {
     await upload('tone-a.wav')

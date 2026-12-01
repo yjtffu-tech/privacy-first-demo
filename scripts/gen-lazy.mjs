@@ -7,7 +7,7 @@ import fs from 'node:fs'
 import path from 'node:path'
 
 const root = path.resolve(import.meta.dirname, '..')
-const groups = ['image', 'pdf', 'text', 'date', 'json', 'crypto', 'web']
+const groups = ['image', 'pdf', 'text', 'date', 'json', 'crypto', 'web', 'document']
 const entries = []
 
 for (const group of groups) {

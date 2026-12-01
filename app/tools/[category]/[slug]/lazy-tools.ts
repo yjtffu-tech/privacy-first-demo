@@ -90,6 +90,7 @@ export const SqlFormatter = dynamic(() => import('@/components/tools/web/SqlForm
 export const UrlEncoder = dynamic(() => import('@/components/tools/web/UrlEncoder').then((m) => m.UrlEncoder))
 export const UrlParser = dynamic(() => import('@/components/tools/web/UrlParser').then((m) => m.UrlParser))
 export const UserAgentParser = dynamic(() => import('@/components/tools/web/UserAgentParser').then((m) => m.UserAgentParser))
+export const ExcelToCsv = dynamic(() => import('@/components/tools/document/ExcelToCsv').then((m) => m.ExcelToCsv))
 export const AddAudioToVideoClient = dynamic(() => import('@/components/migrated/tools/add-audio-to-video').then((m) => m.AddAudioToVideoClient))
 export const AddImageToVideoClient = dynamic(() => import('@/components/migrated/tools/add-image-to-video').then((m) => m.AddImageToVideoClient))
 export const AddTextToVideoClient = dynamic(() => import('@/components/migrated/tools/add-text-to-video').then((m) => m.AddTextToVideoClient))
