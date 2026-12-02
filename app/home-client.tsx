@@ -1,6 +1,6 @@
 'use client';
 
-import { useState, useMemo, useCallback, useEffect } from 'react';
+import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
 import { toolsConfig, toolCategories, Tool } from '@/lib/tools-config';
@@ -341,7 +341,33 @@ function ToolCard({ tool }: { tool: Tool }) {
   );
 }
 
+const PAGE_SIZE = 24;
+
 function ToolsGrid({ tools }: { tools: Tool[] }) {
+  const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
+  const sentinelRef = useRef<HTMLDivElement | null>(null);
+
+  // Reset to the first page whenever filters change.
+  useEffect(() => {
+    setVisibleCount(PAGE_SIZE);
+  }, [tools]);
+
+  // Reveal the next batch when the sentinel enters the viewport.
+  useEffect(() => {
+    const node = sentinelRef.current;
+    if (!node || visibleCount >= tools.length) return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        if (entries[0]?.isIntersecting) {
+          setVisibleCount((count) => Math.min(count + PAGE_SIZE, tools.length));
+        }
+      },
+      { rootMargin: '320px' },
+    );
+    observer.observe(node);
+    return () => observer.disconnect();
+  }, [visibleCount, tools.length]);
+
   if (tools.length === 0) {
     return (
       <div className="mx-auto max-w-md py-16 text-center">
@@ -356,12 +382,40 @@ function ToolsGrid({ tools }: { tools: Tool[] }) {
     );
   }
 
+  const visibleTools = tools.slice(0, visibleCount);
+  const hasMore = visibleCount < tools.length;
+
   return (
-    <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
-      {tools.map((tool) => (
-        <ToolCard key={tool.id} tool={tool} />
-      ))}
-    </div>
+    <>
+      <div className="grid gap-6 sm:grid-cols-2 lg:grid-cols-3">
+        {visibleTools.map((tool) => (
+          <ToolCard key={tool.id} tool={tool} />
+        ))}
+      </div>
+
+      {/* Full link set ships in the HTML so crawlers and no-JS users still see every tool. */}
+      <noscript>
+        <ul className="mt-6 grid gap-2 sm:grid-cols-2 lg:grid-cols-3">
+          {tools.map((tool) => (
+            <li key={tool.id}>
+              <Link href={`/tools/${tool.category}/${tool.slug}`} className="underline">
+                {tool.name}
+              </Link>
+            </li>
+          ))}
+        </ul>
+      </noscript>
+
+      {hasMore ? (
+        <div ref={sentinelRef} className="py-10 text-center text-sm text-muted-foreground" aria-live="polite">
+          Loading more tools… ({visibleCount} of {tools.length})
+        </div>
+      ) : (
+        <div className="py-10 text-center text-sm text-muted-foreground">
+          All {tools.length} tools loaded
+        </div>
+      )}
+    </>
   );
 }
 
@@ -563,7 +617,7 @@ export function HomeClient() {
                   : 'Everything'}
               </h2>
               <p className="mt-1 text-muted-foreground">
-                Showing {filteredTools.length} of {toolsConfig.length} utilities
+                {filteredTools.length} of {toolsConfig.length} utilities found
               </p>
             </div>
           </div>

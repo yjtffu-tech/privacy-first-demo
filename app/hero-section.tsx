@@ -29,10 +29,10 @@ export function HeroSection() {
         <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl"></div>
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-20 sm:px-6 lg:py-28">
+      <div className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
         <div className="text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-sm mb-6">
+          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-sm mb-3">
             <Shield className="h-4 w-4 text-green-400" />
             <span>Utilities That Stay in Your Tab — Nothing to Sign Up For</span>
           </div>
@@ -51,12 +51,12 @@ export function HeroSection() {
           {/* Subheading. Kept short so the H1 remains the largest paint area;
               Chrome otherwise makes this paragraph the LCP element, and its
               text sits behind the hydration long tasks. */}
-          <p className="mx-auto mt-6 max-w-xl text-base text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-3 max-w-xl text-base text-slate-300 sm:text-lg">
             <strong className="text-white">Leyun Tools</strong> — choose a utility, hand it a file, take the result with you.
           </p>
 
           {/* CTA Buttons */}
-          <div className="mt-10 flex flex-col sm:flex-row items-center justify-center gap-4">
+          <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
             <Link href="#tools">
               <Button size="lg" className="gap-2 bg-white text-slate-900 hover:bg-slate-100 px-8">
                 Browse the catalog
@@ -71,12 +71,14 @@ export function HeroSection() {
           </div>
 
           {/* Stats */}
-          <div className="mt-16 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-8">
+          <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-8">
             {stats.map((stat) => (
               <div key={stat.label} className="rounded-2xl bg-white/5 backdrop-blur-sm p-4 sm:p-6">
-                <stat.icon className="h-6 w-6 text-purple-400 mx-auto mb-2" />
-                <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
-                <div className="text-sm text-slate-400">{stat.label}</div>
+                <div className="flex items-center justify-center gap-2">
+                  <stat.icon className="h-5 w-5 shrink-0 text-purple-400" />
+                  <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
+                </div>
+                <div className="mt-1 text-sm text-slate-400">{stat.label}</div>
               </div>
             ))}
           </div>
