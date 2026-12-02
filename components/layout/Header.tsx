@@ -85,7 +85,7 @@ export function Header() {
         <div className="flex h-16 items-center justify-between">
           {/* Logo */}
           <Link href="/" className="flex items-center gap-2">
-            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-blue-600">
+            <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-600 to-orange-500">
               <Shield className="h-5 w-5 text-white" />
             </div>
             <div>
@@ -205,7 +205,7 @@ export function Header() {
                 <div className="flex flex-col gap-6 pt-6">
                   {/* Logo in Mobile */}
                   <Link href="/" className="flex items-center gap-2" onClick={() => setMobileMenuOpen(false)}>
-                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-purple-600 to-blue-600">
+                    <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-600 to-orange-500">
                       <Shield className="h-5 w-5 text-white" />
                     </div>
                     <span className="text-lg font-bold">Leyun Tools</span>

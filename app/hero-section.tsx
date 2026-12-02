@@ -9,41 +9,44 @@ import {
   Lock,
   Clock,
 } from 'lucide-react'
-import { toolsConfig } from '@/lib/tools-config'
+import { toolsConfig, toolCategories } from '@/lib/tools-config'
 
 const stats = [
   { value: `${toolsConfig.length}`, label: 'entries in the registry', icon: Sparkles },
-  { value: '9', label: 'subject groups', icon: Lock },
+  { value: `${toolCategories.length}`, label: 'subject groups', icon: Lock },
   { value: '0', label: 'file uploads', icon: Shield },
   { value: 'Local', label: 'processing', icon: Clock },
 ]
 
 export function HeroSection() {
   return (
-    <section className="relative overflow-hidden bg-gradient-to-br from-slate-900 via-purple-900 to-slate-900 text-white">
-      {/* Static gradient blobs. The old version used animate-pulse, which kept
-          repainting behind the LCP text and cost ~300 ms on throttled mobile. */}
-      <div className="absolute inset-0 opacity-30">
-        <div className="absolute top-0 -left-4 w-72 h-72 bg-purple-500 rounded-full mix-blend-multiply filter blur-xl"></div>
-        <div className="absolute top-0 -right-4 w-72 h-72 bg-blue-500 rounded-full mix-blend-multiply filter blur-xl"></div>
-        <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl"></div>
+    <section className="relative overflow-hidden bg-gradient-to-br from-[#0a0000] via-[#470000] to-[#0a0000] text-white">
+      {/* Static gradient blobs. Kept static on purpose: an earlier animate-pulse
+          version kept repainting behind the LCP text and cost ~300 ms on
+          throttled mobile, so no animation here. No mix-blend-screen: the
+          parent opacity-50 creates a stacking context, so blending would only
+          affect blobs against each other, never the gradient underneath. */}
+      <div className="absolute inset-0 opacity-50">
+        <div className="absolute -top-20 -left-20 h-64 w-64 rounded-full bg-red-600 blur-3xl sm:h-96 sm:w-96"></div>
+        <div className="absolute -top-20 -right-20 h-64 w-64 rounded-full bg-orange-500 blur-3xl sm:h-96 sm:w-96"></div>
+        <div className="absolute -bottom-20 left-1/4 h-64 w-64 rounded-full bg-rose-500 blur-3xl sm:h-96 sm:w-96"></div>
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-[14px] sm:px-6 lg:py-[22px]">
+      <div className="relative z-10 mx-auto max-w-6xl px-4 py-[14px] sm:px-6 lg:py-[22px]">
         <div className="text-center">
           {/* Badge */}
-          <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-sm mb-3">
-            <Shield className="h-4 w-4 text-green-400" />
+          <div className="mb-3 inline-flex items-center gap-2 rounded-full border border-white/10 bg-white/10 px-4 py-2 text-sm">
+            <Shield className="h-4 w-4 text-emerald-300" />
             <span>Utilities That Stay in Your Tab — Nothing to Sign Up For</span>
           </div>
 
           {/* Main Heading - SEO Optimized */}
-          {/* Solid purple instead of bg-clip-text/transparent: Chrome does not
+          {/* Solid red instead of bg-clip-text/transparent: Chrome does not
               count transparent text as an LCP candidate, which made the much
               later subheading paragraph the LCP element. */}
           <h1 className="text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Free Tools for Files,
-            <span className="block mt-2 text-purple-300">
+            <span className="block mt-2 text-red-300">
               Right in the Browser
             </span>
           </h1>
@@ -51,34 +54,34 @@ export function HeroSection() {
           {/* Subheading. Kept short so the H1 remains the largest paint area;
               Chrome otherwise makes this paragraph the LCP element, and its
               text sits behind the hydration long tasks. */}
-          <p className="mx-auto mt-3 max-w-xl text-base text-slate-300 sm:text-lg">
+          <p className="mx-auto mt-3 max-w-xl text-base text-red-100/80 sm:text-lg">
             <strong className="text-white">Leyun Tools</strong> — choose a utility, hand it a file, take the result with you.
           </p>
 
           {/* CTA Buttons */}
           <div className="mt-5 flex flex-col sm:flex-row items-center justify-center gap-4">
-            <Link href="#tools">
-              <Button size="lg" className="gap-2 bg-white text-slate-900 hover:bg-slate-100 px-8">
+            <Button asChild size="lg" className="gap-2 bg-white px-8 text-[#470000] hover:bg-red-50">
+              <Link href="#tools">
                 Browse the catalog
                 <ArrowRight className="h-4 w-4" />
-              </Button>
-            </Link>
-            <Link href="#how-it-works">
-              <Button size="lg" variant="outline" className="gap-2 border-white/30 bg-transparent text-white hover:bg-white/10 hover:text-white px-8">
+              </Link>
+            </Button>
+            <Button asChild size="lg" variant="outline" className="gap-2 border-white/30 bg-transparent px-8 text-white hover:bg-white/10 hover:text-white">
+              <Link href="#how-it-works">
                 See how it works
-              </Button>
-            </Link>
+              </Link>
+            </Button>
           </div>
 
           {/* Stats */}
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-8">
             {stats.map((stat) => (
-              <div key={stat.label} className="flex h-[68px] flex-col justify-center rounded-2xl bg-white/5 backdrop-blur-sm p-1.5 sm:h-[88px] sm:p-3">
+              <div key={stat.label} className="flex h-[68px] flex-col justify-center rounded-2xl border border-red-400/10 bg-red-950/40 p-1.5 sm:h-[88px] sm:p-3">
                 <div className="flex items-center justify-center gap-2">
-                  <stat.icon className="h-5 w-5 shrink-0 text-purple-400" />
+                  <stat.icon className="h-5 w-5 shrink-0 text-red-400" />
                   <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
                 </div>
-                <div className="mt-1 text-sm text-slate-400">{stat.label}</div>
+                <div className="mt-1 text-xs text-red-100/80 sm:text-sm sm:text-red-200/70">{stat.label}</div>
               </div>
             ))}
           </div>
