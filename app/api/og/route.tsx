@@ -19,7 +19,7 @@ export async function GET(req: NextRequest) {
 
         // Dynamic params
         const title = searchParams.get('title') || 'Leyun Tools'
-        const description = searchParams.get('description') || 'Free online tools that not upload your files.'
+        const description = searchParams.get('description') || "Free online tools that don't upload your files."
         const category = searchParams.get('category') || 'web'
         const categoryLabel = searchParams.get('categoryLabel') || ''
         const isHome = searchParams.get('home') === 'true'
@@ -225,6 +225,9 @@ export async function GET(req: NextRequest) {
             {
                 width: 1200,
                 height: 630,
+                headers: {
+                    'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
+                },
             }
         )
     } catch (e: any) {

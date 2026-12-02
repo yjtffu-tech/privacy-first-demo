@@ -123,7 +123,8 @@ export default function LicensesPage() {
               <a href="https://github.com/yjtffu-tech/privacy-first-demo/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz" className="underline" rel="noreferrer">ffmpeg-core-0.12.10-corresponding-source.tar.gz</a>{' '}
               (SHA256: <code>72f63e18741dad88ab34f85bcc3d60d63e2db90f4ed137996c1e98e69ebe963c</code>).
               The MIT-licensed bindings <code>@ffmpeg/ffmpeg</code> and <code>@ffmpeg/util</code> are installed as
-              npm dependencies; the GPL core binary itself is fetched from the CDN rather than bundled in the build.
+              npm dependencies; the GPL core binary itself ships as a static asset under{' '}
+              <code>/ffmpeg-core/</code> and is served from this site&apos;s own origin.
             </li>
           </ul>
           <p className="mt-4 text-sm text-muted-foreground">

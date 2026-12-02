@@ -13,7 +13,7 @@ The page needs an internet connection to load. File processing itself runs local
 - [Web Tools](https://leyunke.com/tools/web): QR Code Generator, Barcode Generator.
 - [Crypto & Security](https://leyunke.com/tools/crypto): Password Generator, UUID Generator.
 - [Audio Tools](https://leyunke.com/tools/audio): Trim Audio, Equalizer, Reverse Audio, Audio Mixer, Metronome, Change Volume, Audio Joiner.
-- [Video Tools](https://leyunke.com/tools/video): Change GIF Speed, Trim Video, Merge Videos, Crop Video, Rotate Video, Flip Video, Resize Video, Loop Video, Change Video Volume, Change Video Speed, Add Audio to Video, Add Image to Video, Add Text to Video, Video Converter, Video to GIF.
+- [Video Tools](https://leyunke.com/tools/video): Change GIF Speed.
 
 ## Indexed Tools
 - [Split PDF](https://leyunke.com/tools/pdf/pdf-split): Split PDF files and extract pages.
@@ -40,20 +40,6 @@ The page needs an internet connection to load. File processing itself runs local
 - [Change Volume](https://leyunke.com/tools/audio/change-audio-volume): One slider controls the whole file.
 - [Audio Joiner](https://leyunke.com/tools/audio/audio-joiner): Queue at least two clips, put them in the order you want by dragging or using the arrow buttons, then join them end to end into one file.
 - [Change GIF Speed](https://leyunke.com/tools/video/gif-speed): Drop an animated GIF and pick a multiplier between 0.25x and 4x; the slider moves in 0.05 steps and five shortcut buttons jump to 0.5x, 1x, 1.5x, 2x, and 3x.
-- [Trim Video](https://leyunke.com/tools/video/trim-video): 截取视频片段，浏览器本地完成，不上传文件。.
-- [Merge Videos](https://leyunke.com/tools/video/merge-videos): 把多段视频按顺序拼成一条，浏览器内直接完成。.
-- [Crop Video](https://leyunke.com/tools/video/crop-video): 按像素裁剪画面区域并导出 MP4。.
-- [Rotate Video](https://leyunke.com/tools/video/rotate-video): 把拍歪的视频旋转 90°、180° 或 270°。.
-- [Flip Video](https://leyunke.com/tools/video/flip-video): 水平或垂直翻转视频画面。.
-- [Resize Video](https://leyunke.com/tools/video/resize-video): 按预设或自定义尺寸改变视频分辨率。.
-- [Loop Video](https://leyunke.com/tools/video/loop-video): 把视频重复播放指定次数并导出。.
-- [Change Video Volume](https://leyunke.com/tools/video/change-video-volume): 调整视频音量，画面保持原样。.
-- [Change Video Speed](https://leyunke.com/tools/video/change-video-speed): 调快或放慢视频，声音同步变速。.
-- [Add Audio to Video](https://leyunke.com/tools/video/add-audio-to-video): 给视频替换或加入一条音轨。.
-- [Add Image to Video](https://leyunke.com/tools/video/add-image-to-video): 把图片作为水印或标识叠加到视频上。.
-- [Add Text to Video](https://leyunke.com/tools/video/add-text-to-video): 在视频画面上添加文字说明。.
-- [Video Converter](https://leyunke.com/tools/video/video-converter): 在浏览器里把视频转换成 MP4、MOV、MKV 或 WebM。.
-- [Video to GIF](https://leyunke.com/tools/video/video-to-gif): 把视频片段导出为循环播放的 GIF。.
 
 ## Output Limitations
 - PDF compression flattens each page into an image: selectable text, bookmarks and links are not preserved. The original is offered instead when compression makes the file larger.

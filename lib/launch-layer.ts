@@ -32,6 +32,16 @@ export const A_LAYER_MIGRATED_SLUGS = [
   'change-audio-volume',
   'audio-joiner',
   'gif-speed',
+] as const
+
+/**
+ * Held out of the A layer on 2026-12-03: these video tools still carry Chinese
+ * title / meta / h1 / features / faq / howTo copy while the site declares
+ * <html lang="en">. They stay online for users but get noindex and drop out of
+ * both the sitemap and llms.txt until the English copy lands, then they move
+ * back into A_LAYER_MIGRATED_SLUGS.
+ */
+export const A_LAYER_HELD_SLUGS = [
   'trim-video',
   'merge-videos',
   'crop-video',
@@ -48,11 +58,13 @@ export const A_LAYER_MIGRATED_SLUGS = [
   'video-to-gif',
 ] as const
 
-export const A_LAYER_SLUGS: ReadonlySet<string> = new Set<string>([
-  ...A_LAYER_HOST_SLUGS,
-  ...A_LAYER_MIGRATED_SLUGS,
-])
+export const A_LAYER_HELD: ReadonlySet<string> = new Set<string>(A_LAYER_HELD_SLUGS)
+
+export const A_LAYER_SLUGS: ReadonlySet<string> = new Set<string>(
+  [...A_LAYER_HOST_SLUGS, ...A_LAYER_MIGRATED_SLUGS].filter((slug) => !A_LAYER_HELD.has(slug)),
+)
 
 export function isIndexableTool(slug: string): boolean {
+  if (A_LAYER_HELD.has(slug)) return false
   return A_LAYER_SLUGS.has(slug)
 }

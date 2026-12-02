@@ -89,13 +89,46 @@ if (expectIndexable) {
   }
   const htmlRoots = [`${distDir}/server/app`, `${distDir}/server/pages`]
   const rendered = []
+  // App Router emits one file per route under nested directories
+  // (server/app/tools/[category]/[slug].html), so a single-level readdir would
+  // only ever see the home page and miss every nested route.
+  const collectRendered = (dir) => {
+    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
+      const full = path.join(dir, entry.name)
+      if (entry.isDirectory()) collectRendered(full)
+      else if (/\.(html|body|meta|rsc|xml)$/.test(entry.name)) rendered.push(full)
+    }
+  }
   for (const rel of htmlRoots) {
     const full = path.join(root, rel)
     if (!fs.existsSync(full)) continue
-    for (const entry of fs.readdirSync(full, { withFileTypes: true })) {
-      if (entry.isFile() && /\.(html|body|meta|rsc|xml)$/.test(entry.name)) rendered.push(path.join(full, entry.name))
-    }
+    collectRendered(full)
   }
+  if (rendered.length > 0 && !rendered.some((file) => /[\\/]tools[\\/]/.test(file))) {
+    warnings.push('Guard found no nested /tools/ route in the build output; the noindex scan may be incomplete')
+  }
+  // B-layer tools stay online with noindex on purpose, so only A-layer routes
+  // are asserted indexable. The A layer is parsed out of lib/launch-layer.ts
+  // with the same regex approach as scripts/gen-llms.mjs, because this script
+  // runs on plain Node and cannot import the TypeScript module.
+  const launchLayer = fs.readFileSync(path.join(root, 'lib/launch-layer.ts'), 'utf8')
+  const readSlugArray = (name) => {
+    const block = launchLayer.match(new RegExp(`export const ${name} = \\[([\\s\\S]*?)\\] as const`))
+    if (!block) return []
+    return [...block[1].matchAll(/'([^']+)'/g)].map((match) => match[1])
+  }
+  const indexable = new Set([...readSlugArray('A_LAYER_HOST_SLUGS'), ...readSlugArray('A_LAYER_MIGRATED_SLUGS')])
+  for (const slug of readSlugArray('A_LAYER_HELD_SLUGS')) indexable.delete(slug)
+  if (indexable.size === 0) warnings.push('Guard could not read the A layer from lib/launch-layer.ts; noindex scan skipped for tool routes')
+
+  const toolSlugOf = (rel) => {
+    const parts = rel.split(/[\\/]/).filter(Boolean)
+    const at = parts.indexOf('tools')
+    if (at === -1 || parts.length < at + 3) return null
+    const last = parts[parts.length - 1].replace(/\.(html|body|meta|rsc|xml)$/, '')
+    return last && last !== 'page' ? last : (parts[parts.length - 2] ?? null)
+  }
+
   // Three pages are intentionally noindex even in production:
   //   - /alternatives and its children: unverified comparison copy.
   //   - Next.js default 404 / _not-found: search engines should not index errors.
@@ -103,6 +136,8 @@ if (expectIndexable) {
   for (const file of rendered) {
     const rel = path.relative(root, file)
     if (intentionallyHidden.test(rel)) continue
+    const slug = toolSlugOf(rel)
+    if (slug && indexable.size > 0 && !indexable.has(slug)) continue
     const text = fs.readFileSync(file, 'utf8')
     if (/noindex|TEMPORARY/i.test(text)) failures.push(`Rendered output contains noindex: ${rel}`)
   }

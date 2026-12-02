@@ -118,7 +118,7 @@ export default function PrivacyPolicyPage() {
 
             <h2>10. Open Source Licenses</h2>
             <p>
-              This site is built on open source software. The packages included in this build, their versions and their license texts are published at <a href="/licenses">/licenses</a>. The GPL-2.0-or-later FFmpeg WebAssembly core used by video tools is loaded from a CDN at runtime; its attribution and source offer are recorded there.
+              This site is built on open source software. The packages included in this build, their versions and their license texts are published at <a href="/licenses">/licenses</a>. The GPL-2.0-or-later FFmpeg WebAssembly core used by video tools is served from this site&apos;s own origin at <code>/ffmpeg-core/</code>, not from a third-party CDN; its attribution and source offer are recorded there.
             </p>
 
             <h2>11. Changes to This Policy</h2>
