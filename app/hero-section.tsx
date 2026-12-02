@@ -29,7 +29,7 @@ export function HeroSection() {
         <div className="absolute -bottom-8 left-20 w-72 h-72 bg-pink-500 rounded-full mix-blend-multiply filter blur-xl"></div>
       </div>
 
-      <div className="relative mx-auto max-w-6xl px-4 py-6 sm:px-6 lg:py-8">
+      <div className="relative mx-auto max-w-6xl px-4 py-[14px] sm:px-6 lg:py-[22px]">
         <div className="text-center">
           {/* Badge */}
           <div className="inline-flex items-center gap-2 rounded-full bg-white/10 px-4 py-2 text-sm backdrop-blur-sm mb-3">
@@ -73,7 +73,7 @@ export function HeroSection() {
           {/* Stats */}
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-8">
             {stats.map((stat) => (
-              <div key={stat.label} className="flex h-[120px] flex-col justify-center rounded-2xl bg-white/5 backdrop-blur-sm p-4 sm:p-6">
+              <div key={stat.label} className="flex h-[68px] flex-col justify-center rounded-2xl bg-white/5 backdrop-blur-sm p-1.5 sm:h-[88px] sm:p-3">
                 <div className="flex items-center justify-center gap-2">
                   <stat.icon className="h-5 w-5 shrink-0 text-purple-400" />
                   <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
