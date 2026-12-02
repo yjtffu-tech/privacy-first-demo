@@ -1,6 +1,8 @@
 'use client';
 
+import type { ReactNode } from 'react';
 import { ToolShell } from '@/components/tools/ToolShell';
+import { ToolSeoSections, type HowToStep } from '@/components/tools/ToolSeoSections';
 import { RelatedTools } from '@/components/tools/RelatedTools';
 import { AudioOutputNote } from '@/components/tools/audio-output-note';
 
@@ -157,6 +159,7 @@ interface ToolPageClientProps {
   features?: string[];
   useCases?: string[];
   faq?: { question: string; answer: string }[];
+  howTo?: HowToStep[];
   category: string;
   categoryLabel: string;
 }
@@ -170,9 +173,28 @@ export function ToolPageClient({
   features,
   useCases,
   faq,
+  howTo,
   category,
   categoryLabel,
 }: ToolPageClientProps) {
+
+  // Migrated tools own their page body; append the shared SEO sections once.
+  const withSeo = (node: ReactNode) => (
+    <>
+      {node}
+      {howTo && howTo.length > 0 && (
+        <div className="mx-auto max-w-5xl px-4 sm:px-6 w-full">
+          <ToolSeoSections
+            title={title}
+            features={features ?? []}
+            useCases={useCases ?? []}
+            faq={faq ?? []}
+            steps={howTo}
+          />
+        </div>
+      )}
+    </>
+  );
 
   // Render logic for special tools (+ internal linking)
   const renderSpecialTool = () => {
@@ -293,69 +315,69 @@ export function ToolPageClient({
 
       // ── Migrated A-layer tools ──
       case 'compress-image-size':
-        return <CompressImageSizeClient />;
+        return withSeo(<CompressImageSizeClient />);
       case 'image-cropper':
-        return <ImageCropperClient />;
+        return withSeo(<ImageCropperClient />);
       case 'exif-remover':
-        return <ExifRemoverClient />;
+        return withSeo(<ExifRemoverClient />);
       case 'qr-code':
-        return <QrCodeClient />;
+        return withSeo(<QrCodeClient />);
       case 'barcode-generator':
-        return <BarcodeGeneratorClient />;
+        return withSeo(<BarcodeGeneratorClient />);
       case 'password-generator':
-        return <PasswordGeneratorClient />;
+        return withSeo(<PasswordGeneratorClient />);
       case 'uuid-generator':
-        return <UuidGeneratorClient />;
+        return withSeo(<UuidGeneratorClient />);
       case 'protect-pdf':
-        return <ProtectPdfClient />;
+        return withSeo(<ProtectPdfClient />);
       case 'extract-pdf-images':
-        return <ExtractPdfImagesClient />;
+        return withSeo(<ExtractPdfImagesClient />);
       case 'trim-audio':
-        return <TrimAudioClient />;
+        return withSeo(<TrimAudioClient />);
       case 'audio-equalizer':
-        return <AudioEqualizerClient />;
+        return withSeo(<AudioEqualizerClient />);
       case 'reverse-audio':
-        return <ReverseAudioClient />;
+        return withSeo(<ReverseAudioClient />);
       case 'audio-mixer':
-        return <AudioMixerClient />;
+        return withSeo(<AudioMixerClient />);
       case 'metronome':
-        return <MetronomeClient />;
+        return withSeo(<MetronomeClient />);
       case 'change-audio-volume':
-        return <ChangeAudioVolumeClient />;
+        return withSeo(<ChangeAudioVolumeClient />);
       case 'audio-joiner':
-        return <AudioJoinerClient />;
+        return withSeo(<AudioJoinerClient />);
       case 'gif-speed':
-        return <GifSpeedClient />;
+        return withSeo(<GifSpeedClient />);
 
       // ── Migrated FFmpeg video tools ──
       case 'trim-video':
-        return <TrimVideoClient />;
+        return withSeo(<TrimVideoClient />);
       case 'merge-videos':
-        return <MergeVideosClient />;
+        return withSeo(<MergeVideosClient />);
       case 'crop-video':
-        return <CropVideoClient />;
+        return withSeo(<CropVideoClient />);
       case 'rotate-video':
-        return <RotateVideoClient />;
+        return withSeo(<RotateVideoClient />);
       case 'flip-video':
-        return <FlipVideoClient />;
+        return withSeo(<FlipVideoClient />);
       case 'resize-video':
-        return <ResizeVideoClient />;
+        return withSeo(<ResizeVideoClient />);
       case 'loop-video':
-        return <LoopVideoClient />;
+        return withSeo(<LoopVideoClient />);
       case 'change-video-volume':
-        return <ChangeVideoVolumeClient />;
+        return withSeo(<ChangeVideoVolumeClient />);
       case 'change-video-speed':
-        return <ChangeVideoSpeedClient />;
+        return withSeo(<ChangeVideoSpeedClient />);
       case 'add-audio-to-video':
-        return <AddAudioToVideoClient />;
+        return withSeo(<AddAudioToVideoClient />);
       case 'add-image-to-video':
-        return <AddImageToVideoClient />;
+        return withSeo(<AddImageToVideoClient />);
       case 'add-text-to-video':
-        return <AddTextToVideoClient />;
+        return withSeo(<AddTextToVideoClient />);
       case 'video-converter':
-        return <VideoConverterClient />;
+        return withSeo(<VideoConverterClient />);
       case 'video-to-gif':
-        return <VideoToGifClient />;
+        return withSeo(<VideoToGifClient />);
       default:
         return null;
     }

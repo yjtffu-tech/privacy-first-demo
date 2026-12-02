@@ -148,33 +148,36 @@ function generateBreadcrumbSchema(tool: NonNullable<ReturnType<typeof getToolByS
 
 // Generate HowTo structured data for converter / action tools
 function generateHowToSchema(tool: NonNullable<ReturnType<typeof getToolBySlug>>) {
+  // Tools with authored instructions use the exact wording shown on the page;
+  // others keep the generic three-step fallback rather than showing nothing.
+  const steps = tool.seo.howTo ?? [
+    {
+      title: 'Select or input your file',
+      body: tool.acceptedFormats.length > 0
+        ? `Choose your ${tool.acceptedFormats.join(', ')} file to load directly into the browser.`
+        : 'Paste or enter your input into the tool interface.',
+    },
+    {
+      title: 'Adjust preferences',
+      body: 'Configure your desired conversion, format, or compression settings.',
+    },
+    {
+      title: 'Download your result',
+      body: 'Processing completes in your browser via Web Workers. Download your file instantly with complete data privacy.',
+    },
+  ];
+
   return {
     '@context': 'https://schema.org',
     '@type': 'HowTo',
     name: `How to use ${tool.name}`,
     description: `Step-by-step instructions for ${tool.name.toLowerCase()} securely on your device with no server upload.`,
-    step: [
-      {
-        '@type': 'HowToStep',
-        position: 1,
-        name: 'Select or input your file',
-        text: tool.acceptedFormats.length > 0
-          ? `Choose your ${tool.acceptedFormats.join(', ')} file to load directly into the browser.`
-          : `Paste or enter your input into the tool interface.`,
-      },
-      {
-        '@type': 'HowToStep',
-        position: 2,
-        name: 'Adjust preferences',
-        text: 'Configure your desired conversion, format, or compression settings.',
-      },
-      {
-        '@type': 'HowToStep',
-        position: 3,
-        name: 'Download your result',
-        text: 'Processing completes in your browser via Web Workers. Download your file instantly with complete data privacy.',
-      },
-    ],
+    step: steps.map((step, index) => ({
+      '@type': 'HowToStep',
+      position: index + 1,
+      name: step.title,
+      text: step.body,
+    })),
   };
 }
 
@@ -226,6 +229,7 @@ export default async function ToolPage(props: PageProps) {
         features={tool.seo.features}
         useCases={tool.seo.useCases}
         faq={tool.seo.faq}
+        howTo={tool.seo.howTo}
         category={tool.category}
         categoryLabel={tool.categoryLabel}
       />

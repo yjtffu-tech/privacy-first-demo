@@ -25,6 +25,8 @@ export interface Tool {
     features: string[];
     useCases: string[];
     faq: { question: string; answer: string }[];
+    /** Optional browser-specific instructions; keeps visible steps and JSON-LD in sync. */
+    howTo?: { title: string; body: string }[];
   };
 }
 
@@ -4138,6 +4140,28 @@ export const toolsConfig: Tool[] = [
         { question: "What does the saved percentage actually compare?", answer: "It compares the source file's reported size with the byte count derived from the generated data URL, then rounds the difference. A negative gap is displayed with a plus sign." },
         { question: "Does the photo leave my device?", answer: "The source contains no upload request; the picture lives in an object URL and a canvas data URL. This is a source-code finding rather than a network capture." },
       ],
+      howTo: [
+        {
+          title: "Add your image",
+          body: "Drop a PNG, JPG, or WebP onto the drop zone. The file is decoded in the tab and the width field is filled with the picture's native size, so the first render never enlarges it.",
+        },
+        {
+          title: "Set the target quality",
+          body: "Move Target quality from its 70 starting point. The slider travels from 10 to 100 in single-point steps; re-encoding starts about 120 ms after you stop moving it.",
+        },
+        {
+          title: "Cap the width if needed",
+          body: "Edit Max width scaling (pixels), which accepts 16 to 10000. Height follows the same ratio, and a value above the source width clamps back to the original.",
+        },
+        {
+          title: "Compare the result",
+          body: "Read the original size, compressed size, and saved percentage, then compare the two previews. The right-hand panel is always JPEG, so check small text before downloading.",
+        },
+        {
+          title: "Download the JPEG",
+          body: "Click Download compressed image to save the file with the source file's name plus a -compressed suffix. Use New image to clear the previews and start again.",
+        },
+      ],
     },
   },
   {
@@ -4176,6 +4200,13 @@ export const toolsConfig: Tool[] = [
         { question: "Can I enter exact coordinates?", answer: "Yes. All four fields accept integers and are clamped so the box stays inside the picture." },
         { question: "Is the image uploaded?", answer: "No upload code appears in the component; decoding and export rely on object URLs and canvas blobs. This conclusion comes from the source, not from a network trace." },
       ],
+      howTo: [
+        { title: "Add a picture", body: "The drop zone accepts image files and names PNG, JPEG, and WebP as examples." },
+        { title: "Choose an aspect ratio", body: "Leave Aspect ratio on Free for any shape, or pick 1:1, 4:3, 16:9, or 3:2." },
+        { title: "Draw the crop box", body: "Drag on the overlay to select a region in source pixels. Drags under three pixels are ignored, so a stray click will not strand an empty frame." },
+        { title: "Refine by numbers", body: "Edit X, Y, Width, and Height, or press Select whole image to restore the full frame." },
+        { title: "Export the crop", body: "Crop & download PNG keeps the chosen pixels lossless. Download as JPEG flattens onto white and encodes at 0.92 quality. Both add -cropped to the source filename." },
+      ],
     },
   },
   {
@@ -4211,6 +4242,13 @@ export const toolsConfig: Tool[] = [
         { question: "Will my photo look different?", answer: "PNG output is lossless. With JPEG output the pixels are compressed again, so the bytes are not identical to the original; on the test image the average channel difference was 2.1 out of 255 at the default 92% quality. Lowering the slider increases that difference while shrinking the file." },
         { question: "Why is the JPEG smaller than the original?", answer: "Size depends on the quality setting and on how the source was encoded. The test JPEG fell from 5.60 MiB to 4.37 MiB at the default setting, a 21.9% reduction; your own result will vary with the source." },
         { question: "Is the picture uploaded anywhere?", answer: "No. Decoding, drawing and encoding all happen in the tab, and the download is written straight to your device." },
+      ],
+      howTo: [
+        { title: "Add a photo", body: "Drop an image onto the zone. The tool reports a decode error if the browser cannot open the file." },
+        { title: "Pick an output format", body: "Same as input keeps a JPEG as JPEG and writes other types as PNG. Choose PNG for lossless output or JPEG for a smaller photo-style file." },
+        { title: "Set JPEG quality", body: "When writing JPEG, the quality slider moves in 2% steps from 50% to 100% and starts at 92%. It is hidden when PNG is selected." },
+        { title: "Check the sizes", body: "The panel reports the source and result sizes so you can see how much the clean file changed." },
+        { title: "Download the clean file", body: "The button saves the original name plus -clean with a .jpg or .png extension, with the tag block left behind." },
       ],
     },
   },
@@ -4249,6 +4287,13 @@ export const toolsConfig: Tool[] = [
         { question: "Why does a code fail to scan?", answer: "Most failures come from weak contrast or too much data at too small a width. Set a dark foreground on a light background, raise the width slider, and if the pattern looks crowded, choose a lower correction level." },
         { question: "Does anything get sent to a server?", answer: "No. The rendering library runs in the tab and both downloads are assembled locally. The PNG data URL is decoded with atob rather than fetched, which also keeps the page within its connect-src policy." },
       ],
+      howTo: [
+        { title: "Enter the content", body: "Paste a URL or type text into the Content field. The preview clears when the box is empty and redraws on every keystroke." },
+        { title: "Set the width", body: "The width slider runs from 128 to 1024 px in steps of 32 and starts at 320. A two-module quiet zone is added around the pattern." },
+        { title: "Choose correction and colours", body: "L, M, Q, and H recover about 7%, 15%, 25%, and 30% of damaged modules. Set foreground and background swatches far apart in brightness so scanners can read the code." },
+        { title: "Review the preview", body: "The generated QR code is shown beside the controls and updates with every setting." },
+        { title: "Export PNG or SVG", body: "PNG suits screens and documents. SVG stores the pattern as vector shapes and stays sharp when enlarged for print." },
+      ],
     },
   },
   {
@@ -4275,6 +4320,13 @@ export const toolsConfig: Tool[] = [
         { question: 'Which barcode formats are supported?', answer: 'Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, Pharmacode, and Codabar. Each format has its own rules for the characters and length it accepts, shown as a hint below the data field.' },
         { question: 'Why does it say my value is invalid?', answer: 'Strict retail formats like EAN and UPC require an exact number of digits and a valid check digit. If your input doesn\'t match, the tool tells you what\'s expected rather than drawing a barcode that scanners would reject.' },
         { question: 'Should I download PNG or SVG?', answer: 'Use PNG for quick placement in documents and screens. Choose SVG when you need to scale the barcode for large-format printing, because vector output stays perfectly sharp at any size — which matters for reliable scanning.' }
+      ],
+      howTo: [
+        { title: "Pick a format", body: "Choose from Code 128, Code 39, EAN-13, EAN-8, UPC-A, ITF-14, MSI, Pharmacode, and Codabar in the Format field." },
+        { title: "Enter the value", body: "Type into Data. Strict formats such as EAN and UPC show the required digit count and check-digit rule below the field." },
+        { title: "Set the appearance", body: "Use Show text below bars, Bar width from 1 to 6 px, and Height from 40 to 200 px in steps of 10." },
+        { title: "Review the preview", body: "Invalid input is explained under the canvas instead of drawing a barcode that scanners would reject." },
+        { title: "Download PNG or SVG", body: "PNG suits documents and screens. SVG stays sharp for large-format printing." },
       ],
     },
   },
@@ -4303,6 +4355,13 @@ export const toolsConfig: Tool[] = [
         { question: 'What does the strength meter mean?', answer: 'It estimates entropy in bits, calculated from the password length and the size of the character pool you selected. More bits means more possible combinations and a longer time to brute-force. Roughly, under 40 bits is weak, 64+ is strong, and 100+ is very strong.' },
         { question: 'Should I turn on the exclude-ambiguous option?', answer: 'Only if a person will type or read the password. It removes 0, O, 1, l, and I to prevent mix-ups. It slightly shrinks the character pool, so leave it off for passwords you only ever copy and paste.' }
       ],
+      howTo: [
+        { title: "Set the length", body: "The Length slider runs from 4 to 64 characters and starts at 16." },
+        { title: "Pick character types", body: "Toggle Uppercase, Lowercase, Numbers, and Symbols. At least one type must stay on." },
+        { title: "Exclude ambiguous characters", body: "Turn on Exclude ambiguous (0 O 1 l I) for passwords a person must read or type. Leave it off for strings you only copy and paste." },
+        { title: "Choose the batch size", body: "How many runs from 1 to 50. The strength meter shows the estimated entropy in bits for the selected rules." },
+        { title: "Copy or regenerate", body: "Copy takes a single result and Copy all takes the batch. Regenerate draws a fresh set with the browser cryptographic random number generator." },
+      ],
     },
   },
   {
@@ -4329,6 +4388,13 @@ export const toolsConfig: Tool[] = [
         { question: 'What version of UUID does this create?', answer: 'Version 4 — random UUIDs. They are produced with crypto.randomUUID (with a secure crypto.getRandomValues fallback), so the version and variant bits follow RFC 4122 exactly.' },
         { question: 'How likely are two UUIDs to collide?', answer: 'Practically impossible. A v4 UUID has 122 random bits, so you would need to generate billions of them before a collision became even remotely likely. They are safe to use as unique keys.' },
         { question: 'Can I get them without hyphens or in uppercase?', answer: 'Yes. Turn off Include hyphens for a compact 32-character string, and turn on Uppercase to capitalise the hex digits. The changes apply to the whole list immediately.' }
+      ],
+      howTo: [
+        { title: "Choose the count", body: "The How many slider runs from 1 to 100, with one version-4 UUID per row." },
+        { title: "Set the format", body: "Uppercase capitalises the hex digits. Include hyphens keeps the dashes; turning it off gives a compact 32-character string." },
+        { title: "Review the list", body: "Every UUID is produced in the browser with a cryptographically secure random source." },
+        { title: "Copy the result", body: "Copy all takes the whole list. The icon on a row copies just that UUID." },
+        { title: "Download or regenerate", body: "The .txt button saves the list as uuids.txt. Regenerate replaces it with a new set." },
       ],
     },
   },
@@ -4366,6 +4432,13 @@ export const toolsConfig: Tool[] = [
         { question: "Does the password limit what a reader can do?", answer: "It is set as both passwords, so it is required to open the document. Printing at high resolution, copying text, annotations and form filling remain permitted, while editing the content and assembling the document into another file are switched off." },
         { question: "How strong is the encryption really?", answer: "The saved file uses AES-256. On the test PDF the encryption dictionary read /V 5 /R 6, and the header is pinned to 1.7ext3 so older documents do not silently fall back to RC4 or AES-128." },
         { question: "Is the file uploaded?", answer: "No. The PDF is read into the tab and the library is loaded on demand; the finished file is downloaded straight back to your device." },
+      ],
+      howTo: [
+        { title: "Add an unlocked PDF", body: "Drop the file. A document that already has a password is detected and you are asked to remove that password first." },
+        { title: "Type a password", body: "The password must be at least eight characters. A four-segment meter labels it Too short, Weak, Fair, or Strong as you type." },
+        { title: "Confirm the password", body: "Re-enter it in the confirmation field. Protection becomes available only when both fields match and the minimum length is met." },
+        { title: "Protect the document", body: "The tool writes AES-256 encryption and sets your password as both the user and owner password." },
+        { title: "Download and test", body: "The new file is saved as <original>-protected.pdf. Open it in your reader before sharing and store the password somewhere safe; there is no recovery path." },
       ],
     },
   },
@@ -4405,6 +4478,13 @@ export const toolsConfig: Tool[] = [
         { question: "What if the PDF is locked?", answer: "The tool reports that the file is password protected and asks you to remove its password before continuing. It does not attempt to guess or bypass a password." },
         { question: "Is the PDF uploaded?", answer: "No. pdfjs renders the pages in the tab and JSZip assembles the archive there too; the finished files are downloaded directly." },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop the file. The page count is read before drawing begins, and password-protected files are rejected with a prompt to remove the password." },
+        { title: "Watch the pages render", body: "Each page is drawn at 2x scale onto a canvas and saved as a lossless PNG. A badge counts through the pages and thumbnails appear as each finishes." },
+        { title: "Download one page", body: "The download icon under a thumbnail saves that page as <name>-page-N.png." },
+        { title: "Or download the ZIP", body: "Download all as ZIP collects every page PNG into <name>-images.zip, built locally in the tab." },
+        { title: "Use the images", body: "The PNGs are roughly twice page size and sharp enough to paste into slides, documents, or a gallery." },
+      ],
     },
   },
   {
@@ -4441,6 +4521,13 @@ export const toolsConfig: Tool[] = [
         { question: "What format comes out?", answer: "The result is always a WAV file containing 16-bit PCM samples. Input compression is not preserved; decoding happens first and the selected sample frames are written into a fresh WAV container." },
         { question: "Does the sample rate change?", answer: "No. The new buffer is built with the source buffer's rate and channel count." },
         { question: "Is the file sent anywhere?", answer: "No. Decoding, slicing, and WAV writing all run in the tab through the Web Audio API, and the download is a blob created on the device." },
+      ],
+      howTo: [
+        { title: "Choose a file", body: "The drop hint names MP3, WAV, M4A, and OGG as the formats to try." },
+        { title: "Listen to the original", body: "The preview panel shows the filename, its duration, and native playback controls." },
+        { title: "Mark the keep range", body: "Drag Start and End in 0.01-second steps. The tool clamps them against each other so End always stays at least 0.01 seconds after Start." },
+        { title: "Check the length", body: "The readout under the sliders follows your selection. The download button disables itself when the range collapses to zero." },
+        { title: "Download the clip", body: "The result is a 16-bit PCM WAV at the source sample rate and channel count, named <original>-trimmed.wav." },
       ],
     },
   },
@@ -4479,6 +4566,13 @@ export const toolsConfig: Tool[] = [
         { question: "Will the exported file be shorter?", answer: "No. The offline render uses the source buffer's length and sample rate, so the duration does not change." },
         { question: "Does the EQ need a server?", answer: "No. The biquad chain is built and rendered in the browser, and only the resulting WAV is downloaded locally." },
       ],
+      howTo: [
+        { title: "Load an audio file", body: "The drop hint names MP3, WAV, M4A, and OGG. The panel shows the file duration and a playback control." },
+        { title: "Adjust the bands", body: "Five sliders run from -12 dB to +12 dB in 1 dB steps and start at zero: Sub 60 Hz, Bass 230 Hz, Low mid 910 Hz, Presence 3.6 kHz, and Air 14 kHz." },
+        { title: "Shape the tone", body: "Positive values boost and negative values cut. Each band is a peaking biquad filter with Q fixed at one." },
+        { title: "Flatten if needed", body: "Reset to flat returns all five bands to zero and greys out once the curve is already flat." },
+        { title: "Export the result", body: "Apply EQ & download writes a 16-bit PCM WAV named <original>-eq.wav, keeping the source sample rate and length." },
+      ],
     },
   },
   {
@@ -4514,6 +4608,13 @@ export const toolsConfig: Tool[] = [
         { question: "Can I keep the original MP3 format?", answer: "No. Decoding produces an AudioBuffer and the download is encoded as 16-bit PCM WAV, whatever the input container was." },
         { question: "Will it reverse all the files I drop?", answer: "Only the first file is read. The drop handler takes files[0] and ignores the rest." },
         { question: "Is anything uploaded?", answer: "No. Both the reversal loop and WAV encoding operate on buffers in the tab." },
+      ],
+      howTo: [
+        { title: "Pick one file", body: "The drop zone accepts audio; the hint lists MP3, WAV, M4A, and OGG. Only the first audio file in a drop is used." },
+        { title: "Hear the source", body: "The Original panel shows the filename, duration, and standard playback controls." },
+        { title: "Reverse the clip", body: "The button reads the decoded samples from the last frame to the first and writes them into a fresh buffer of identical shape." },
+        { title: "Check the result", body: "A Reversed (WAV) panel appears with its own player, so you can hear the flip before downloading." },
+        { title: "Download the WAV", body: "The export is 16-bit PCM with -reversed.wav appended. Channel count and running time are unchanged." },
       ],
     },
   },
@@ -4551,6 +4652,13 @@ export const toolsConfig: Tool[] = [
         { question: "How long is the result?", answer: "As long as the track that finishes last, which is its offset plus its duration." },
         { question: "Does the mix leave the device?", answer: "No. The offline graph, preview, and WAV encoding all run in the tab; the files stay local." },
       ],
+      howTo: [
+        { title: "Drop two or more files", body: "The hint suggests layering; MP3, WAV, M4A, AAC, OGG, OGA, FLAC, and WebM are recognised alongside the audio MIME check." },
+        { title: "Set each track", body: "Under each filename choose Volume (0 to 1.5 in 0.01 steps), a start offset in seconds, and a mute button." },
+        { title: "Preview the blend", body: "Preview mix renders and plays the result. The button becomes Stop while the mix is sounding." },
+        { title: "Check the length", body: "The header keeps a running track count and the mixed duration, which is the furthest end point of any track." },
+        { title: "Download mix.wav", body: "The same rendered buffer is saved as a 16-bit PCM WAV, capped at two channels." },
+      ],
     },
   },
   {
@@ -4577,6 +4685,13 @@ export const toolsConfig: Tool[] = [
         { question: 'Why do I have to click Start before I hear anything?', answer: 'Browsers block audio until you interact with the page. The metronome creates its audio engine the moment you press Start, which is why the first click follows your action.' },
         { question: 'How accurate is the timing?', answer: 'Ticks are scheduled ahead of time against the Web Audio clock rather than a plain timer, so the beat stays precise and doesn\'t drift even if the browser is briefly busy.' },
         { question: 'Can I use unusual time signatures?', answer: 'Yes. You can set 2 to 8 beats per bar, so meters like 3/4, 5/4, 6/8, and 7/8 are all easy to practise with a clear accent on beat one.' }
+      ],
+      howTo: [
+        { title: "Press Start", body: "Browsers block audio until you interact with the page, so the audio engine is created when you press Start." },
+        { title: "Set the tempo", body: "Use the tempo control or the Increase tempo and Decrease tempo buttons to choose 30 to 300 BPM." },
+        { title: "Choose a time signature", body: "Set 2 to 8 beats per bar in Settings; meters such as 3/4, 5/4, 6/8, and 7/8 are supported." },
+        { title: "Accent the downbeat", body: "Turn on the accent option so beat one is emphasised, and follow the visual beat indicator." },
+        { title: "Use Tap tempo", body: "Tap along to find a song’s tempo. Press Stop to end the run." },
       ],
     },
   },
@@ -4614,6 +4729,13 @@ export const toolsConfig: Tool[] = [
         { question: "Will the speed or length change?", answer: "No. The offline render uses the original buffer's frame count and rate; only the amplitude is altered." },
         { question: "Where does the processed audio go?", answer: "To a local blob download. Gain application and WAV encoding both run in the browser." },
       ],
+      howTo: [
+        { title: "Load one audio file", body: "The drop hint names MP3, WAV, M4A, and OGG. The header shows the filename, byte size, and decoded duration." },
+        { title: "Pick a level", body: "The slider runs from 0% to 400% in 5% steps and starts at 100%, the untouched level. Above 100% the audio is amplified and may clip." },
+        { title: "Listen to the source", body: "A player above the slider plays the original before you commit to a gain." },
+        { title: "Apply the gain", body: "The chosen percentage becomes the gain of one node in an offline audio graph. Length, sample rate, and channel count stay unchanged." },
+        { title: "Download the WAV", body: "The result is a 16-bit PCM file with -volume.wav appended to the source base name." },
+      ],
     },
   },
   {
@@ -4649,6 +4771,13 @@ export const toolsConfig: Tool[] = [
         { question: "Does the tool insert silence between clips?", answer: "No. Each decoded buffer is appended immediately after the previous one, at the next sample frame. There is no gap or fade." },
         { question: "What if the files have different sample rates?", answer: "The output uses the first file's rate. The page warns that other rates may end up playing at the wrong speed and suggests converting everything to one rate first." },
         { question: "Is the combined file kept on a server?", answer: "No. Decoding, buffer copying, and WAV writing all happen in the browser, and the download is a local blob." },
+      ],
+      howTo: [
+        { title: "Add two or more clips", body: "The drop zone accepts multiple audio files, including MP3, WAV, M4A, AAC, OGG, OGA, FLAC, and WebM by extension." },
+        { title: "Choose the order", body: "Drag a row or use the up and down arrows. The first clip sets the output sample rate." },
+        { title: "Check the sample rates", body: "Mixed rates may play back at the wrong speed, so convert clips to a shared rate first, as the on-page note advises." },
+        { title: "Join the clips", body: "The button stays disabled until at least two clips are present. Samples are copied in sequence with no crossfade or gap." },
+        { title: "Download the WAV", body: "The result is a 16-bit PCM file named joined.wav, using the widest channel count among the inputs." },
       ],
     },
   },
@@ -4686,6 +4815,13 @@ export const toolsConfig: Tool[] = [
         { question: "Are frames dropped?", answer: "No. Every decoded frame is re-encoded after quantisation to 256 colours. The change is in the delays, not the frame count." },
         { question: "What about GIFs with overlapping or partial frames?", answer: "The decoder composites each patch onto a full-size canvas using the frame's offset and disposal rule, so partial updates keep the correct appearance." },
         { question: "Does the GIF leave my device?", answer: "No. Signature checking, decoding, quantisation, and encoding all run in the tab, and the download is a local blob." },
+      ],
+      howTo: [
+        { title: "Choose an animated GIF", body: "Files without a GIF87a or GIF89a signature are rejected." },
+        { title: "Inspect the source", body: "Size, pixel dimensions, frame count, and total playing time appear in the Original panel." },
+        { title: "Set playback speed", body: "Drag the slider from 0.25x to 4x in 0.05 steps, or tap 0.5x, 1x, 1.5x, 2x, or 3x. The new duration updates immediately." },
+        { title: "Watch for the minimum-delay note", body: "Frame delays are divided by the chosen speed with a 20 ms floor; the page warns when that floor is hit." },
+        { title: "Render and download", body: "The result panel compares file sizes. The finished GIF is named after the source with a speed tag appended." },
       ],
     },
   },
@@ -4726,6 +4862,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超过会在选择文件时直接提示。" },
         { question: "精确模式为什么要等更久？", answer: "重新编码画面和声音需要更多计算，时长越长等待越明显。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "打开页面后先选文件，时间轴会给出可拖动的首尾标记。" },
+        { title: "设置截取区间", body: "拖动标记或直接输入起止时间；默认选中最短可用区间，避免生成空文件。" },
+        { title: "选择处理模式", body: "快速模式直接复制码流，切点对齐附近关键帧；精确模式重新编码为 H.264 视频与 AAC 音频，按帧对齐。" },
+        { title: "预览片段", body: "引擎按需下载到浏览器，之后所有剪辑在本机完成。处理后在页面检查结果。" },
+        { title: "下载 MP4", body: "下载截取后的片段，全过程不发送文件内容。" },
+      ],
     },
   },
   {
@@ -4764,6 +4907,13 @@ export const toolsConfig: Tool[] = [
         { question: "输出是什么格式？", answer: "输出为 MP4 容器，内部的视频和音频保持源片段原样。" },
         { question: "文件大小有限制吗？", answer: "每个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会。合并发生在浏览器内，页面不发送文件内容。" },
+      ],
+      howTo: [
+        { title: "添加两段或更多视频", body: "一次拖入多个文件，也可以继续追加。" },
+        { title: "调整播放顺序", body: "拖动片段排序，或用上下箭头调整；排在最上面的片段最先播放。" },
+        { title: "统一素材参数", body: "所有片段需要一致的编码、分辨率和帧率；参数不同的素材先转成统一格式。" },
+        { title: "预览合并结果", body: "工具采用码流复制拼接，不重新编码，画质不受额外损失。" },
+        { title: "下载 MP4", body: "下载合并后的单个 MP4 文件。" },
       ],
     },
   },
@@ -4804,6 +4954,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，裁剪在本机浏览器完成。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要重新取景的视频。" },
+        { title: "填写裁剪区域", body: "宽、高、左偏移和上偏移都以像素填写，默认值对应原画面尺寸。" },
+        { title: "确认偶数尺寸", body: "宽高会自动向下取偶数，这是 H.264 编码的要求。" },
+        { title: "预览裁剪结果", body: "画面重新编码为 H.264，音频保持原样复制。" },
+        { title: "下载 MP4", body: "下载裁剪后的视频文件。" },
+      ],
     },
   },
   {
@@ -4842,6 +4999,13 @@ export const toolsConfig: Tool[] = [
         { question: "输出格式是什么？", answer: "输出为 H.264 编码的 MP4。" },
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会。旋转在本机浏览器完成。" },
+      ],
+      howTo: [
+        { title: "选择视频", body: "拖入方向需要修正的视频。" },
+        { title: "选择旋转角度", body: "可选 90°、180° 或 270° 顺时针旋转。" },
+        { title: "等待引擎就绪", body: "处理引擎首次使用时会下载到浏览器并缓存，后续处理不需要重复下载。" },
+        { title: "预览结果", body: "画面重新编码为 H.264 MP4，音频流直接复制。" },
+        { title: "下载 MP4", body: "下载旋转后的视频文件。" },
       ],
     },
   },
@@ -4882,6 +5046,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，全部在本机浏览器完成。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要镜像翻转的视频。" },
+        { title: "选择翻转方向", body: "可选水平翻转或垂直翻转。" },
+        { title: "预览效果", body: "画面重新编码为 H.264 MP4，音频流保持原样。" },
+        { title: "确认方向", body: "检查自拍镜像还原或文字方向修正是否符合需要。" },
+        { title: "下载 MP4", body: "下载翻转后的视频文件。" },
+      ],
     },
   },
   {
@@ -4920,6 +5091,13 @@ export const toolsConfig: Tool[] = [
         { question: "音频会被重新编码吗？", answer: "不会，音频流直接复制。" },
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，缩放在本机浏览器完成。" },
+      ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要调整分辨率的视频。" },
+        { title: "选择目标尺寸", body: "可用预设快速选择常见规格，也可以直接填写宽高像素。" },
+        { title: "确认偶数尺寸", body: "宽高会自动取偶数以适配 H.264 编码。" },
+        { title: "预览结果", body: "画面按目标尺寸缩放并重新编码，音频直接复制。" },
+        { title: "下载 MP4", body: "下载新尺寸的视频文件。" },
       ],
     },
   },
@@ -4960,6 +5138,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，循环处理在本机浏览器完成。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要重复播放的视频。" },
+        { title: "填写播放次数", body: "输入总播放次数，默认两次。" },
+        { title: "预览循环效果", body: "导出使用码流复制，不重新编码，速度较快。H.264 编码的 MP4 最适合无损循环。" },
+        { title: "确认时长", body: "检查重复后的总时长是否符合需要。" },
+        { title: "下载 MP4", body: "下载重复播放后的单个文件。" },
+      ],
     },
   },
   {
@@ -4998,6 +5183,13 @@ export const toolsConfig: Tool[] = [
         { question: "支持哪些输入？", answer: "实测 MP4、MOV、WebM 可加载，输出为 MP4。" },
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，处理在本机浏览器完成。" },
+      ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要调整音量的视频。" },
+        { title: "设置音量百分比", body: "输入目标百分比，默认 150%。" },
+        { title: "处理音频", body: "对音频应用增益后写回 MP4，视频流直接复制，画面不重新编码。" },
+        { title: "试听结果", body: "处理后在页面预览，确认音量合适。" },
+        { title: "下载 MP4", body: "下载音量调整后的视频文件。" },
       ],
     },
   },
@@ -5038,6 +5230,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，变速在本机浏览器完成。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要变速的视频文件。" },
+        { title: "设置速度", body: "在 0.5 倍到 2 倍之间选择倍率。" },
+        { title: "处理画面与声音", body: "画面时间戳重映射并重新编码为 H.264，音频使用 atempo 同步变速，避免声画错位。" },
+        { title: "预览变速结果", body: "处理后在页面检查节奏是否符合预期。" },
+        { title: "下载 MP4", body: "下载变速后的 MP4 文件。" },
+      ],
     },
   },
   {
@@ -5076,6 +5275,13 @@ export const toolsConfig: Tool[] = [
         { question: "画面会重新编码吗？", answer: "不会。视频流直接复制，只处理音频。" },
         { question: "文件大小有限制吗？", answer: "视频和音频文件各自上限 200 MB。" },
         { question: "文件会上传吗？", answer: "不会，合成在本机浏览器完成。" },
+      ],
+      howTo: [
+        { title: "选择视频文件", body: "第一步拖入需要配乐或换音轨的视频。" },
+        { title: "选择音频文件", body: "第二步选择要写入的音频文件，音频会被编码为 AAC 后写入 MP4。" },
+        { title: "确认视频编码", body: "视频流保持原样复制，画质不变。若编码无法直接复制，页面会提示先用 Video Converter 转成 MP4。" },
+        { title: "预览合成结果", body: "处理完成后在页面检查画面与声音是否对齐。" },
+        { title: "下载 MP4", body: "下载合成后的 MP4 文件。" },
       ],
     },
   },
@@ -5116,6 +5322,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "视频和图片文件各自上限 200 MB。" },
         { question: "文件会上传吗？", answer: "不会，叠加在本机浏览器完成。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "第一步拖入要叠加水印的视频。" },
+        { title: "选择图片", body: "第二步选择 PNG 或 JPG 图片作为叠加层。" },
+        { title: "设置位置与大小", body: "可选左上、右上、左下、右下或居中，并按画面宽度百分比调整图片大小。" },
+        { title: "预览效果", body: "画面重新编码为 H.264，音频保持原样，处理后在页面检查位置是否合适。" },
+        { title: "下载 MP4", body: "下载叠加后的视频文件。" },
+      ],
     },
   },
   {
@@ -5154,6 +5367,13 @@ export const toolsConfig: Tool[] = [
         { question: "音频会重新编码吗？", answer: "不会。音频流直接复制。" },
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，文字绘制和叠加都在浏览器内完成。" },
+      ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要添加文字说明的视频。" },
+        { title: "输入文字内容", body: "默认文本为 Your caption，按需要替换成实际内容。" },
+        { title: "设置样式", body: "选择顶部、中部或底部位置，并调整字体颜色与字号（默认白色、字号 8）。" },
+        { title: "预览效果", body: "文字绘制成图像层再叠加到画面，画面重新编码为 H.264，音频保持原样。" },
+        { title: "下载 MP4", body: "下载带文字说明的视频文件。" },
       ],
     },
   },
@@ -5194,6 +5414,13 @@ export const toolsConfig: Tool[] = [
         { question: "文件大小有限制吗？", answer: "单个文件上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，转换在本机浏览器完成。" },
       ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要转换编码的视频。" },
+        { title: "选择目标格式", body: "可选 MP4、MOV、MKV 或 WebM。" },
+        { title: "确认编码方式", body: "MP4、MOV、MKV 使用 H.264 视频与 AAC 音频；WebM 使用 libvpx 与 libvorbis。" },
+        { title: "预览转换结果", body: "转换适合在合并或添加音轨前统一素材编码。" },
+        { title: "下载文件", body: "下载目标格式的视频文件。" },
+      ],
     },
   },
   {
@@ -5232,6 +5459,13 @@ export const toolsConfig: Tool[] = [
         { question: "颜色会变化吗？", answer: "GIF 使用 256 色调色板，可能出现轻微色差。" },
         { question: "文件大小有限制吗？", answer: "输入视频上限 200 MB，超限会在选择时提示。" },
         { question: "文件会上传吗？", answer: "不会，转换在本机浏览器完成。" },
+      ],
+      howTo: [
+        { title: "选择视频", body: "拖入需要导出为 GIF 的视频片段。" },
+        { title: "设置起始时间与时长", body: "默认从 0 秒开始，截取 3 秒。" },
+        { title: "设置帧率和宽度", body: "默认 12 帧每秒、宽 480 像素；GIF 体积增长很快，缩短时长或降低帧率能明显减小文件。" },
+        { title: "预览 GIF", body: "工具使用调色板滤镜生成 GIF 并循环播放，检查画面与节奏。" },
+        { title: "下载 GIF", body: "下载可循环播放的动图文件。" },
       ],
     },
   }
