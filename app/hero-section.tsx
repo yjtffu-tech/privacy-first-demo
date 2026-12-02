@@ -41,7 +41,7 @@ export function HeroSection() {
           {/* Solid purple instead of bg-clip-text/transparent: Chrome does not
               count transparent text as an LCP candidate, which made the much
               later subheading paragraph the LCP element. */}
-          <h1 className="text-4xl font-bold tracking-tight sm:text-6xl lg:text-7xl">
+          <h1 className="text-3xl font-bold tracking-tight sm:text-5xl lg:text-6xl">
             Free Tools for Files,
             <span className="block mt-2 text-purple-300">
               Right in the Browser
