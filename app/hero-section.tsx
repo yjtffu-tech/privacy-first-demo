@@ -73,7 +73,7 @@ export function HeroSection() {
           {/* Stats */}
           <div className="mt-8 grid grid-cols-2 gap-4 sm:grid-cols-4 sm:gap-8">
             {stats.map((stat) => (
-              <div key={stat.label} className="rounded-2xl bg-white/5 backdrop-blur-sm p-4 sm:p-6">
+              <div key={stat.label} className="flex h-[120px] flex-col justify-center rounded-2xl bg-white/5 backdrop-blur-sm p-4 sm:p-6">
                 <div className="flex items-center justify-center gap-2">
                   <stat.icon className="h-5 w-5 shrink-0 text-purple-400" />
                   <div className="text-2xl sm:text-3xl font-bold">{stat.value}</div>
