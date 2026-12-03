@@ -30,7 +30,12 @@ const geistMono = localFont({
 });
 
 export const viewport: Viewport = {
-  themeColor: '#ffffff',
+  // Matches the warm-red brand surface rather than the old neutral white, so
+  // mobile browser chrome does not flash a colour the site never uses.
+  themeColor: [
+    { media: '(prefers-color-scheme: light)', color: '#dc2626' },
+    { media: '(prefers-color-scheme: dark)', color: '#0a0000' },
+  ],
   width: 'device-width',
   initialScale: 1,
 }
@@ -44,7 +49,9 @@ export const metadata: Metadata = {
   keywords: ['tools', 'converter', 'image', 'pdf', 'text', 'online tools', 'browser-based', 'no upload'],
   authors: [{ name: SITE_NAME }],
   metadataBase: new URL(SITE_URL),
-  alternates: { canonical: '/' },
+  // No site-wide canonical here on purpose. Every route declares its own, and a
+  // root default silently points any future page that forgets one at the
+  // homepage, which reads to crawlers as a duplicate rather than an omission.
   icons: {
     icon: [
       { url: '/favicon-16x16.png', sizes: '16x16', type: 'image/png' },
@@ -68,7 +75,7 @@ export const metadata: Metadata = {
     ],
   },
   other: {
-    'msapplication-TileColor': '#ffffff',
+    'msapplication-TileColor': '#dc2626',
     'msapplication-TileImage': '/ms-icon-144x144.png',
     ...(GOOGLE_SITE_VERIFICATION
       ? { 'google-site-verification': GOOGLE_SITE_VERIFICATION }

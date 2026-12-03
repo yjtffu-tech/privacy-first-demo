@@ -35,6 +35,28 @@ const cspHeader = process.env.CSP_MODE === 'enforce'
     ? { key: 'Content-Security-Policy-Report-Only', value: cspValue }
     : null
 
+// Baseline hardening applied to every response. CSP and HSTS already come from
+// the policy block above and from Vercel respectively; these three close the
+// remaining gaps: MIME sniffing, cross-origin referrer leakage, and implicit
+// access to device APIs the site never calls.
+const securityHeaders = [
+  // Stops browsers from re-interpreting a response as a type the server did not
+  // declare, which is the usual route from an uploaded file to script execution.
+  { key: 'X-Content-Type-Options', value: 'nosniff' },
+  // Full path stays same-origin; other origins receive the bare origin only.
+  { key: 'Referrer-Policy', value: 'strict-origin-when-cross-origin' },
+  // No tool calls getUserMedia, geolocation or payment APIs, so nothing here is
+  // narrowed by declaring them off. Clipboard and fullscreen are left at their
+  // defaults because the editors rely on them.
+  {
+    key: 'Permissions-Policy',
+    value: 'camera=(), microphone=(), geolocation=(), payment=(), usb=(), magnetometer=(), gyroscope=(), accelerometer=()',
+  },
+  // Redundant with CSP frame-ancestors, kept for clients that ignore that
+  // directive and for the preview builds where CSP is not emitted at all.
+  { key: 'X-Frame-Options', value: 'DENY' },
+]
+
 const cacheHeaders = [
   {
     source: '/:all*(svg|jpg|jpeg|png|gif|ico|webp|avif)',
@@ -69,6 +91,7 @@ const nextConfig = {
           }]
         : []),
       ...(cspHeader ? [{ source: '/:path*', headers: [cspHeader] }] : []),
+      { source: '/:path*', headers: securityHeaders },
       ...cacheHeaders,
     ]
   },
