@@ -1,5 +1,6 @@
 import { ImageResponse } from 'next/og'
 import { NextRequest } from 'next/server'
+import { OG_DYNAMIC, OG_ENTRIES } from '@/lib/og-registry.generated'
 
 export const runtime = 'edge'
 
@@ -13,10 +14,13 @@ const categoryColors: Record<string, string> = {
     web: '#6366f1',   // indigo-500
 }
 
-// The endpoint is public and renders whatever text the query string carries, so
-// every value is bounded before it reaches the layout. The caps are sized to the
-// canvas: a 60-character heading is the most that still fits in the vertical
-// room between the header and the footer after type steps down.
+// The heading is looked up in a generated allow-list instead of being taken
+// from the query string. The card is 1200x630 of our own branding, so an open
+// heading would let anyone mint a shareable image in our name. Only headings the
+// site itself emits — tool names, category labels, static page titles and
+// competitor comparisons — are in the registry; everything else 404s.
+const FALLBACK_DESCRIPTION = "Free online tools that don't upload your files."
+
 const LIMITS = { title: 60, description: 100, categoryLabel: 40 } as const
 
 function normalise(value: string | null, max: number, fallback: string, ellipsis = false): string {
@@ -45,19 +49,27 @@ export async function GET(req: NextRequest) {
     try {
         const { searchParams } = new URL(req.url)
 
-        const title = normalise(searchParams.get('title'), LIMITS.title, 'Leyun Tools')
-        const description = normalise(
-            searchParams.get('description'),
-            LIMITS.description,
-            "Free online tools that don't upload your files.",
-            true
-        )
+        // Look up the raw heading, without clipping: a truncated string could
+        // collide with a shorter entry in the registry and render the wrong copy.
+        const requested = normalise(searchParams.get('title'), 200, '')
+        const entry =
+            OG_ENTRIES[requested] ??
+            OG_DYNAMIC.find((candidate) => new RegExp(candidate.pattern).test(requested))
+
+        if (!entry) {
+            return new Response('Unknown card', {
+                status: 404,
+                headers: { 'Cache-Control': 'public, max-age=3600' },
+            })
+        }
+
+        const title = requested
+        const description = normalise(entry.description, LIMITS.description, FALLBACK_DESCRIPTION, true)
         // Only known categories can pick a palette; anything else falls back to
         // the default brand category instead of injecting a colour.
-        const requestedCategory = searchParams.get('category') || 'web'
-        const category = Object.hasOwn(categoryColors, requestedCategory) ? requestedCategory : 'web'
-        const categoryLabel = normalise(searchParams.get('categoryLabel'), LIMITS.categoryLabel, '')
-        const isHome = searchParams.get('home') === 'true'
+        const category = Object.hasOwn(categoryColors, entry.category) ? entry.category : 'web'
+        const categoryLabel = normalise(entry.label, LIMITS.categoryLabel, '')
+        const isHome = entry.home === true
 
         const categoryColor = categoryColors[category]
 

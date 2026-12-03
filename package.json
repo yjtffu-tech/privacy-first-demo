@@ -3,14 +3,15 @@
   "version": "0.1.0",
   "private": true,
   "scripts": {
-    "build": "eslint . && node scripts/gen-lazy.mjs && node scripts/gen-llms.mjs && npm run licenses:json && next build && node scripts/budget.mjs && node scripts/guard.mjs",
+    "build": "eslint . && node scripts/gen-lazy.mjs && node scripts/gen-llms.mjs && node scripts/gen-og-registry.mjs && npm run licenses:json && next build && node scripts/budget.mjs && node scripts/guard.mjs",
     "dev": "next dev",
     "lint": "eslint .",
     "start": "next start",
     "gen:llms": "node scripts/gen-llms.mjs",
     "budget": "node scripts/budget.mjs",
     "guard": "node scripts/guard.mjs",
-    "licenses:json": "license-checker --json --out public/dependency-licenses.json --excludePrivatePackages && node scripts/clean-licenses.mjs"
+    "licenses:json": "license-checker --json --out public/dependency-licenses.json --excludePrivatePackages && node scripts/clean-licenses.mjs",
+    "gen:og": "node scripts/gen-og-registry.mjs"
   },
   "dependencies": {
     "@cantoo/pdf-lib": "^2.11.1",
