@@ -15,8 +15,8 @@ const CORE_BASE = typeof window !== "undefined"
 const ENGINE_SIZE = 31 * 1024 * 1024;
 
 // The FFmpeg core is heavy (~31 MB). Load it once and share the instance across
-// every video tool for the whole session — the browser also caches the CDN
-// assets, so even a fresh instance re-loads instantly.
+// every video tool for the whole session — the browser also caches the
+// same-origin /ffmpeg-core assets, so even a fresh instance re-loads instantly.
 let singleton: FFmpegInstance | null = null;
 let loadPromise: Promise<FFmpegInstance> | null = null;
 // The active hook instance forwards engine events to its React state.

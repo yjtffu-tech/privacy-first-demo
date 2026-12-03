@@ -357,7 +357,7 @@ export function TrimVideoClient() {
           </div>
         )}
         <p className="text-xs text-muted-foreground">
-          The engine (about 31 MB) downloads from a CDN once and is cached by
+          The engine (about 31 MB) downloads once from this site and is cached by
           your browser. The video is not uploaded to our servers.
         </p>
         {engineState === "error" && (
