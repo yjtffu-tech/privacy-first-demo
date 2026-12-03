@@ -29,3 +29,6 @@ yarn-error.log*
 next-env.d.ts
 .DS_Store
 .env.local
+
+# local scratch (downloads, patch workspaces)
+/_tmp/

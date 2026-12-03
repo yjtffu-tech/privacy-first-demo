@@ -2,7 +2,7 @@
 
 import Link from 'next/link';
 import { Shield, Heart } from 'lucide-react';
-import { toolsConfig } from '@/lib/tools-config';
+import { toolIndex } from '@/lib/tool-index';
 import { SITE_NAME } from '@/lib/site-config';
 
 // Most viral/popular tools based on search volume
@@ -87,7 +87,7 @@ export function Footer() {
                 Private by Design
               </div>
               <div className="flex items-center gap-2 rounded-full bg-blue-100 dark:bg-blue-900/30 px-3 py-1 text-xs text-blue-700 dark:text-blue-400">
-                <span className="font-medium">{toolsConfig.length}+</span> Free Tools
+                <span className="font-medium">{toolIndex.length}+</span> Free Tools
               </div>
             </div>
           </div>

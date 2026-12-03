@@ -38,10 +38,9 @@ function field(chunk, key) {
 }
 
 const toolsSource = read('lib/tools-config.ts')
-const categoriesSource = toolsSource.slice(
-  toolsSource.indexOf('export const toolCategories'),
-  toolsSource.indexOf('export const toolsConfig')
-)
+// Category labels moved to their own module so client bundles can import them
+// without dragging in the registry's SEO copy; follow them there.
+const categoriesSource = read('lib/tool-categories.ts')
 const toolsBody = toolsSource.slice(toolsSource.indexOf('export const toolsConfig'))
 
 const entries = new Map()

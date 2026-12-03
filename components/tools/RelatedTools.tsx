@@ -1,6 +1,7 @@
 import Link from 'next/link';
 import { Card } from '@/components/ui/card';
-import { getToolsByCategory } from '@/lib/tools-config';
+import { getToolSummariesByCategory } from '@/lib/tool-index';
+import type { ToolCategoryId } from '@/lib/tool-categories';
 import { ArrowRight, ChevronRight } from 'lucide-react';
 import * as LucideIcons from 'lucide-react';
 
@@ -11,7 +12,7 @@ interface RelatedToolsProps {
 }
 
 export function RelatedTools({ categoryId, currentToolId, categoryLabel }: RelatedToolsProps) {
-  const tools = getToolsByCategory(categoryId as any);
+  const tools = getToolSummariesByCategory(categoryId as ToolCategoryId);
   const relatedTools = tools.filter((tool) => tool.id !== currentToolId);
 
   if (relatedTools.length === 0) return null;

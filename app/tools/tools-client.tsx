@@ -3,7 +3,9 @@
 import { useState, useMemo, useCallback } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { toolsConfig, toolCategories, Tool, ToolCategoryId } from '@/lib/tools-config';
+import { toolCategories } from '@/lib/tool-categories';
+import type { ToolCategoryId } from '@/lib/tool-categories';
+import { toolIndex, type ToolSummary } from '@/lib/tool-index';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -95,7 +97,7 @@ function getFormatMetadata(format: string): FormatMetadata {
   };
 }
 
-function getInputFormatFromTool(tool: Tool): string | null {
+function getInputFormatFromTool(tool: ToolSummary): string | null {
   const formats = tool.acceptedFormats.map(f => f.toLowerCase());
 
   if (formats.some(f => f.includes('pdf'))) return 'pdf';
@@ -115,7 +117,7 @@ function getInputFormatFromTool(tool: Tool): string | null {
   return null;
 }
 
-function getOutputFormatFromTool(tool: Tool): string | null {
+function getOutputFormatFromTool(tool: ToolSummary): string | null {
   const slug = tool.slug.toLowerCase();
 
   // Attempt to extract output format from slug (e.g., pdf-to-jpg -> jpg)
@@ -163,7 +165,7 @@ function PageHeader() {
     <div className="mb-8">
       <h1 className="text-3xl font-bold sm:text-4xl">The full tool index</h1>
       <p className="mt-2 text-lg text-muted-foreground">
-        {toolsConfig.length} browser-side utilities, sorted into nine subject groups. Pick one and the file stays on your device.
+        {toolIndex.length} browser-side utilities, sorted into nine subject groups. Pick one and the file stays on your device.
       </p>
     </div>
   );
@@ -216,7 +218,7 @@ function FilterSidebar({
               <Sparkles className="h-4 w-4" />
               All Tools
             </span>
-            <Badge variant="secondary">{toolsConfig.length}</Badge>
+            <Badge variant="secondary">{toolIndex.length}</Badge>
           </button>
           {toolCategories.map((category) => {
             const Icon = getCategoryIcon(category.id);
@@ -316,7 +318,7 @@ function FilterSidebar({
   );
 }
 
-function ToolCardGrid({ tool }: { tool: Tool }) {
+function ToolCardGrid({ tool }: { tool: ToolSummary }) {
   const inputFormat = getInputFormatFromTool(tool);
   const outputFormat = getOutputFormatFromTool(tool);
 
@@ -362,7 +364,7 @@ function ToolCardGrid({ tool }: { tool: Tool }) {
   );
 }
 
-function ToolCardList({ tool }: { tool: Tool }) {
+function ToolCardList({ tool }: { tool: ToolSummary }) {
   const inputFormat = getInputFormatFromTool(tool);
   const outputFormat = getOutputFormatFromTool(tool);
 
@@ -400,7 +402,7 @@ function ToolCardList({ tool }: { tool: Tool }) {
 
           {/* Features */}
           <div className="hidden lg:flex items-center gap-2">
-            {tool.seo.features.slice(0, 2).map((feature) => (
+            {tool.highlights.map((feature) => (
               <Badge key={feature} variant="secondary" className="text-xs">
                 {feature}
               </Badge>
@@ -420,7 +422,7 @@ function ToolCardList({ tool }: { tool: Tool }) {
   );
 }
 
-function ToolsGrid({ tools, viewMode }: { tools: Tool[]; viewMode: ViewMode }) {
+function ToolsGrid({ tools, viewMode }: { tools: ToolSummary[]; viewMode: ViewMode }) {
   if (tools.length === 0) {
     return (
       <div className="py-16 text-center">
@@ -480,7 +482,7 @@ export function ToolsClient() {
     const inputSet = new Set<string>();
     const outputSet = new Set<string>();
 
-    toolsConfig.forEach((tool) => {
+    toolIndex.forEach((tool) => {
       categories[tool.category] = (categories[tool.category] || 0) + 1;
 
       const input = getInputFormatFromTool(tool);
@@ -536,7 +538,7 @@ export function ToolsClient() {
 
   // Filter tools based on current filters
   const filteredTools = useMemo(() => {
-    return toolsConfig.filter((tool) => {
+    return toolIndex.filter((tool) => {
       // Search filter
       if (filters.search) {
         const searchLower = filters.search.toLowerCase();
@@ -669,7 +671,7 @@ export function ToolsClient() {
 
             {/* Results Count */}
             <div className="text-sm text-muted-foreground mb-4">
-              Showing {filteredTools.length} of {toolsConfig.length} utilities
+              Showing {filteredTools.length} of {toolIndex.length} utilities
             </div>
 
             {/* Tools Grid */}

@@ -11,7 +11,8 @@ import {
   CommandList,
   CommandSeparator,
 } from '@/components/ui/command';
-import { toolsConfig, toolCategories, ToolCategoryId } from '@/lib/tools-config';
+import { toolCategories, type ToolCategoryId } from '@/lib/tool-categories';
+import { toolIndex } from '@/lib/tool-index';
 import { competitorsData } from '@/lib/alternatives-data';
 import * as LucideIcons from 'lucide-react';
 import { Search, Sparkles, ArrowRight } from 'lucide-react';
@@ -50,9 +51,9 @@ export function GlobalSearchModal({ open, onOpenChange }: GlobalSearchModalProps
       open={open}
       onOpenChange={onOpenChange}
       title="Search Tools & Converters"
-      description={`Quickly find any of our ${toolsConfig.length} private browser-based tools or competitor comparisons`}
+      description={`Quickly find any of our ${toolIndex.length} private browser-based tools or competitor comparisons`}
     >
-      <CommandInput placeholder={`Search ${toolsConfig.length} private tools (e.g., png, pdf, json, diff)...`} />
+      <CommandInput placeholder={`Search ${toolIndex.length} private tools (e.g., png, pdf, json, diff)...`} />
       <CommandList className="max-h-[70vh] sm:max-h-[450px]">
         <CommandEmpty>
           <div className="py-6 text-center space-y-2">
@@ -66,7 +67,7 @@ export function GlobalSearchModal({ open, onOpenChange }: GlobalSearchModalProps
 
         {/* Group by tool category */}
         {toolCategories.map((cat) => {
-          const categoryTools = toolsConfig.filter((t) => t.category === cat.id);
+          const categoryTools = toolIndex.filter((t) => t.category === cat.id);
           if (categoryTools.length === 0) return null;
 
           return (

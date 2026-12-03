@@ -6,7 +6,7 @@ import { usePathname } from 'next/navigation';
 import { ArrowLeft, Shield, Zap, Lock, Share2, Check } from 'lucide-react';
 import { Button } from '@/components/ui/button';
 import { Badge } from '@/components/ui/badge';
-import { getCategoryById, ToolCategoryId } from '@/lib/tools-config';
+import { getCategoryById, type ToolCategoryId } from '@/lib/tool-categories';
 
 interface ToolHeaderProps {
   title: string;

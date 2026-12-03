@@ -3,7 +3,8 @@
 import { useState, useMemo, useCallback, useEffect, useRef } from 'react';
 import Link from 'next/link';
 import { useRouter, useSearchParams } from 'next/navigation';
-import { toolsConfig, toolCategories, Tool } from '@/lib/tools-config';
+import { toolCategories } from '@/lib/tool-categories';
+import { toolIndex, type ToolSummary } from '@/lib/tool-index';
 import { Input } from '@/components/ui/input';
 import { Button } from '@/components/ui/button';
 import { Card } from '@/components/ui/card';
@@ -62,11 +63,11 @@ function normalizeFormat(fmt: string): string {
 
 // Derive unique formats from tools config
 const availableInputFormats = Array.from(new Set(
-  toolsConfig.flatMap(t => t.acceptedFormats.map(normalizeFormat))
+  toolIndex.flatMap(t => t.acceptedFormats.map(normalizeFormat))
 )).sort();
 
 const availableOutputFormats = Array.from(new Set(
-  toolsConfig.map(t => {
+  toolIndex.map(t => {
     const parts = t.slug.split('-to-');
     return parts.length > 1 ? normalizeFormat(parts[1]) : null;
   }).filter(Boolean) as string[]
@@ -99,12 +100,12 @@ const features = [
 // Helper Functions
 // ============================================
 
-function getInputFormatFromTool(tool: Tool): string | null {
+function getInputFormatFromTool(tool: ToolSummary): string | null {
   if (tool.acceptedFormats.length === 0) return null;
   return normalizeFormat(tool.acceptedFormats[0]);
 }
 
-function getOutputFormatFromTool(tool: Tool): string | null {
+function getOutputFormatFromTool(tool: ToolSummary): string | null {
   const parts = tool.slug.split('-to-');
   return parts.length > 1 ? normalizeFormat(parts[1]) : null;
 }
@@ -174,11 +175,11 @@ function FilterSection({
             >
               <Sparkles className="h-4 w-4" />
               Everything
-              <Badge variant="secondary" className="ml-1 text-xs">{toolsConfig.length}</Badge>
+              <Badge variant="secondary" className="ml-1 text-xs">{toolIndex.length}</Badge>
             </Button>
             {toolCategories.map((category) => {
               const Icon = getCategoryIcon(category.id);
-              const count = toolsConfig.filter(t => t.category === category.id).length;
+              const count = toolIndex.filter(t => t.category === category.id).length;
               return (
                 <Button
                   key={category.id}
@@ -269,7 +270,7 @@ function FilterSection({
   );
 }
 
-function ToolCard({ tool }: { tool: Tool }) {
+function ToolCard({ tool }: { tool: ToolSummary }) {
   const inputFormat = getInputFormatFromTool(tool);
   const outputFormat = getOutputFormatFromTool(tool);
   const isConverter = Boolean(inputFormat && outputFormat);
@@ -316,7 +317,7 @@ function ToolCard({ tool }: { tool: Tool }) {
 
           {/* Features Preview */}
           <div className="mt-4 flex flex-wrap gap-1">
-            {tool.seo.features.slice(0, 2).map((feature) => (
+            {tool.highlights.map((feature) => (
               <span
                 key={feature}
                 className="inline-flex items-center gap-1 text-xs text-muted-foreground"
@@ -343,7 +344,7 @@ function ToolCard({ tool }: { tool: Tool }) {
 
 const PAGE_SIZE = 24;
 
-function ToolsGrid({ tools }: { tools: Tool[] }) {
+function ToolsGrid({ tools }: { tools: ToolSummary[] }) {
   const [visibleCount, setVisibleCount] = useState(PAGE_SIZE);
   const sentinelRef = useRef<HTMLDivElement | null>(null);
 
@@ -559,10 +560,10 @@ export function HomeClient() {
     const hasActiveFilter = filters.search || filters.category || filters.inputFormat || filters.outputFormat;
 
     if (!hasActiveFilter) {
-      return toolsConfig;
+      return toolIndex;
     }
 
-    return toolsConfig.filter((tool) => {
+    return toolIndex.filter((tool) => {
       // Search filter
       if (filters.search) {
         const searchLower = filters.search.toLowerCase();
@@ -617,7 +618,7 @@ export function HomeClient() {
                   : 'Everything'}
               </h2>
               <p className="mt-1 text-muted-foreground">
-                {filteredTools.length} of {toolsConfig.length} utilities found
+                {filteredTools.length} of {toolIndex.length} utilities found
               </p>
             </div>
           </div>

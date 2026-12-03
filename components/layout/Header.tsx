@@ -5,7 +5,8 @@ import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
 import { ThemeToggle } from '@/components/theme-toggle';
-import { toolsConfig, toolCategories as configCategories } from '@/lib/tools-config';
+import { toolCategories as configCategories } from '@/lib/tool-categories';
+import { toolIndex } from '@/lib/tool-index';
 import {
   Sheet,
   SheetContent,
@@ -59,9 +60,9 @@ const iconMap: Record<string, LucideIcon> = {
   Globe,
 };
 
-// Calculate counts dynamically from filtered toolsConfig
+// Calculate counts dynamically from filtered toolIndex
 const toolCategories = configCategories.map(category => {
-  const count = toolsConfig.filter(tool => tool.category === category.id).length;
+  const count = toolIndex.filter(tool => tool.category === category.id).length;
   // Only include categories that match the ones we want to show in header or all of them?
   // The original hardcoded list had these specific ones.
   // The icon logic needs to map the string 'Image' to the component Image
@@ -149,7 +150,7 @@ export function Header() {
                     {item.name}
                     {item.name === 'All Tools' && (
                       <span className="text-[11px] font-mono px-1.5 py-0.2 rounded-full bg-muted text-muted-foreground">
-                        {toolsConfig.length}
+                        {toolIndex.length}
                       </span>
                     )}
                   </Button>
@@ -239,7 +240,7 @@ export function Header() {
               className="hidden sm:inline-flex items-center gap-2 h-9 px-3 rounded-lg border-muted-foreground/20 text-muted-foreground hover:text-foreground text-xs font-normal"
             >
               <Search className="h-3.5 w-3.5" />
-              <span>Search {toolsConfig.length}+ tools...</span>
+              <span>Search {toolIndex.length}+ tools...</span>
               <kbd className="pointer-events-none inline-flex h-5 select-none items-center gap-0.5 rounded border bg-muted px-1.5 font-mono text-[10px] font-medium text-muted-foreground">
                 <span className="text-xs">⌘</span>K
               </kbd>
@@ -288,7 +289,7 @@ export function Header() {
                     className="w-full justify-start gap-2.5 min-h-[44px] text-muted-foreground text-sm font-normal"
                   >
                     <Search className="h-4 w-4" />
-                    <span>Search {toolsConfig.length}+ tools...</span>
+                    <span>Search {toolIndex.length}+ tools...</span>
                   </Button>
 
                   {/* Main Navigation */}
@@ -312,7 +313,7 @@ export function Header() {
                             </div>
                             {item.name === 'All Tools' && (
                               <span className="text-xs text-muted-foreground font-mono bg-muted px-2 py-0.5 rounded-full">
-                                {toolsConfig.length}
+                                {toolIndex.length}
                               </span>
                             )}
                           </div>
