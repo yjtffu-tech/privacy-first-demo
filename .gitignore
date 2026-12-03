@@ -32,3 +32,6 @@ next-env.d.ts
 
 # local scratch (downloads, patch workspaces)
 /_tmp/
+
+# next build rewrites tsconfig with the active distDir; keep the repo copy clean
+/tsconfig.tsbuildinfo
