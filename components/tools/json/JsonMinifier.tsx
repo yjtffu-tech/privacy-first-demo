@@ -111,7 +111,7 @@ export function JsonMinifier({ title, description, features, useCases, faq }: Js
 
         try {
             // Clean common comments & trailing commas first
-            let sanitized = input
+            const sanitized = input
                 .replace(/\/\*[\s\S]*?\*\/|([^:]|^)\/\/.*$/gm, '$1')
                 .replace(/,\s*([\]}])/g, '$1');
 

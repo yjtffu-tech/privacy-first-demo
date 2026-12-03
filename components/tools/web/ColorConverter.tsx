@@ -53,7 +53,8 @@ export function ColorConverter({ title, description, features, useCases, faq }: 
         const bNorm = b / 255;
         const max = Math.max(rNorm, gNorm, bNorm);
         const min = Math.min(rNorm, gNorm, bNorm);
-        let h = 0, s = 0, l = (max + min) / 2;
+        let h = 0, s = 0;
+        const l = (max + min) / 2;
 
         if (max !== min) {
             const d = max - min;
@@ -68,10 +69,10 @@ export function ColorConverter({ title, description, features, useCases, faq }: 
         const hsl = `hsl(${Math.round(h * 360)}, ${Math.round(s * 100)}%, ${Math.round(l * 100)}%)`;
 
         // RGB to CMYK
-        let k = 1 - Math.max(rNorm, gNorm, bNorm);
-        let c = (1 - rNorm - k) / (1 - k) || 0;
-        let m = (1 - gNorm - k) / (1 - k) || 0;
-        let y = (1 - bNorm - k) / (1 - k) || 0;
+        const k = 1 - Math.max(rNorm, gNorm, bNorm);
+        const c = (1 - rNorm - k) / (1 - k) || 0;
+        const m = (1 - gNorm - k) / (1 - k) || 0;
+        const y = (1 - bNorm - k) / (1 - k) || 0;
         const cmyk = `cmyk(${Math.round(c * 100)}%, ${Math.round(m * 100)}%, ${Math.round(y * 100)}%, ${Math.round(k * 100)}%)`;
 
         return {

@@ -119,7 +119,7 @@ export function JsonUnescape({ title, description, features, useCases, faq }: Js
         }
 
         // Replace common escape sequences
-        let manual = trimmed
+        const manual = trimmed
             .replace(/\\"/g, '"')
             .replace(/\\\\/g, '\\')
             .replace(/\\n/g, '\n')

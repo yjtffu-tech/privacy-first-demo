@@ -76,7 +76,7 @@ export function TimeDifferenceCalculator({ title, description, features, useCase
         // Let's implement robust logic using Date objects.
 
         // Clone start date to increment it until we reach end date
-        let tempDate = isNegative ? new Date(end) : new Date(start);
+        const tempDate = isNegative ? new Date(end) : new Date(start);
         const targetDate = isNegative ? new Date(start) : new Date(end);
 
         // Years
