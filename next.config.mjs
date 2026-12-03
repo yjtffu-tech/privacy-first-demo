@@ -106,6 +106,10 @@ const nextConfig = {
   // history or in a Vercel deployment, so it lives as a release asset and this
   // path is the address users are given. Temporary (302) on purpose: the
   // storage behind it can move without changing the published URL.
+  //
+  // The asset sits in the public mirror, not in the private working repo: a
+  // release asset in a private repository returns 404 to anyone who is not
+  // signed in, which would make the link on /licenses useless.
   async redirects() {
     return [
       {
@@ -121,7 +125,7 @@ const nextConfig = {
       {
         source: '/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
         destination:
-          'https://github.com/yjtffu-tech/leyun-tools/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
+          'https://github.com/yjtffu-tech/privacy-first-demo/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
         permanent: false,
       },
     ]
