@@ -284,7 +284,7 @@
     "repository": "https://github.com/MikeKovarik/exifr",
     "publisher": "Mike Kovarik"
   },
-  "fast-xml-parser@5.11.2": {
+  "fast-xml-parser@5.12.1": {
     "licenses": "MIT",
     "repository": "https://github.com/NaturalIntelligence/fast-xml-parser",
     "publisher": "Amit Gupta",
@@ -320,7 +320,7 @@
     "publisher": "Einar Lielmanis",
     "email": "einar@beautifier.io"
   },
-  "js-yaml@4.1.1": {
+  "js-yaml@4.3.2": {
     "licenses": "MIT",
     "repository": "https://github.com/nodeca/js-yaml",
     "publisher": "Vladimir Zapparov",
@@ -377,7 +377,7 @@
     "licenses": "MIT",
     "repository": "https://github.com/pacocoursey/next-themes"
   },
-  "next@16.0.10": {
+  "next@16.4.6": {
     "licenses": "MIT",
     "repository": "https://github.com/vercel/next.js"
   },
@@ -406,11 +406,11 @@
     "licenses": "MIT",
     "repository": "https://github.com/pngjs/pngjs"
   },
-  "postcss@8.5.6": {
+  "postcss@8.5.34": {
     "licenses": "MIT",
     "repository": "https://github.com/postcss/postcss",
     "publisher": "Andrey Sitnik",
-    "email": "andrey@sitnik.ru"
+    "email": "andrey@sitnik.es"
   },
   "qrcode@1.5.4": {
     "licenses": "MIT",
@@ -424,9 +424,9 @@
     "publisher": "Giampaolo Bellavite",
     "email": "io@gpbl.dev"
   },
-  "react-dom@19.2.0": {
+  "react-dom@19.2.9": {
     "licenses": "MIT",
-    "repository": "https://github.com/facebook/react"
+    "repository": "https://github.com/react/react"
   },
   "react-hook-form@7.71.1": {
     "licenses": "MIT",
@@ -441,9 +441,9 @@
     "publisher": "Brian Vaughn",
     "email": "brian.david.vaughn@gmail.com"
   },
-  "react@19.2.0": {
+  "react@19.2.9": {
     "licenses": "MIT",
-    "repository": "https://github.com/facebook/react"
+    "repository": "https://github.com/react/react"
   },
   "recharts@2.15.4": {
     "licenses": "MIT",
@@ -474,6 +474,12 @@
     "licenses": "MIT",
     "repository": "https://github.com/tailwindlabs/tailwindcss"
   },
+  "tsx@4.23.15": {
+    "licenses": "MIT",
+    "repository": "https://github.com/privatenumber/tsx",
+    "publisher": "Hiroki Osame",
+    "email": "hiroki.osame@gmail.com"
+  },
   "tw-animate-css@1.3.3": {
     "licenses": "MIT",
     "repository": "https://github.com/Wombosvideo/tw-animate-css",
@@ -502,11 +508,5 @@
     "licenses": "Apache-2.0",
     "repository": "https://git.sheetjs.com/SheetJS/sheetjs",
     "publisher": "sheetjs"
-  },
-  "zod@3.25.76": {
-    "licenses": "MIT",
-    "repository": "https://github.com/colinhacks/zod",
-    "publisher": "Colin McDonnell",
-    "email": "zod@colinhacks.com"
   }
 }

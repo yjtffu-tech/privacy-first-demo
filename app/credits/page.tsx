@@ -302,12 +302,6 @@ const credits: Category[] = [
                 url: 'https://react-hook-form.com',
                 license: 'MIT',
             },
-            {
-                name: 'Zod',
-                description: 'TypeScript-first schema validation with static type inference',
-                url: 'https://zod.dev',
-                license: 'MIT',
-            },
         ],
     },
     {
