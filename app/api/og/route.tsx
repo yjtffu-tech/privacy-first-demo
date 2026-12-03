@@ -17,7 +17,7 @@ const categoryColors: Record<string, string> = {
 // every value is bounded before it reaches the layout. The caps are sized to the
 // canvas: a 60-character heading is the most that still fits in the vertical
 // room between the header and the footer after type steps down.
-const LIMITS = { title: 60, description: 120, categoryLabel: 40 } as const
+const LIMITS = { title: 60, description: 100, categoryLabel: 40 } as const
 
 function normalise(value: string | null, max: number, fallback: string, ellipsis = false): string {
     if (!value) return fallback
@@ -168,15 +168,15 @@ export async function GET(req: NextRequest) {
 
                             <p
                                 style={{
-                                    fontSize: '30px',
+                                    fontSize: '26px',
                                     color: '#94a3b8',
                                     margin: 0,
                                     maxWidth: isHome ? '1000px' : '720px',
-                                    lineHeight: '1.35',
+                                    lineHeight: '1.4',
                                     fontWeight: '400',
-                                    // Two lines is all the vertical budget allows; longer
-                                    // copy is clipped rather than pushed into the footer.
-                                    maxHeight: '81px',
+                                    // Two lines is all the vertical budget allows; copy past
+                                    // that is already ellipsised upstream, this is a guard.
+                                    maxHeight: '73px',
                                     overflow: 'hidden',
                                 }}
                             >
