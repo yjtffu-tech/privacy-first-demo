@@ -102,14 +102,10 @@ const nextConfig = {
   // redirects keep the earlier URLs and whatever they earned pointing at the
   // real pages instead of returning 404.
   //
-  // The GPL corresponding source is 67 MB, which does not belong in the git
-  // history or in a Vercel deployment, so it lives as a release asset and this
-  // path is the address users are given. Temporary (302) on purpose: the
-  // storage behind it can move without changing the published URL.
-  //
-  // The asset sits in the public mirror, not in the private working repo: a
-  // release asset in a private repository returns 404 to anyone who is not
-  // signed in, which would make the link on /licenses useless.
+  // The GPL corresponding source now lives in public/gpl/ and is served from
+  // this domain. It used to be a 302 to a GitHub release asset, which kept the
+  // 67 MB out of the repo but made the licence link depend on a third party
+  // staying up and staying public.
   async redirects() {
     return [
       {
@@ -121,12 +117,6 @@ const nextConfig = {
         source: '/tools/document',
         destination: '/tools/pdf',
         permanent: true,
-      },
-      {
-        source: '/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
-        destination:
-          'https://github.com/yjtffu-tech/privacy-first-demo/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
-        permanent: false,
       },
     ]
   },
