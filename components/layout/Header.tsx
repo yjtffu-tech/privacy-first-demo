@@ -1,6 +1,6 @@
 'use client';
 
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import Link from 'next/link';
 import { usePathname } from 'next/navigation';
 import { Button } from '@/components/ui/button';
@@ -15,6 +15,7 @@ import {
 import {
   Shield,
   Menu,
+  ChevronDown,
   Image,
   FileText,
   Type,
@@ -78,6 +79,45 @@ export function Header() {
   const pathname = usePathname();
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const [searchOpen, setSearchOpen] = useState(false);
+  const [categoriesOpen, setCategoriesOpen] = useState(false);
+  const categoryMenuRef = useRef<HTMLDivElement>(null);
+
+  // The category menu used to be CSS hover only, which made it unreachable by
+  // keyboard (no focusable trigger, nothing to focus inside) and by touch (no
+  // hover state). It is now a disclosure button: click or Enter toggles it,
+  // Escape and outside clicks close it, and hover still opens it on pointer
+  // devices as long as focus has not moved inside.
+  useEffect(() => {
+    if (!categoriesOpen) return;
+
+    const handlePointerDown = (event: PointerEvent) => {
+      if (!categoryMenuRef.current?.contains(event.target as Node)) {
+        setCategoriesOpen(false);
+      }
+    };
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        setCategoriesOpen(false);
+        categoryMenuRef.current?.querySelector('button')?.focus();
+      }
+    };
+
+    document.addEventListener('pointerdown', handlePointerDown);
+    document.addEventListener('keydown', handleKeyDown);
+    return () => {
+      document.removeEventListener('pointerdown', handlePointerDown);
+      document.removeEventListener('keydown', handleKeyDown);
+    };
+  }, [categoriesOpen]);
+
+  // A route change closes the menu even when the click landed on a link.
+  // Adjusting state during render (rather than in an effect) avoids the extra
+  // render pass and the cascading-render warning that comes with it.
+  const [menuPathname, setMenuPathname] = useState(pathname);
+  if (menuPathname !== pathname) {
+    setMenuPathname(pathname);
+    setCategoriesOpen(false);
+  }
 
   return (
     <header className="sticky top-0 z-50 w-full border-b bg-background/95 backdrop-blur supports-[backdrop-filter]:bg-background/60">
@@ -118,16 +158,43 @@ export function Header() {
             })}
 
             {/* Tools Dropdown - Categories */}
-            <div className="relative group">
-              <Button variant="ghost" size="sm" className="gap-2">
+            <div
+              ref={categoryMenuRef}
+              className="relative"
+              onMouseEnter={() => setCategoriesOpen(true)}
+              onMouseLeave={() => {
+                // Keep it open while focus is inside: a keyboard user who
+                // tabbed into the list should not lose it when the pointer
+                // happens to leave the panel.
+                if (!categoryMenuRef.current?.contains(document.activeElement)) {
+                  setCategoriesOpen(false);
+                }
+              }}
+            >
+              <Button
+                variant="ghost"
+                size="sm"
+                className="gap-2"
+                aria-expanded={categoriesOpen}
+                aria-controls="header-category-menu"
+                onClick={() => setCategoriesOpen((open) => !open)}
+              >
                 <Image className="h-4 w-4" />
                 Categories
+                <ChevronDown
+                  className={`h-3.5 w-3.5 transition-transform ${categoriesOpen ? 'rotate-180' : ''}`}
+                  aria-hidden="true"
+                />
               </Button>
-              <div className="absolute top-full left-0 hidden group-hover:block pt-2">
+              <div
+                id="header-category-menu"
+                hidden={!categoriesOpen}
+                className="absolute top-full left-0 pt-2"
+              >
                 <div className="w-56 rounded-lg border bg-popover p-2 shadow-lg">
                   {toolCategories.map((category) => (
                     <Link key={category.name} href={category.href}>
-                      <div className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-muted transition-colors">
+                      <div className="flex items-center justify-between rounded-md px-3 py-2 text-sm hover:bg-muted focus-visible:bg-muted focus-visible:outline-none transition-colors">
                         <span className="flex items-center gap-2">
                           <category.icon className="h-4 w-4 text-muted-foreground" />
                           {category.name}

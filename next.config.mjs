@@ -19,9 +19,11 @@ const cspValue = [
   "style-src 'self' 'unsafe-inline'",
   "font-src 'self'",
   "media-src 'self' blob:",
-  // 'unsafe-eval' is required for WebAssembly.instantiate (FFmpeg core).
-  // It does not permit external scripts; script-src stays 'self' + inline.
-  "script-src 'self' 'unsafe-inline' 'unsafe-eval'",
+  // 'wasm-unsafe-eval' is the narrow permission WebAssembly compilation needs
+  // (FFmpeg core, pdf.js). Full 'unsafe-eval' additionally allowed eval() and
+  // new Function(), which nothing in this codebase or its bundles calls, so the
+  // broader grant is removed.
+  "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'",
   "worker-src 'self' blob:",
   "form-action 'self'",
   "frame-src 'none'",

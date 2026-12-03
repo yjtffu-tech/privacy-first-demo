@@ -226,7 +226,7 @@ export function Footer() {
               </p>
             </div>
             <div>
-              <h4 className="font-semibold text-sm">Browser-Based</h4>
+              <h4 className="font-semibold text-sm">After the Page Loads</h4>
               <p className="mt-2 text-xs text-muted-foreground">
                 The page needs an internet connection to load. After loading, file processing runs locally in your browser.
               </p>
