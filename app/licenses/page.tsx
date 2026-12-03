@@ -119,9 +119,12 @@ export default function LicensesPage() {
               only. Its build provenance (FFmpeg <code>n5.1.4</code>, x264/x264 ffmpeg.wasm forks) and a three-year
               written offer for the complete corresponding source are recorded in the upstream notices above.
               The full licence text is at <a href="/licenses/gpl-2.0.txt" className="underline">/licenses/gpl-2.0.txt</a>.
-              A machine-readable copy of the complete corresponding source is available at{' '}
-              <a href="https://github.com/yjtffu-tech/privacy-first-demo/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz" className="underline" rel="noreferrer">ffmpeg-core-0.12.10-corresponding-source.tar.gz</a>{' '}
-              (SHA256: <code>72f63e18741dad88ab34f85bcc3d60d63e2db90f4ed137996c1e98e69ebe963c</code>).
+              A machine-readable copy of the complete corresponding source is served from this domain at{' '}
+              <a href="/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz" className="underline">/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz</a>{' '}
+              (67 MB, SHA256: <code>72f63e18741dad88ab34f85bcc3d60d63e2db90f4ed137996c1e98e69ebe963c</code>). The
+              archive is stored as a release asset in the project repository and handed out through this
+              address, so the link users keep does not depend on a third-party account page. Verify the
+              download with <code>sha256sum</code> before building from it.
               The MIT-licensed bindings <code>@ffmpeg/ffmpeg</code> and <code>@ffmpeg/util</code> are installed as
               npm dependencies; the GPL core binary itself ships as a static asset under{' '}
               <code>/ffmpeg-core/</code> and is served from this site&apos;s own origin.

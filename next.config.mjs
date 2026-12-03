@@ -101,6 +101,11 @@ const nextConfig = {
   // category was folded into the document group at /tools/pdf/*. Permanent
   // redirects keep the earlier URLs and whatever they earned pointing at the
   // real pages instead of returning 404.
+  //
+  // The GPL corresponding source is 67 MB, which does not belong in the git
+  // history or in a Vercel deployment, so it lives as a release asset and this
+  // path is the address users are given. Temporary (302) on purpose: the
+  // storage behind it can move without changing the published URL.
   async redirects() {
     return [
       {
@@ -112,6 +117,12 @@ const nextConfig = {
         source: '/tools/document',
         destination: '/tools/pdf',
         permanent: true,
+      },
+      {
+        source: '/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
+        destination:
+          'https://github.com/yjtffu-tech/leyun-tools/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz',
+        permanent: false,
       },
     ]
   },

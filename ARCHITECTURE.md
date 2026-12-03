@@ -1,165 +1,75 @@
-# Multi-Tool Platform Architecture
+# Architecture
 
-## Overview
-
-This is a privacy-first, browser-based toolbox that processes files entirely on the client side. No data ever leaves the user's device.
-
-## Architecture
+## Request path
 
 ```
-┌─────────────────────────────────────────────────────────────────┐
-│                         BROWSER                                  │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  ┌──────────────────┐          ┌──────────────────────────────┐ │
-│  │   Main Thread    │          │      Web Worker Thread       │ │
-│  │                  │          │                              │ │
-│  │  ┌────────────┐  │  ────►   │  ┌────────────────────────┐  │ │
-│  │  │  Tool UI   │  │  File    │  │   Processing Logic     │  │ │
-│  │  │ Component  │  │  Data    │  │   (image.worker.ts)    │  │ │
-│  │  └────────────┘  │          │  └────────────────────────┘  │ │
-│  │        │         │          │            │                 │ │
-│  │        ▼         │  ◄────   │            ▼                 │ │
-│  │  ┌────────────┐  │ Progress │  ┌────────────────────────┐  │ │
-│  │  │  Results   │  │  Result  │  │  OffscreenCanvas API   │  │ │
-│  │  │  Preview   │  │          │  │  (no main thread)      │  │ │
-│  │  └────────────┘  │          │  └────────────────────────┘  │ │
-│  │                  │          │                              │ │
-│  └──────────────────┘          └──────────────────────────────┘ │
-│                                                                  │
-└─────────────────────────────────────────────────────────────────┘
+browser ──► Vercel edge ──► static HTML (SSG) + RSC payload
+                              │
+                              └─ client bundle loads the tool component
+                                   └─ file input ──► Web Worker / wasm
+                                        └─ result Blob ──► download
 ```
 
-## Directory Structure
+Every tool page is statically generated. The only dynamic runtime endpoint is `/api/og`, which renders share cards at the edge.
 
-```
-multi-tool-platform/
-├── app/
-│   ├── tools/
-│   │   └── [category]/
-│   │       └── [slug]/
-│   │           ├── page.tsx      # Server component (metadata)
-│   │           └── client.tsx    # Client component (tool mapping)
-│   ├── home-client.tsx           # Homepage with tool grid
-│   ├── layout.tsx
-│   └── page.tsx
-│
-├── components/
-│   ├── tools/
-│   │   ├── shared/               # Shared tool components
-│   │   │   ├── ProcessingStatus.tsx
-│   │   │   ├── ResultPreview.tsx
-│   │   │   └── index.ts
-│   │   ├── image/                # Image tool components
-│   │   │   ├── JpgToPngConverter.tsx
-│   │   │   └── index.ts
-│   │   ├── ToolShell.tsx         # Tool page container
-│   │   ├── ToolHeader.tsx
-│   │   ├── FileUploader.tsx
-│   │   └── DownloadCard.tsx
-│   └── ui/                       # shadcn/ui components
-│
-├── lib/
-│   ├── workers/                  # Web Workers for processing
-│   │   ├── types.ts              # Shared TypeScript types
-│   │   ├── image.worker.ts       # Image processing worker
-│   │   ├── worker-manager.ts     # Worker lifecycle & API
-│   │   └── index.ts
-│   ├── tools-config.ts           # Tool registry
-│   └── utils.ts
-│
-└── public/
-```
+## Layers
 
-## Adding a New Tool
+| Layer | Location | Responsibility |
+|---|---|---|
+| Route shell | `app/tools/[category]/[slug]/page.tsx` | metadata, canonical, robots, JSON-LD, static params |
+| Tool router | `.../client.tsx` | maps `toolId` to a lazily imported component |
+| Tool UI | `components/tools/**` | input, options, preview, download |
+| Processing | `lib/workers/**`, wasm | off-main-thread work |
+| Registry | `lib/tools-config.ts` | metadata + SEO copy, server only |
+| Client index | `lib/tool-index.generated.ts` | card/search fields, generated at build |
+| Launch rules | `lib/launch-layer.ts` | which pages may be indexed |
 
-### 1. Define the Tool in Registry
+### Why the registry is split
 
-Edit `lib/tools-config.ts`:
+`lib/tools-config.ts` holds ~287 KB of copy (long descriptions, FAQ, use cases, HowTo). Any client component importing it ships all of that to the browser. `scripts/gen-tool-index.mjs` projects the registry down to `id`, `name`, `slug`, `category`, `description`, `keywords`, `icon`, `acceptedFormats`, `maxFileSize` and the first two feature bullets, which is everything a card or a search result needs. The generated file is ~55 KB.
 
-```typescript
-export const toolsConfig: Tool[] = [
-  // ... existing tools
-  {
-    id: 'png-to-jpg',
-    name: 'PNG to JPG',
-    slug: 'png-to-jpg',
-    category: 'image',
-    categoryLabel: 'Image Tools',
-    description: 'Convert PNG images to JPG format',
-    longDescription: 'Convert PNG images to JPG format with adjustable quality.',
-    keywords: ['png', 'jpg', 'convert'],
-    icon: 'Image',
-    componentPath: '@/components/tools/image/PngToJpgConverter',
-    acceptedFormats: ['.png'],
-    maxFileSize: 50,
-  },
-];
-```
+The projection is a build step, not a hand-maintained copy: it imports `tools-config.ts` directly, so the two cannot drift.
 
-### 2. Create the Tool Component
+`lib/tool-categories.ts` holds the nine category labels for the same reason — the header, footer and search modal all need them.
 
-Create `components/tools/image/PngToJpgConverter.tsx`:
+## Client bundle
 
-```typescript
-'use client';
+- `app/page.tsx` renders `HeroSection` and `CategoryDirectory` on the server, so the LCP text and 36 internal links exist in the initial HTML.
+- `HomeClient` and the catalogue page are client components that filter `toolIndex` in memory (119 entries, no network).
+- Tool components are split per slug through `scripts/gen-lazy.mjs`; opening one tool does not download the other 118.
 
-import { useState, useEffect } from 'react';
-import { convertImage } from '@/lib/workers';
-// ... rest of component
-```
+## Workers and wasm
 
-### 3. Register in Client Router
+`lib/workers/` holds dedicated workers for image and PDF processing. The FFmpeg video tools use a shared engine wrapper (`components/migrated/shared/use-ffmpeg.ts`) that loads `public/ffmpeg-core/ffmpeg-core.{js,wasm}` from this origin, with `classWorkerURL` pointing at the self-hosted module worker.
 
-Edit `app/tools/[category]/[slug]/client.tsx`:
+Blob URLs are used for the worker bootstrap and for in-memory downloads, which is why `worker-src` and `connect-src` allow `blob:` and `media-src` allows it too.
 
-```typescript
-switch (toolId) {
-  case 'jpg-to-png':
-    return <JpgToPngConverter file={file} onReset={onReset} />;
-  case 'png-to-jpg':
-    return <PngToJpgConverter file={file} onReset={onReset} />;
-  // ...
-}
-```
+## Security headers
 
-### 4. (Optional) Add Worker Logic
+Set in `next.config.mjs`:
 
-If your tool needs different processing logic, create a new worker or extend the existing one in `lib/workers/`.
+- `Content-Security-Policy` (emitted when `CSP_MODE=enforce`): `default-src 'self'`, `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'`, `frame-ancestors 'none'`, `object-src 'none'`.
+- `X-Content-Type-Options: nosniff`, `Referrer-Policy: strict-origin-when-cross-origin`, `Permissions-Policy` with camera, microphone, geolocation, payment, usb and the motion sensors disabled, `X-Frame-Options: DENY`.
+- Preview builds add `X-Robots-Tag: noindex` for every path.
 
-## Key Design Principles
+## Build gates
 
-1. **Privacy First**: All processing happens in the browser. No server calls.
+`npm run build` runs, in order: ESLint, the three generators (lazy routes, llms, OG allow-list), the tool-index generator, `next build`, `scripts/budget.mjs`, `scripts/guard.mjs`.
 
-2. **Non-Blocking**: Heavy operations run in Web Workers to keep UI responsive.
+- `budget.mjs` fails the build when a page's gzip HTML or JS passes its ceiling.
+- `guard.mjs` walks the prerendered output and fails when an A-layer tool page is not indexable, when an indexable page carries `noindex`, or when a generated file is stale.
 
-3. **Separation of Concerns**:
-   - UI components handle display only
-   - Workers handle processing logic
-   - Config defines tool metadata
+Anything that must be true at runtime should be asserted here instead of in review.
 
-4. **Easy Extension**: Adding new tools requires minimal code changes.
+## SEO surface
 
-5. **Type Safety**: Full TypeScript throughout, including worker messages.
+- `app/sitemap.ts` — static routes, indexable categories, A-layer tools, alternatives when enabled. `lastmod` comes from `SOURCE_DATE_EPOCH`, then the commit time, then a constant that must be bumped for git-less builds.
+- `app/robots.ts` — allows the public site, disallows nothing, and points at the sitemap.
+- `scripts/gen-llms.mjs` — publishes `llms.txt` for the same A-layer set.
+- JSON-LD — `WebApplication` and `FAQPage` on every tool, `HowTo` only where the tool has authored steps, breadcrumbs on tool and category pages.
 
-## Worker Communication
+`/api/og` renders from a generated allow-list (`lib/og-registry.generated.ts`) instead of trusting the query string, because the card is painted in the site's name.
 
-Workers use a message-based protocol:
+## Deployment
 
-```typescript
-// Send to worker
-{ type: 'convert', id: 'msg_123', payload: { ... } }
-
-// Receive from worker
-{ type: 'progress', id: 'msg_123', progress: { percent: 50, stage: 'processing' } }
-{ type: 'success', id: 'msg_123', result: { ... } }
-{ type: 'error', id: 'msg_123', error: 'Something went wrong' }
-```
-
-## Browser APIs Used
-
-- **Web Workers**: Off-main-thread processing
-- **OffscreenCanvas**: Image manipulation in workers
-- **createImageBitmap**: Efficient image decoding
-- **Blob/ArrayBuffer**: Binary data handling
-- **URL.createObjectURL**: Preview generation
+Vercel, `main` = production, feature branches = preview (noindex). The build uses the same `npm run build` chain, so a failing gate blocks the release rather than degrading it.

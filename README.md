@@ -1,327 +1,115 @@
-# 🛡️ Privacy-First Toolbox
+# Leyun Tools
 
-**Your Data. Your Device. No Compromises.**
+Browser-based file utilities. Every tool processes the file in the tab you opened it in — no upload, no account, no queue.
 
-A free, open-source collection of browser-based tools that process your files *entirely on your device*. No uploads. No servers. No tracking. Just powerful utilities that respect your privacy.
-
-[![GitHub Stars](https://img.shields.io/github/stars/varundeva/privacy-first?style=social)](https://github.com/varundeva/privacy-first/stargazers)
-[![License](https://img.shields.io/badge/license-MIT-blue.svg)](https://github.com/varundeva/privacy-first/blob/main/LICENSE)
-[![Issues](https://img.shields.io/github/issues/varundeva/privacy-first)](https://github.com/varundeva/privacy-first/issues)
-[![Pull Requests](https://img.shields.io/github/issues-pr/varundeva/privacy-first)](https://github.com/varundeva/privacy-first/pulls)
-
-<a href="https://www.producthunt.com/products/privacy-first-tools-free-and-private?embed=true&utm_source=badge-featured&utm_medium=badge&utm_campaign=badge-privacy-first-tools-free-and-private" target="_blank"><img src="https://api.producthunt.com/widgets/embed-image/v1/featured.svg?post_id=1070935&theme=light&t=1769938186859" alt="Privacy First Tools - Free and Private - Free online tools for images, PDFs & more - 100% private | Product Hunt" width="250" height="54" /></a>
+Production: <https://leyunke.com>
 
 ---
 
-## 🌟 Vision
+## What this is
 
-**To build a world where privacy is the default, not a premium feature.**
+119 tools across 9 groups, built on Next.js and shipped as static HTML plus a small client bundle. The heavy work happens in Web Workers, WebAssembly and Canvas, so the server never sees a file.
 
-We envision a future where every person has access to powerful, free tools that work entirely on their own devices - no data handed over to corporations, no hidden trackers, no compromises. Privacy-First Toolbox is our contribution to that future.
+| Group | Examples |
+|---|---|
+| Image | Resize, crop, compress, EXIF removal, format conversion |
+| Document | Merge, split, protect, extract images, Word/Excel/Markdown conversion |
+| Text | Word count, case conversion, diff, slug, deduplication |
+| Date & time | Unix timestamps, time zones, week numbers, duration maths |
+| JSON | Format, compare, JSON↔CSV, JSON↔YAML, schema generation |
+| Crypto & security | Hashes, AES, bcrypt, JWT, password and UUID generation |
+| Web | Barcode, QR, URL parsing, user-agent, CSS units, colour |
+| Audio | Trim, join, mix, reverse, equalise, metronome |
+| Video | Trim, merge, crop, rotate, resize, overlay, convert, GIF export |
 
----
+## Stack
 
-## 🎯 Mission
+| Piece | Version | Notes |
+|---|---|---|
+| Next.js | 16.4.6 | App Router, Turbopack build. 16.5 is blocked by `@ffmpeg/ffmpeg` (see `patches/`) |
+| React | 19.2.9 | |
+| TypeScript | 5.9 | `strict` on, no `any` escapes in tool code |
+| Tailwind CSS | 4 | Tokens in `app/globals.css`, including the `--brand-*` ramp |
+| Radix UI + shadcn/ui | — | Accessible primitives, copied into `components/ui` |
+| FFmpeg (wasm) | core 0.12.10 | Self-hosted under `public/ffmpeg-core/`, GPL — see below |
 
-**Empower users with free, privacy-respecting online tools that process files entirely in the browser.**
-
-Every day, millions of people upload sensitive documents to online converters without realizing their files might be stored, analyzed, or sold. We're here to change that. Our mission is to prove that powerful tools don't need your data.
-
----
-
-## 💡 What We Believe In
-
-| Value | Description |
-|-------|-------------|
-| 🔒 **Privacy First** | Your files never leave your device. All processing happens in your browser. |
-| ⚡ **Fast & Efficient** | Modern Web Workers ensure smooth, non-blocking processing. |
-| ❤️ **Free Forever** | No subscriptions, no hidden fees. Completely free to use. |
-| 🔓 **Open Source** | Full transparency. Audit, contribute, and improve our codebase. |
-| 🌍 **Community Driven** | Built by developers, for everyone. Your contributions shape the future. |
-
----
-
-## 🛠️ Available Tool Categories
-
-Privacy-First Toolbox offers **85+ tools** across 7 categories:
-
-| Category | Description | Examples |
-|----------|-------------|----------|
-| 📸 **Image Tools** | Convert, compress, and manipulate images | JPG↔PNG, WebP conversion, Image resize |
-| 📄 **PDF Tools** | Split, merge, and convert PDF files | PDF merge, split, compress, rotate |
-| 📝 **Text Tools** | Text formatting, conversion, and analysis | Case converter, word counter, diff tool |
-| 📅 **Date & Time** | Timestamp, formatting, and duration tools | Unix timestamp, timezone converter |
-| 📊 **JSON Tools** | Format, validate, and convert JSON data | JSON formatter, JSON↔YAML, JSON↔CSV |
-| 🔐 **Crypto & Security** | Hash generators, encryption, and encoding | MD5, SHA256, Base64, bcrypt |
-| 🌐 **Web Tools** | Formatters, generators, and utilities | Color converter, CSS formatter, HTML encoder |
-
----
-
-## 🏗️ Tech Stack
-
-| Technology | Purpose |
-|------------|---------|
-| [Next.js 16](https://nextjs.org) | React framework with server components |
-| [React 19](https://react.dev) | UI components and reactivity |
-| [TypeScript](https://www.typescriptlang.org) | Type-safe development |
-| [Tailwind CSS](https://tailwindcss.com) | Utility-first styling |
-| [Radix UI](https://www.radix-ui.com) | Accessible UI primitives |
-| [shadcn/ui](https://ui.shadcn.com) | Beautiful, reusable components |
-| [Web Workers](https://developer.mozilla.org/en-US/docs/Web/API/Web_Workers_API) | Off-main-thread processing |
-| [pdf-lib](https://pdf-lib.js.org) | Client-side PDF manipulation |
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-
-- **Node.js** >= 18.x
-- **pnpm** (recommended) or npm
-
-### Installation
+## Getting started
 
 ```bash
-# Clone the repository
-git clone https://github.com/varundeva/privacy-first.git
-cd privacy-first
-
-# Install dependencies
-pnpm install
-
-# Start development server
-pnpm dev
+npm install          # pnpm also works; pnpm-lock.yaml is the source of truth
+cp .env.example .env.local
+npm run dev          # http://localhost:3000
 ```
 
-Open [http://localhost:3000](http://localhost:3000) in your browser.
-
-### Build for Production
+`.env.local` needs `NEXT_PUBLIC_APP_URL` (absolute, https except localhost); `lib/site-config.ts` throws without it.
 
 ```bash
-pnpm build
-pnpm start
+npm run build        # lint → generators → next build → budget → guard
+npm start
 ```
 
----
+`build` is the gate, not just a bundle step:
 
-## 🤝 Contributing
+1. `eslint .` — 0 errors required
+2. `scripts/gen-lazy.mjs` — per-tool dynamic import map
+3. `scripts/gen-llms.mjs` — `public/llms.txt`, `llms-full.txt`
+4. `scripts/gen-og-registry.mjs` — allow-list for `/api/og`
+5. `scripts/gen-tool-index.mjs` — client-safe projection of the registry
+6. `next build`
+7. `scripts/budget.mjs` — per-page gzip budgets (home 250 KB, tool 350 KB, video 500 KB)
+8. `scripts/guard.mjs` — asserts that every A-layer page is indexable and that no page leaks a `noindex` into an indexable route
 
-We're building a community! Every contribution, big or small, helps make privacy-first tools accessible to everyone.
-
-### Ways to Contribute
-
-| Type | Description |
-|------|-------------|
-| 🐛 **Bug Reports** | Found a bug? [Open an issue](https://github.com/varundeva/privacy-first/issues/new) |
-| 💡 **Feature Requests** | Have an idea? [Start a discussion](https://github.com/varundeva/privacy-first/discussions) |
-| 🔧 **Code Contributions** | Submit a PR to add features or fix bugs |
-| 📖 **Documentation** | Help improve docs and guides |
-| 🌐 **Translations** | Help make tools accessible in more languages |
-| 🎨 **Design** | Improve UI/UX with design suggestions |
-
-### How to Contribute Code
-
-1. **Fork** the repository
-2. **Clone** your fork locally
-3. **Create a branch** for your feature/fix:
-   ```bash
-   git checkout -b feature/amazing-feature
-   ```
-4. **Make your changes** following our coding standards
-5. **Test** your changes locally
-6. **Commit** with a descriptive message:
-   ```bash
-   git commit -m "feat: add amazing feature"
-   ```
-7. **Push** to your fork:
-   ```bash
-   git push origin feature/amazing-feature
-   ```
-8. **Open a Pull Request** with a clear description
-
-### Adding a New Tool
-
-Want to add a new tool? Check out our detailed [Architecture Guide](./ARCHITECTURE.md) which covers:
-
-1. Defining your tool in the registry (`lib/tools-config.ts`)
-2. Creating the tool component
-3. Registering in the client router
-4. Adding worker logic (if needed)
-
-**Quick Overview:**
-
-```typescript
-// 1. Add to lib/tools-config.ts
-{
-  id: 'your-tool-id',
-  name: 'Your Tool Name',
-  slug: 'your-tool-slug',
-  category: 'image', // or 'pdf', 'text', 'json', 'crypto', 'web', 'date'
-  // ... see existing tools for full structure
-}
-
-// 2. Create component in components/tools/[category]/YourTool.tsx
-// 3. Register in app/tools/[category]/[slug]/client.tsx
-```
-
-### Commit Message Convention
-
-We follow [Conventional Commits](https://www.conventionalcommits.org/):
-
-| Prefix | Description |
-|--------|-------------|
-| `feat:` | New feature |
-| `fix:` | Bug fix |
-| `docs:` | Documentation changes |
-| `style:` | Formatting, no code change |
-| `refactor:` | Code refactoring |
-| `test:` | Adding tests |
-| `chore:` | Build/tooling changes |
-
----
-
-## 📁 Project Structure
+## How a tool is put together
 
 ```
-privacy-first/
-├── app/                    # Next.js App Router pages
-│   ├── tools/              # Tool pages (dynamic routing)
-│   ├── about/              # About page
-│   ├── contact/            # Contact page
-│   └── ...
-├── components/
-│   ├── tools/              # Tool-specific components
-│   │   ├── image/          # Image tools
-│   │   ├── pdf/            # PDF tools
-│   │   ├── text/           # Text tools
-│   │   ├── json/           # JSON tools
-│   │   ├── crypto/         # Crypto tools
-│   │   ├── web/            # Web tools
-│   │   ├── date/           # Date/Time tools
-│   │   └── shared/         # Shared tool components
-│   ├── ui/                 # shadcn/ui components
-│   └── layout/             # Layout components
-├── lib/
-│   ├── workers/            # Web Workers for processing
-│   ├── tools-config.ts     # Tool registry & SEO metadata
-│   └── utils.ts            # Utility functions
-├── public/                 # Static assets
-└── styles/                 # Global styles
+lib/tools-config.ts        metadata + SEO copy (server only, ~287 KB)
+lib/tool-index.generated.ts  card/search fields for the browser (~55 KB)
+app/tools/[category]/[slug]/page.tsx   metadata, JSON-LD, server shell
+app/tools/[category]/[slug]/client.tsx tool router (client)
+components/tools/**        one component per tool
+lib/workers/**             Web Workers for image and PDF work
 ```
 
----
+`lib/tools-config.ts` carries full SEO copy for 119 tools and must never be imported from a client component. Client code imports `@/lib/tool-index` (generated at build from the registry) and `@/lib/tool-categories` instead. This split is what keeps the registry out of the browser bundle; a regression here adds roughly 67 KB gzip to every page.
 
-## 🔒 How Privacy Works
+To add a tool: add the entry to the registry, create the component, register it in `client.tsx`, then run `npm run build` and check `guard` and `budget`.
 
-### Zero Server Upload
+## Indexability policy
 
-```
-┌─────────────────────────────────────────────────────────────────┐
-│                         YOUR BROWSER                             │
-├─────────────────────────────────────────────────────────────────┤
-│                                                                  │
-│  ┌──────────────────┐          ┌──────────────────────────────┐ │
-│  │   Main Thread    │          │      Web Worker Thread       │ │
-│  │                  │          │                              │ │
-│  │  ┌────────────┐  │  ────►   │  ┌────────────────────────┐  │ │
-│  │  │  Tool UI   │  │  File    │  │   Processing Logic     │  │ │
-│  │  │ Component  │  │  Data    │  │                        │  │ │
-│  │  └────────────┘  │          │  └────────────────────────┘  │ │
-│  │        │         │          │            │                 │ │
-│  │        ▼         │  ◄────   │            ▼                 │ │
-│  │  ┌────────────┐  │ Result   │  ┌────────────────────────┐  │ │
-│  │  │  Download  │  │          │  │  OffscreenCanvas API   │  │ │
-│  │  │   Result   │  │          │  │  (stays in browser)    │  │ │
-│  │  └────────────┘  │          │  └────────────────────────┘  │ │
-│  │                  │          │                              │ │
-│  └──────────────────┘          └──────────────────────────────┘ │
-│                                                                  │
-│                    NO DATA EVER LEAVES THIS BOX                  │
-└─────────────────────────────────────────────────────────────────┘
-```
+Search engines only see what the A layer allows.
 
-### Browser APIs We Use
+- `lib/launch-layer.ts` lists the slugs that are finished: `A_LAYER_HOST_SLUGS` (authored here) and `A_LAYER_MIGRATED_SLUGS` (ported and rewritten). 38 tools today.
+- Everything else stays online with `noindex, nofollow` and is absent from the sitemap and `llms.txt`.
+- A category page is only indexable while at least 3 of its tools are (`MIN_INDEXABLE_TOOLS_PER_CATEGORY`), so a category cannot advertise a wall of hidden pages.
+- `/alternatives` stays behind `ENABLE_ALTERNATIVES=1` until the comparison copy is fact-checked.
+- Preview deployments set `X-Robots-Tag: noindex` and return an empty sitemap.
 
-- **Web Workers** – Off-main-thread processing
-- **OffscreenCanvas** – Image manipulation in workers
-- **File API** – Local file handling
-- **Blob/ArrayBuffer** – Binary data processing
-- **URL.createObjectURL** – Preview generation
+## Privacy model
 
----
+- No analytics, no third-party scripts, no fonts from a CDN.
+- CSP is same-origin (`'self'`), with `'wasm-unsafe-eval'` for WebAssembly; `connect-src` allows `blob:` only so in-memory downloads work.
+- FFmpeg core is served from this origin rather than a CDN. The core is GPL-2.0-or-later: its corresponding source is published at `/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz` and recorded on `/licenses`.
 
-## 🗺️ Roadmap
-
-We're constantly improving! Here's what's coming:
-
-### 🔜 Short Term
-- [ ] Batch processing for multiple files
-- [ ] More image format support (TIFF, HEIC)
-- [ ] Audio/Video tools category
-- [ ] PWA support for offline usage
-
-### 🎯 Medium Term
-- [ ] Browser extension
-- [ ] API for developers
-- [ ] Internationalization (i18n)
-- [ ] Mobile app (React Native)
-
-### 🌟 Long Term
-- [ ] AI-powered tools (running locally via WebML)
-- [ ] Plugin system for community tools
-- [ ] Desktop app (Electron/Tauri)
-
----
-
-## 🙏 Credits & Acknowledgements
-
-Privacy-First Toolbox is built on the shoulders of giants. We're grateful to:
-
-- **Next.js** & **React** teams
-- **Tailwind CSS** & **Radix UI** maintainers
-- **pdf-lib** for amazing PDF processing
-- All open-source contributors who make this possible
-
-See our full [Credits Page](./app/credits/page.tsx) for a complete list.
-
----
-
-## 📜 License
-
-This project is licensed under the **MIT License** - see the [LICENSE](LICENSE) file for details.
+## Project layout
 
 ```
-MIT License
-
-Copyright (c) 2024 Varun Deva
-
-Permission is hereby granted, free of charge, to any person obtaining a copy
-of this software and associated documentation files (the "Software"), to deal
-in the Software without restriction, including without limitation the rights
-to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
-copies of the Software...
+app/            routes, metadata, sitemap, robots, OG endpoint
+components/     tool UIs, layout, ui primitives
+lib/            registry, launch layer, workers, helpers
+scripts/        build-time generators and gates
+public/         static assets, self-hosted ffmpeg core, GPL notices
+patches/        pnpm patches (see the ffmpeg note below)
+vendor/         the xlsx tarball, so a CDN outage cannot break installs
 ```
 
----
+## Deployment
 
-## 💬 Community
+Vercel project `privacy-first-demo`. `main` is production; pushing a feature branch produces a preview that is automatically `noindex`. Builds run the same `npm run build` gate, so a regression in lint, budget or guard fails the deploy instead of shipping.
 
-Join our growing community of privacy advocates and developers!
+## Licensing
 
-- 🐙 [GitHub Discussions](https://github.com/varundeva/privacy-first/discussions)
-- 🐛 [Issue Tracker](https://github.com/varundeva/privacy-first/issues)
-- ⭐ [Star us on GitHub](https://github.com/varundeva/privacy-first)
+The site code is MIT, inherited from the upstream project by Varun Deva; `LICENSE` is kept intact and the upstream notices remain on `/credits`. Third-party components and their licences are listed on `/licenses` and in `THIRD_PARTY_NOTICES.md`.
 
----
+The FFmpeg wasm core is GPL-2.0-or-later. Its source archive and the build provenance are documented on `/licenses`; the archive is stored as a release asset and served through this domain.
 
-## 🌟 Star History
-
-If you find Privacy-First Toolbox useful, please consider giving us a ⭐ on GitHub!
-
-Your support helps us reach more people and motivates continued development.
-
----
-
-**Made with ❤️ for privacy by the open-source community**
-
-[⭐ Star us on GitHub](https://github.com/varundeva/privacy-first) • [🐛 Report Bug](https://github.com/varundeva/privacy-first/issues/new) • [� Request Feature](https://github.com/varundeva/privacy-first/discussions)
+`patches/@ffmpeg__ffmpeg@0.12.15.patch` exists because the published class passes a possibly-undefined `classWorkerURL` into `new URL(…)`, which Turbopack 16.4 tries to resolve at build time and aborts on. The patch passes the URL string straight to `new Worker()`; remove it once upstream fixes the call.
