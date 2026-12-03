@@ -13,7 +13,7 @@ The page needs an internet connection to load. File processing itself runs local
 - [Web Tools](https://leyunke.com/tools/web): QR Code Generator, Barcode Generator.
 - [Crypto & Security](https://leyunke.com/tools/crypto): Password Generator, UUID Generator.
 - [Audio Tools](https://leyunke.com/tools/audio): Trim Audio, Equalizer, Reverse Audio, Audio Mixer, Metronome, Change Volume, Audio Joiner.
-- [Video Tools](https://leyunke.com/tools/video): Change GIF Speed.
+- [Video Tools](https://leyunke.com/tools/video): Change GIF Speed, Trim Video, Merge Videos, Crop Video, Rotate Video, Flip Video, Resize Video, Loop Video, Change Video Volume, Change Video Speed, Add Audio to Video, Add Image to Video, Add Text to Video, Video Converter, Video to GIF.
 
 ## Indexed Tools
 - [Split PDF](https://leyunke.com/tools/pdf/pdf-split): Split PDF files and extract pages.
@@ -40,6 +40,20 @@ The page needs an internet connection to load. File processing itself runs local
 - [Change Volume](https://leyunke.com/tools/audio/change-audio-volume): One slider controls the whole file.
 - [Audio Joiner](https://leyunke.com/tools/audio/audio-joiner): Queue at least two clips, put them in the order you want by dragging or using the arrow buttons, then join them end to end into one file.
 - [Change GIF Speed](https://leyunke.com/tools/video/gif-speed): Drop an animated GIF and pick a multiplier between 0.25x and 4x; the slider moves in 0.05 steps and five shortcut buttons jump to 0.5x, 1x, 1.5x, 2x, and 3x.
+- [Trim Video](https://leyunke.com/tools/video/trim-video): Cut a clip out of a video in the browser. Nothing is uploaded.
+- [Merge Videos](https://leyunke.com/tools/video/merge-videos): Join several videos end to end, in the order you set.
+- [Crop Video](https://leyunke.com/tools/video/crop-video): Crop a video to a pixel region and export MP4.
+- [Rotate Video](https://leyunke.com/tools/video/rotate-video): Rotate a sideways clip by 90, 180 or 270 degrees.
+- [Flip Video](https://leyunke.com/tools/video/flip-video): Mirror a video horizontally or vertically.
+- [Resize Video](https://leyunke.com/tools/video/resize-video): Change a video resolution with presets or exact pixels.
+- [Loop Video](https://leyunke.com/tools/video/loop-video): Repeat a video a set number of times and export it.
+- [Change Video Volume](https://leyunke.com/tools/video/change-video-volume): Change the volume of a video and leave the picture alone.
+- [Change Video Speed](https://leyunke.com/tools/video/change-video-speed): Speed a video up or slow it down, with the sound in sync.
+- [Add Audio to Video](https://leyunke.com/tools/video/add-audio-to-video): Replace or add a soundtrack to a video.
+- [Add Image to Video](https://leyunke.com/tools/video/add-image-to-video): Overlay an image on a video as a watermark or badge.
+- [Add Text to Video](https://leyunke.com/tools/video/add-text-to-video): Draw a line of text onto a video frame.
+- [Video Converter](https://leyunke.com/tools/video/video-converter): Convert a video to MP4, MOV, MKV or WebM in the browser.
+- [Video to GIF](https://leyunke.com/tools/video/video-to-gif): Export a section of a video as a looping GIF.
 
 ## Output Limitations
 - PDF compression flattens each page into an image: selectable text, bookmarks and links are not preserved. The original is offered instead when compression makes the file larger.

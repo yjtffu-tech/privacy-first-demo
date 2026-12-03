@@ -147,6 +147,90 @@
 - Description: Drop an animated GIF and pick a multiplier between 0.25x and 4x; the slider moves in 0.05 steps and five shortcut buttons jump to 0.5x, 1x, 1.5x, 2x, and 3x.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
+## Trim Video
+- URL: https://leyunke.com/tools/video/trim-video
+- Category: video
+- Description: Cut a clip out of a video in the browser. Nothing is uploaded.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Merge Videos
+- URL: https://leyunke.com/tools/video/merge-videos
+- Category: video
+- Description: Join several videos end to end, in the order you set.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Crop Video
+- URL: https://leyunke.com/tools/video/crop-video
+- Category: video
+- Description: Crop a video to a pixel region and export MP4.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Rotate Video
+- URL: https://leyunke.com/tools/video/rotate-video
+- Category: video
+- Description: Rotate a sideways clip by 90, 180 or 270 degrees.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Flip Video
+- URL: https://leyunke.com/tools/video/flip-video
+- Category: video
+- Description: Mirror a video horizontally or vertically.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Resize Video
+- URL: https://leyunke.com/tools/video/resize-video
+- Category: video
+- Description: Change a video resolution with presets or exact pixels.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Loop Video
+- URL: https://leyunke.com/tools/video/loop-video
+- Category: video
+- Description: Repeat a video a set number of times and export it.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Change Video Volume
+- URL: https://leyunke.com/tools/video/change-video-volume
+- Category: video
+- Description: Change the volume of a video and leave the picture alone.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Change Video Speed
+- URL: https://leyunke.com/tools/video/change-video-speed
+- Category: video
+- Description: Speed a video up or slow it down, with the sound in sync.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Audio to Video
+- URL: https://leyunke.com/tools/video/add-audio-to-video
+- Category: video
+- Description: Replace or add a soundtrack to a video.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Image to Video
+- URL: https://leyunke.com/tools/video/add-image-to-video
+- Category: video
+- Description: Overlay an image on a video as a watermark or badge.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Text to Video
+- URL: https://leyunke.com/tools/video/add-text-to-video
+- Category: video
+- Description: Draw a line of text onto a video frame.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Video Converter
+- URL: https://leyunke.com/tools/video/video-converter
+- Category: video
+- Description: Convert a video to MP4, MOV, MKV or WebM in the browser.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Video to GIF
+- URL: https://leyunke.com/tools/video/video-to-gif
+- Category: video
+- Description: Export a section of a video as a looping GIF.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## Known Limitations
 - PDF compression rasterizes pages and removes selectable text, bookmarks and links. If the output is larger than the input, the original file is kept.
 - PDF merge and split do not preserve bookmarks.

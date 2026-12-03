@@ -118,7 +118,6 @@ if (expectIndexable) {
     return [...block[1].matchAll(/'([^']+)'/g)].map((match) => match[1])
   }
   const indexable = new Set([...readSlugArray('A_LAYER_HOST_SLUGS'), ...readSlugArray('A_LAYER_MIGRATED_SLUGS')])
-  for (const slug of readSlugArray('A_LAYER_HELD_SLUGS')) indexable.delete(slug)
   if (indexable.size === 0) warnings.push('Guard could not read the A layer from lib/launch-layer.ts; noindex scan skipped for tool routes')
 
   const toolSlugOf = (rel) => {

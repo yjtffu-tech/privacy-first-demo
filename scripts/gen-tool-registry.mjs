@@ -3,6 +3,11 @@
  * 17 A-layer tools + 14 FFmpeg video tools (GPL core, see THIRD_PARTY_NOTICES.md).
  * Output is appended into lib/tools-config.ts between generated markers.
  * SEO copy is rewritten to the audited, factual wording (no absolute claims).
+ *
+ * NOTE: the 14 video entries were translated to English by hand after the last
+ * run (the upstream content is Chinese while the site declares lang="en").
+ * Re-running this script regenerates them from the Chinese source and will
+ * overwrite that copy — re-apply the translation or extend this script first.
  */
 import fs from 'node:fs'
 import path from 'node:path'
