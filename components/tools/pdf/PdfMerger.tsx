@@ -282,8 +282,8 @@ export function PdfMerger({ file: initialFile, onReset }: PdfMergerProps) {
             <div className="space-y-6">
                 <Card className="p-6">
                     <div className="flex items-center gap-4">
-                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30">
-                            <Check className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                        <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 dark:bg-brand-900/30">
+                            <Check className="h-6 w-6 text-brand-600 dark:text-brand-400" />
                         </div>
                         <div>
                             <h3 className="font-semibold">Merge Complete!</h3>
@@ -296,7 +296,7 @@ export function PdfMerger({ file: initialFile, onReset }: PdfMergerProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -363,7 +363,7 @@ export function PdfMerger({ file: initialFile, onReset }: PdfMergerProps) {
                             <Button
                                 onClick={handleMerge}
                                 disabled={files.length < 2}
-                                className="bg-purple-600 hover:bg-purple-700"
+                                className="bg-brand-600 hover:bg-brand-700"
                             >
                                 Merge PDFs {files.length > 0 && `(${files.length})`}
                             </Button>

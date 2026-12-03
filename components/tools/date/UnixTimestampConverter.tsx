@@ -158,7 +158,7 @@ export function UnixTimestampConverter({ title, description, features, useCases,
                     {/* Timestamp to Date Converter */}
                     <Card className="p-6 space-y-6">
                         <div className="flex items-center gap-2 border-b pb-4">
-                            <Clock className="h-5 w-5 text-purple-500" />
+                            <Clock className="h-5 w-5 text-brand-500" />
                             <h2 className="text-xl font-semibold">Timestamp to Date</h2>
                         </div>
 

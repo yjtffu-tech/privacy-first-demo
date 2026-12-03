@@ -214,7 +214,7 @@ export async function GET(req: NextRequest) {
                                         width: '180px',
                                         height: '180px',
                                         borderRadius: '30px',
-                                        background: `linear-gradient(135deg, ${categoryColor}, #7c3aed)`,
+                                        background: `linear-gradient(135deg, ${categoryColor}, #b91c1c)`,
                                         display: 'flex',
                                         alignItems: 'center',
                                         justifyContent: 'center',

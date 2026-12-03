@@ -344,7 +344,7 @@ export default function CreditsPage() {
             <section className="pb-16 sm:pb-24">
                 <div className="mx-auto max-w-5xl px-4 sm:px-6">
                     {/* Summary Card */}
-                    <div className="mb-12 p-6 rounded-2xl bg-gradient-to-r from-purple-500/10 to-blue-500/10 border">
+                    <div className="mb-12 p-6 rounded-2xl bg-gradient-to-r from-brand-500/10 to-blue-500/10 border">
                         <h2 className="text-xl font-semibold mb-3">Open Source Philosophy</h2>
                         <p className="text-muted-foreground">
                             Most tools on Leyun Tools run in the browser after the page loads thanks to these open source libraries. File processing does not upload your files to our servers.

@@ -13,7 +13,7 @@ interface ProcessingStatusProps {
 export function ProcessingStatus({ progress, fileName }: ProcessingStatusProps) {
   const stageIcons = {
     loading: <Loader2 className="h-5 w-5 animate-spin text-blue-500" />,
-    processing: <Loader2 className="h-5 w-5 animate-spin text-purple-500" />,
+    processing: <Loader2 className="h-5 w-5 animate-spin text-brand-500" />,
     encoding: <Loader2 className="h-5 w-5 animate-spin text-orange-500" />,
     complete: <CheckCircle2 className="h-5 w-5 text-green-500" />,
     error: <AlertCircle className="h-5 w-5 text-red-500" />,
@@ -21,7 +21,7 @@ export function ProcessingStatus({ progress, fileName }: ProcessingStatusProps) 
 
   const stageColors = {
     loading: 'bg-blue-500',
-    processing: 'bg-purple-500', 
+    processing: 'bg-brand-500', 
     encoding: 'bg-orange-500',
     complete: 'bg-green-500',
     error: 'bg-red-500',
@@ -61,7 +61,7 @@ export function ProcessingStatus({ progress, fileName }: ProcessingStatusProps) 
           <span className={progress.stage === 'loading' ? 'text-blue-500 font-medium' : ''}>
             Load
           </span>
-          <span className={progress.stage === 'processing' ? 'text-purple-500 font-medium' : ''}>
+          <span className={progress.stage === 'processing' ? 'text-brand-500 font-medium' : ''}>
             Process
           </span>
           <span className={progress.stage === 'encoding' ? 'text-orange-500 font-medium' : ''}>

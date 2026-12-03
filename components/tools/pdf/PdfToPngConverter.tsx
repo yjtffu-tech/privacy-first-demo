@@ -282,7 +282,7 @@ export function PdfToPngConverter({ file, onReset }: PdfToPngConverterProps) {
                 onClick={() => setCurrentPage(index)}
                 className={`relative aspect-[3/4] rounded-lg overflow-hidden border-2 transition-all ${
                   currentPage === index 
-                    ? 'border-purple-500 ring-2 ring-purple-500/20' 
+                    ? 'border-brand-500 ring-2 ring-brand-500/20' 
                     : 'border-transparent hover:border-muted-foreground/30'
                 }`}
               >
@@ -305,7 +305,7 @@ export function PdfToPngConverter({ file, onReset }: PdfToPngConverterProps) {
       <div className="flex flex-col sm:flex-row gap-3">
         {pages.length > 1 && (
           <Button 
-            className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+            className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
             onClick={handleDownloadAll}
           >
             <Download className="h-4 w-4" />

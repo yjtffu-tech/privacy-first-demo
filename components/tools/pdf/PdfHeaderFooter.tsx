@@ -210,7 +210,7 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -255,7 +255,7 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
                         </label>
 
                         {useHeader && (
-                            <div className="pl-6 space-y-4 border-l-2 border-purple-200 dark:border-purple-800">
+                            <div className="pl-6 space-y-4 border-l-2 border-brand-200 dark:border-brand-800">
                                 <div>
                                     <Label htmlFor="header-text">Header Text (optional)</Label>
                                     <Input
@@ -275,8 +275,8 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
                                                 key={pos.value}
                                                 onClick={() => setHeaderPosition(pos.value)}
                                                 className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg border transition-all ${headerPosition === pos.value
-                                                    ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                                    : 'border-border hover:border-purple-300'
+                                                    ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                                    : 'border-border hover:border-brand-300'
                                                     }`}
                                             >
                                                 {pos.icon}
@@ -303,8 +303,8 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
                                                 key={fmt.value}
                                                 onClick={() => setHeaderPageFormat(fmt.value)}
                                                 className={`px-3 py-1 text-sm rounded-lg border transition-all ${headerPageFormat === fmt.value
-                                                    ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                                    : 'border-border hover:border-purple-300'
+                                                    ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                                    : 'border-border hover:border-brand-300'
                                                     }`}
                                             >
                                                 {fmt.label}
@@ -329,7 +329,7 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
                         </label>
 
                         {useFooter && (
-                            <div className="pl-6 space-y-4 border-l-2 border-purple-200 dark:border-purple-800">
+                            <div className="pl-6 space-y-4 border-l-2 border-brand-200 dark:border-brand-800">
                                 <div>
                                     <Label htmlFor="footer-text">Footer Text (optional)</Label>
                                     <Input
@@ -349,8 +349,8 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
                                                 key={pos.value}
                                                 onClick={() => setFooterPosition(pos.value)}
                                                 className={`flex-1 flex items-center justify-center gap-2 px-3 py-2 rounded-lg border transition-all ${footerPosition === pos.value
-                                                    ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                                    : 'border-border hover:border-purple-300'
+                                                    ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                                    : 'border-border hover:border-brand-300'
                                                     }`}
                                             >
                                                 {pos.icon}
@@ -377,8 +377,8 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
                                                 key={fmt.value}
                                                 onClick={() => setFooterPageFormat(fmt.value)}
                                                 className={`px-3 py-1 text-sm rounded-lg border transition-all ${footerPageFormat === fmt.value
-                                                    ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                                    : 'border-border hover:border-purple-300'
+                                                    ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                                    : 'border-border hover:border-brand-300'
                                                     }`}
                                             >
                                                 {fmt.label}
@@ -407,7 +407,7 @@ export function PdfHeaderFooter({ file, onReset }: PdfHeaderFooterProps) {
 
             <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                    className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                    className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                     onClick={handleAddHeaderFooter}
                     disabled={!useHeader && !useFooter}
                 >

@@ -95,8 +95,8 @@ function SortablePage({
             ref={setNodeRef}
             style={style}
             className={`group relative flex flex-col gap-2 rounded-xl border-2 bg-background p-2 shadow-sm transition-all hover:shadow-md touch-none ${isSelected
-                ? 'border-purple-600 ring-2 ring-purple-600/20 shadow-lg'
-                : 'border-transparent hover:border-purple-200 dark:hover:border-purple-800'
+                ? 'border-brand-600 ring-2 ring-brand-600/20 shadow-lg'
+                : 'border-transparent hover:border-brand-200 dark:hover:border-brand-800'
                 }`}
         >
             {/* Page Number Badge */}
@@ -163,8 +163,8 @@ function SortablePage({
 
                 {/* Selection Overlay */}
                 {isSelected && (
-                    <div className="absolute inset-0 bg-purple-600/10 pointer-events-none z-10">
-                        <div className="absolute top-2 right-2 bg-purple-600 text-white rounded-full p-0.5 shadow-sm">
+                    <div className="absolute inset-0 bg-brand-600/10 pointer-events-none z-10">
+                        <div className="absolute top-2 right-2 bg-brand-600 text-white rounded-full p-0.5 shadow-sm">
                             <Check className="h-3 w-3" />
                         </div>
                     </div>
@@ -497,7 +497,7 @@ export function PdfOrganizer({ file, onReset }: PdfOrganizerProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -552,7 +552,7 @@ export function PdfOrganizer({ file, onReset }: PdfOrganizerProps) {
                             <Button
                                 onClick={handleOrganize}
                                 disabled={pages.length === 0}
-                                className="bg-purple-600 hover:bg-purple-700 gap-2"
+                                className="bg-brand-600 hover:bg-brand-700 gap-2"
                             >
                                 <Check className="h-4 w-4" />
                                 Save Changes
@@ -603,7 +603,7 @@ export function PdfOrganizer({ file, onReset }: PdfOrganizerProps) {
                 {/* Drag Overlay */}
                 <DragOverlay>
                     {activeItem ? (
-                        <div className="flex flex-col gap-2 rounded-xl border-2 border-purple-600 bg-background p-2 shadow-xl opacity-95 cursor-grabbing">
+                        <div className="flex flex-col gap-2 rounded-xl border-2 border-brand-600 bg-background p-2 shadow-xl opacity-95 cursor-grabbing">
                             <div className="aspect-[3/4] w-24 overflow-hidden rounded-lg bg-muted border">
                                 {/* eslint-disable-next-line @next/next/no-img-element */}
                                 <img
@@ -621,7 +621,7 @@ export function PdfOrganizer({ file, onReset }: PdfOrganizerProps) {
             {/* Footer Info */}
             {pages.length > 0 && hasChanges() && (
                 <div className="flex justify-center text-muted-foreground text-sm gap-2">
-                    <Check className="h-4 w-4 text-purple-600" />
+                    <Check className="h-4 w-4 text-brand-600" />
                     <span>Changes detected - Click &quot;Save Changes&quot; to create your reorganized PDF</span>
                 </div>
             )}

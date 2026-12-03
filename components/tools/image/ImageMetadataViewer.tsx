@@ -207,8 +207,8 @@ export function ImageMetadataViewer({ file, onReset }: ImageMetadataViewerProps)
         return (
             <Card className="p-6">
                 <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30 animate-pulse">
-                        <ImageIcon className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 dark:bg-brand-900/30 animate-pulse">
+                        <ImageIcon className="h-6 w-6 text-brand-600 dark:text-brand-400" />
                     </div>
                     <div>
                         <h3 className="font-semibold">Loading Image...</h3>
@@ -269,8 +269,8 @@ export function ImageMetadataViewer({ file, onReset }: ImageMetadataViewerProps)
             <Card className="p-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30">
-                            <Camera className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 dark:bg-brand-900/30">
+                            <Camera className="h-5 w-5 text-brand-600 dark:text-brand-400" />
                         </div>
                         <div>
                             <h3 className="font-semibold">Image Metadata</h3>
@@ -391,8 +391,8 @@ export function ImageMetadataViewer({ file, onReset }: ImageMetadataViewerProps)
             {/* Quick Stats */}
             <Card className="p-4">
                 <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                    <div className="p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20">
-                        <p className="text-2xl font-bold text-purple-600">{metadata.width}</p>
+                    <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-900/20">
+                        <p className="text-2xl font-bold text-brand-600">{metadata.width}</p>
                         <p className="text-xs text-muted-foreground">Width (px)</p>
                     </div>
                     <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">

@@ -278,7 +278,7 @@ function ToolCard({ tool }: { tool: ToolSummary }) {
 
   return (
     <Link href={`/tools/${tool.category}/${tool.slug}`} className="group block h-full">
-      <Card className="h-full transition-all duration-300 hover:shadow-xl hover:shadow-purple-500/10 hover:border-purple-500/50 hover:-translate-y-1">
+      <Card className="h-full transition-all duration-300 hover:shadow-xl hover:shadow-brand-500/10 hover:border-brand-500/50 hover:-translate-y-1">
         <div className="flex h-full flex-col p-6">
           {/* Header */}
           <div className="flex items-start justify-between mb-4">
@@ -289,7 +289,7 @@ function ToolCard({ tool }: { tool: ToolSummary }) {
                     {inputFormat?.toUpperCase()}
                   </span>
                   <ArrowRight className="h-3.5 w-3.5 text-muted-foreground" />
-                  <span className="px-2 py-1 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 font-mono font-medium">
+                  <span className="px-2 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-mono font-medium">
                     {outputFormat?.toUpperCase()}
                   </span>
                 </div>
@@ -306,7 +306,7 @@ function ToolCard({ tool }: { tool: ToolSummary }) {
           </div>
 
           {/* Title */}
-          <h3 className="text-lg font-semibold group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          <h3 className="text-lg font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
             {tool.name}
           </h3>
 
@@ -331,7 +331,7 @@ function ToolCard({ tool }: { tool: ToolSummary }) {
           {/* CTA */}
           <div className="mt-4 pt-4 border-t flex items-center justify-between text-xs">
             <span className="text-muted-foreground">Handled in your browser</span>
-            <span className="flex items-center gap-1 font-medium text-purple-600 dark:text-purple-400 group-hover:gap-2 transition-all">
+            <span className="flex items-center gap-1 font-medium text-brand-600 dark:text-brand-400 group-hover:gap-2 transition-all">
               Open this utility
               <ArrowUpRight className="h-3.5 w-3.5" />
             </span>
@@ -434,8 +434,8 @@ function FeaturesSection() {
         <div className="grid gap-8 md:grid-cols-2 lg:grid-cols-4">
           {features.map((feature) => (
             <Card key={feature.title} className="p-6 text-center">
-              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-purple-100 dark:bg-purple-900/30">
-                <feature.icon className="h-7 w-7 text-purple-600 dark:text-purple-400" />
+              <div className="mx-auto mb-4 flex h-14 w-14 items-center justify-center rounded-2xl bg-brand-100 dark:bg-brand-900/30">
+                <feature.icon className="h-7 w-7 text-brand-600 dark:text-brand-400" />
               </div>
               <h3 className="font-semibold text-lg">{feature.title}</h3>
               <p className="mt-2 text-sm text-muted-foreground">{feature.description}</p>

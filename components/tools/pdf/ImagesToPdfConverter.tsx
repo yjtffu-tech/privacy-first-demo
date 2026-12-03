@@ -227,7 +227,7 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
                             </div>
                             <div className="text-center p-4 rounded-lg bg-muted/50">
                                 <p className="text-sm text-muted-foreground">Output File</p>
-                                <p className="text-xl font-bold mt-1 text-purple-600 dark:text-purple-400">PDF</p>
+                                <p className="text-xl font-bold mt-1 text-brand-600 dark:text-brand-400">PDF</p>
                             </div>
                         </div>
                     </div>
@@ -242,7 +242,7 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -279,11 +279,11 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
                 {files.length === 0 ? (
                     <button
                         onClick={() => inputRef.current?.click()}
-                        className="w-full border-2 border-dashed rounded-xl p-12 text-center hover:border-purple-300 transition-colors"
+                        className="w-full border-2 border-dashed rounded-xl p-12 text-center hover:border-brand-300 transition-colors"
                     >
                         <div className="flex flex-col items-center gap-4">
-                            <div className="h-16 w-16 rounded-full bg-purple-100 dark:bg-purple-900/30 flex items-center justify-center">
-                                <FileImage className="h-8 w-8 text-purple-600 dark:text-purple-400" />
+                            <div className="h-16 w-16 rounded-full bg-brand-100 dark:bg-brand-900/30 flex items-center justify-center">
+                                <FileImage className="h-8 w-8 text-brand-600 dark:text-brand-400" />
                             </div>
                             <div>
                                 <p className="font-semibold">Click to add images</p>
@@ -324,8 +324,8 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
                                     onDragOver={(e) => handleDragOver(e, i)}
                                     onDragEnd={handleDragEnd}
                                     className={`group relative aspect-[3/4] rounded-lg overflow-hidden border-2 cursor-grab active:cursor-grabbing transition-all ${draggedIndex === i
-                                        ? 'opacity-50 border-purple-600'
-                                        : 'border-border hover:border-purple-300'
+                                        ? 'opacity-50 border-brand-600'
+                                        : 'border-border hover:border-brand-300'
                                         }`}
                                 >
                                     <img
@@ -366,8 +366,8 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
                                             key={size.value}
                                             onClick={() => setPageSize(size.value)}
                                             className={`px-3 py-2 text-sm rounded-lg border transition-all text-left ${pageSize === size.value
-                                                ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                                : 'border-border hover:border-purple-300'
+                                                ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                                : 'border-border hover:border-brand-300'
                                                 }`}
                                         >
                                             <div className="font-medium">{size.label}</div>
@@ -385,8 +385,8 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
                                             key={o.value}
                                             onClick={() => setOrientation(o.value)}
                                             className={`flex-1 px-3 py-2 text-sm rounded-lg border transition-all ${orientation === o.value
-                                                ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                                : 'border-border hover:border-purple-300'
+                                                ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                                : 'border-border hover:border-brand-300'
                                                 }`}
                                         >
                                             {o.label}
@@ -402,7 +402,7 @@ export function ImagesToPdfConverter(props: ImagesToPdfConverterProps) {
             {files.length > 0 && (
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleConvert}
                     >
                         <FileImage className="h-4 w-4" />

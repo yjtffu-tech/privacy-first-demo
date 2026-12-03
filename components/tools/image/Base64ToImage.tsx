@@ -174,7 +174,7 @@ export function Base64ToImage({ title, description, features, useCases, faq }: B
                     <Card className="p-6">
                         <div className="space-y-4">
                             <div className="flex items-center gap-2 mb-4">
-                                <FileCode className="h-5 w-5 text-purple-600" />
+                                <FileCode className="h-5 w-5 text-brand-600" />
                                 <h3 className="font-semibold">Enter Base64 String</h3>
                             </div>
 
@@ -202,7 +202,7 @@ export function Base64ToImage({ title, description, features, useCases, faq }: B
                             <Button
                                 onClick={processBase64}
                                 disabled={!base64Input.trim()}
-                                className="w-full gap-2 bg-purple-600 hover:bg-purple-700"
+                                className="w-full gap-2 bg-brand-600 hover:bg-brand-700"
                             >
                                 <Sparkles className="h-4 w-4" />
                                 Convert to Image
@@ -287,7 +287,7 @@ export function Base64ToImage({ title, description, features, useCases, faq }: B
                                     </Select>
                                 </div>
                                 <div className="flex items-end">
-                                    <Button onClick={downloadImage} className="gap-2 bg-purple-600 hover:bg-purple-700">
+                                    <Button onClick={downloadImage} className="gap-2 bg-brand-600 hover:bg-brand-700">
                                         <Download className="h-4 w-4" />
                                         Download Image
                                     </Button>
@@ -298,8 +298,8 @@ export function Base64ToImage({ title, description, features, useCases, faq }: B
                         {/* Image Info */}
                         <Card className="p-4">
                             <div className="grid grid-cols-2 sm:grid-cols-4 gap-4 text-center">
-                                <div className="p-3 rounded-lg bg-purple-50 dark:bg-purple-900/20">
-                                    <p className="text-2xl font-bold text-purple-600">{state.dimensions.width}</p>
+                                <div className="p-3 rounded-lg bg-brand-50 dark:bg-brand-900/20">
+                                    <p className="text-2xl font-bold text-brand-600">{state.dimensions.width}</p>
                                     <p className="text-xs text-muted-foreground">Width (px)</p>
                                 </div>
                                 <div className="p-3 rounded-lg bg-blue-50 dark:bg-blue-900/20">

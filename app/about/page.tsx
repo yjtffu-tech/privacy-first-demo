@@ -55,7 +55,7 @@ const values = [
         icon: Code,
         title: 'Inspectable.',
         description: 'The project publishes its dependency licenses and third-party notices for review.',
-        color: 'from-purple-500 to-violet-600',
+        color: 'from-brand-500 to-violet-600',
     },
 ];
 
@@ -71,11 +71,11 @@ export default function AboutPage() {
         <div className="min-h-screen">
             {/* Hero Section */}
             <section className="relative py-20 sm:py-32 overflow-hidden">
-                <div className="absolute inset-0 bg-gradient-to-b from-purple-500/5 via-blue-500/5 to-transparent" />
-                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-to-r from-purple-500/20 to-blue-500/20 rounded-full blur-3xl opacity-30" />
+                <div className="absolute inset-0 bg-gradient-to-b from-brand-500/5 via-blue-500/5 to-transparent" />
+                <div className="absolute top-0 left-1/2 -translate-x-1/2 w-[800px] h-[800px] bg-gradient-to-r from-brand-500/20 to-blue-500/20 rounded-full blur-3xl opacity-30" />
 
                 <div className="relative mx-auto max-w-4xl px-4 sm:px-6 text-center">
-                    <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 mb-8 shadow-lg shadow-purple-500/25">
+                    <div className="inline-flex items-center justify-center w-20 h-20 rounded-2xl bg-gradient-to-br from-brand-600 to-blue-600 mb-8 shadow-lg shadow-brand-500/25">
                         <Shield className="h-10 w-10 text-white" />
                     </div>
 
@@ -129,7 +129,7 @@ export default function AboutPage() {
                                     key={index}
                                     className="rounded-2xl border bg-card p-6 text-center"
                                 >
-                                    <div className="text-3xl font-bold bg-gradient-to-r from-purple-600 to-blue-600 bg-clip-text text-transparent">
+                                    <div className="text-3xl font-bold bg-gradient-to-r from-brand-600 to-blue-600 bg-clip-text text-transparent">
                                         {stat.value}
                                     </div>
                                     <div className="mt-1 text-sm text-muted-foreground">{stat.label}</div>
@@ -242,7 +242,7 @@ export default function AboutPage() {
             </section>
 
             {/* CTA Section */}
-            <section className="py-16 sm:py-24 bg-gradient-to-r from-purple-600 to-blue-600">
+            <section className="py-16 sm:py-24 bg-gradient-to-r from-brand-600 to-blue-600">
                 <div className="mx-auto max-w-4xl px-4 sm:px-6 text-center">
                     <Globe className="h-12 w-12 text-white/80 mx-auto mb-6" />
                     <h2 className="text-3xl font-bold text-white sm:text-4xl">

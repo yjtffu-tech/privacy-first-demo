@@ -333,8 +333,8 @@ export function PdfUnlocker({ file, onReset }: PdfUnlockerProps) {
         return (
             <Card className="p-6">
                 <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30 animate-pulse">
-                        <Lock className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 dark:bg-brand-900/30 animate-pulse">
+                        <Lock className="h-6 w-6 text-brand-600 dark:text-brand-400" />
                     </div>
                     <div>
                         <h3 className="font-semibold">Checking PDF...</h3>
@@ -426,7 +426,7 @@ export function PdfUnlocker({ file, onReset }: PdfUnlockerProps) {
                             </p>
                         </div>
                         <Button
-                            className="gap-2 bg-purple-600 hover:bg-purple-700 w-full sm:w-auto"
+                            className="gap-2 bg-brand-600 hover:bg-brand-700 w-full sm:w-auto"
                             onClick={handleDownload}
                         >
                             <Download className="h-4 w-4" />
@@ -499,7 +499,7 @@ export function PdfUnlocker({ file, onReset }: PdfUnlockerProps) {
                 {/* Action Buttons */}
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -536,7 +536,7 @@ export function PdfUnlocker({ file, onReset }: PdfUnlockerProps) {
             <Card className="p-6">
                 <div className="space-y-4">
                     <div className="flex items-center gap-2">
-                        <KeyRound className="h-5 w-5 text-purple-600" />
+                        <KeyRound className="h-5 w-5 text-brand-600" />
                         <h3 className="font-semibold">Enter Password to Unlock</h3>
                     </div>
 
@@ -592,7 +592,7 @@ export function PdfUnlocker({ file, onReset }: PdfUnlockerProps) {
                         <Button
                             onClick={handleUnlock}
                             disabled={!password.trim()}
-                            className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                            className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         >
                             <Unlock className="h-4 w-4" />
                             Unlock PDF

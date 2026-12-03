@@ -74,6 +74,24 @@
   --sidebar-ring: oklch(0.439 0 0);
 }
 
+/* Brand ramp. One place to change the site accent: the logo gradient, the
+   category accents and the tool panels all read from these steps, so a rebrand
+   is a six-line edit instead of 322 class replacements. Values follow the red
+   ramp the logo already used (#dc2626 at 600). */
+:root {
+  --brand-50: oklch(0.971 0.013 17.38);
+  --brand-100: oklch(0.936 0.032 17.717);
+  --brand-200: oklch(0.885 0.062 18.334);
+  --brand-300: oklch(0.808 0.114 19.571);
+  --brand-400: oklch(0.704 0.191 22.216);
+  --brand-500: oklch(0.637 0.237 25.331);
+  --brand-600: oklch(0.577 0.245 27.325);
+  --brand-700: oklch(0.505 0.213 27.518);
+  --brand-800: oklch(0.444 0.177 26.899);
+  --brand-900: oklch(0.396 0.141 25.723);
+  --brand-950: oklch(0.258 0.092 26.042);
+}
+
 @theme inline {
   --font-sans: 'Geist', 'Geist Fallback';
   --font-mono: 'Geist Mono', 'Geist Mono Fallback';
@@ -113,6 +131,18 @@
   --color-sidebar-accent-foreground: var(--sidebar-accent-foreground);
   --color-sidebar-border: var(--sidebar-border);
   --color-sidebar-ring: var(--sidebar-ring);
+  /* Brand steps, exposed as bg-brand-600 / text-brand-700 / from-brand-500 etc. */
+  --color-brand-50: var(--brand-50);
+  --color-brand-100: var(--brand-100);
+  --color-brand-200: var(--brand-200);
+  --color-brand-300: var(--brand-300);
+  --color-brand-400: var(--brand-400);
+  --color-brand-500: var(--brand-500);
+  --color-brand-600: var(--brand-600);
+  --color-brand-700: var(--brand-700);
+  --color-brand-800: var(--brand-800);
+  --color-brand-900: var(--brand-900);
+  --color-brand-950: var(--brand-950);
 }
 
 @layer base {

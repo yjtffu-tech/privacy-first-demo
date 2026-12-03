@@ -222,7 +222,7 @@ export function PdfSplitter({ file, onReset }: PdfSplitterProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -264,7 +264,7 @@ export function PdfSplitter({ file, onReset }: PdfSplitterProps) {
                             <Button
                                 onClick={handleSplit}
                                 disabled={selectedPages.size === 0}
-                                className="bg-purple-600 hover:bg-purple-700 min-w-[120px]"
+                                className="bg-brand-600 hover:bg-brand-700 min-w-[120px]"
                             >
                                 Split PDF ({selectedPages.size})
                             </Button>
@@ -287,8 +287,8 @@ export function PdfSplitter({ file, onReset }: PdfSplitterProps) {
                             key={i}
                             onClick={() => togglePage(i)}
                             className={`group relative aspect-[3/4] rounded-lg overflow-hidden border-2 transition-all ${isSelected
-                                ? 'border-purple-600 ring-2 ring-purple-600/20 shadow-lg scale-[1.02]'
-                                : 'border-transparent hover:border-purple-200 dark:hover:border-purple-800'
+                                ? 'border-brand-600 ring-2 ring-brand-600/20 shadow-lg scale-[1.02]'
+                                : 'border-transparent hover:border-brand-200 dark:hover:border-brand-800'
                                 }`}
                         >
                             <img
@@ -298,19 +298,19 @@ export function PdfSplitter({ file, onReset }: PdfSplitterProps) {
                             />
 
                             {/* Overlay for selection state */}
-                            <div className={`absolute inset-0 transition-colors ${isSelected ? 'bg-purple-900/10' : 'group-hover:bg-black/5'
+                            <div className={`absolute inset-0 transition-colors ${isSelected ? 'bg-brand-900/10' : 'group-hover:bg-black/5'
                                 }`} />
 
                             {/* Checkmark Badge */}
                             {isSelected && (
-                                <div className="absolute top-2 right-2 bg-purple-600 text-white rounded-full p-0.5 shadow-sm">
+                                <div className="absolute top-2 right-2 bg-brand-600 text-white rounded-full p-0.5 shadow-sm">
                                     <CheckCircle2 className="h-4 w-4" />
                                 </div>
                             )}
 
                             {/* Page Number */}
                             <div className={`absolute bottom-0 inset-x-0 py-1 text-xs font-medium text-center transition-colors ${isSelected
-                                ? 'bg-purple-600 text-white'
+                                ? 'bg-brand-600 text-white'
                                 : 'bg-black/50 text-white backdrop-blur-sm'
                                 }`}>
                                 Page {pageNum}

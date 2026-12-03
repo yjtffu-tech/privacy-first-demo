@@ -243,7 +243,7 @@ export function WordCounter({
                   value={stats.words.toLocaleString()}
                 />
                 <StatCard
-                  icon={<Type className="h-5 w-5 text-purple-500" />}
+                  icon={<Type className="h-5 w-5 text-brand-500" />}
                   label="Characters"
                   value={stats.characters.toLocaleString()}
                   subValue={`${stats.charactersNoSpaces.toLocaleString()} no spaces`}

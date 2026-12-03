@@ -227,7 +227,7 @@ export function PdfWatermark({ file, onReset }: PdfWatermarkProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -266,8 +266,8 @@ export function PdfWatermark({ file, onReset }: PdfWatermarkProps) {
                             <button
                                 onClick={() => setWatermarkType('text')}
                                 className={`flex items-center justify-center gap-2 p-3 rounded-lg border-2 transition-all ${watermarkType === 'text'
-                                    ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                    : 'border-border hover:border-purple-300'
+                                    ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                    : 'border-border hover:border-brand-300'
                                     }`}
                             >
                                 <Type className="h-5 w-5" />
@@ -276,8 +276,8 @@ export function PdfWatermark({ file, onReset }: PdfWatermarkProps) {
                             <button
                                 onClick={() => setWatermarkType('image')}
                                 className={`flex items-center justify-center gap-2 p-3 rounded-lg border-2 transition-all ${watermarkType === 'image'
-                                    ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                    : 'border-border hover:border-purple-300'
+                                    ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                    : 'border-border hover:border-brand-300'
                                     }`}
                             >
                                 <ImageIcon className="h-5 w-5" />
@@ -343,7 +343,7 @@ export function PdfWatermark({ file, onReset }: PdfWatermarkProps) {
                                 ) : (
                                     <button
                                         onClick={() => imageInputRef.current?.click()}
-                                        className="mt-2 flex items-center gap-2 px-4 py-2 border-2 border-dashed rounded-lg hover:border-purple-300 transition-colors"
+                                        className="mt-2 flex items-center gap-2 px-4 py-2 border-2 border-dashed rounded-lg hover:border-brand-300 transition-colors"
                                     >
                                         <Plus className="h-4 w-4" />
                                         Select Image (PNG or JPG)
@@ -388,8 +388,8 @@ export function PdfWatermark({ file, onReset }: PdfWatermarkProps) {
                                         key={pos.value}
                                         onClick={() => setPosition(pos.value)}
                                         className={`px-3 py-2 text-sm rounded-lg border transition-all ${position === pos.value
-                                            ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20 text-purple-700 dark:text-purple-300'
-                                            : 'border-border hover:border-purple-300'
+                                            ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20 text-brand-700 dark:text-brand-300'
+                                            : 'border-border hover:border-brand-300'
                                             }`}
                                     >
                                         {pos.label}
@@ -403,7 +403,7 @@ export function PdfWatermark({ file, onReset }: PdfWatermarkProps) {
 
             <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                    className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                    className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                     onClick={handleAddWatermark}
                     disabled={watermarkType === 'text' ? !text.trim() : !imageFile}
                 >

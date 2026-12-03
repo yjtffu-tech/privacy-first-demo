@@ -188,7 +188,7 @@ export function LoremIpsumGenerator({ title, description, features, useCases, fa
                             <Button
                                 variant="default"
                                 size="sm"
-                                className="gap-2 bg-purple-600 hover:bg-purple-700"
+                                className="gap-2 bg-brand-600 hover:bg-brand-700"
                                 onClick={handleCopy}
                             >
                                 <Copy className="h-3 w-3" />

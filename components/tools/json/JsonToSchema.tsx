@@ -406,7 +406,7 @@ export function JsonToSchema({ title, description, features, useCases, faq }: Js
                         <Card className="flex flex-col border-2 border-border overflow-hidden h-full shadow-xs">
                             <div className="p-3 bg-muted/30 border-b flex items-center justify-between">
                                 <div className="flex items-center gap-2">
-                                    <Binary className="h-4 w-4 text-purple-500" />
+                                    <Binary className="h-4 w-4 text-brand-500" />
                                     <span className="text-sm font-medium">JSON Schema</span>
                                 </div>
                                 <div className="flex items-center gap-1">

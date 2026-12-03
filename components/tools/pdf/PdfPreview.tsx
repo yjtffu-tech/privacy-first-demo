@@ -200,8 +200,8 @@ export function PdfPreview({
                                 key={i}
                                 onClick={() => setCurrentPage(i)}
                                 className={`relative w-12 aspect-[3/4] rounded border-2 overflow-hidden transition-all ${currentPage === i
-                                        ? 'border-purple-600 ring-2 ring-purple-600/20'
-                                        : 'border-border hover:border-purple-300'
+                                        ? 'border-brand-600 ring-2 ring-brand-600/20'
+                                        : 'border-border hover:border-brand-300'
                                     }`}
                             >
                                 {/* eslint-disable-next-line @next/next/no-img-element */}

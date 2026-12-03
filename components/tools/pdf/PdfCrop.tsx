@@ -179,7 +179,7 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -216,8 +216,8 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
                         <button
                             onClick={() => setUniformCrop(true)}
                             className={`flex-1 py-2 px-4 rounded-lg border-2 transition-all ${uniformCrop
-                                ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                : 'border-border hover:border-purple-300'
+                                ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                : 'border-border hover:border-brand-300'
                                 }`}
                         >
                             <span className="font-medium">Uniform Crop</span>
@@ -226,8 +226,8 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
                         <button
                             onClick={() => setUniformCrop(false)}
                             className={`flex-1 py-2 px-4 rounded-lg border-2 transition-all ${!uniformCrop
-                                ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                : 'border-border hover:border-purple-300'
+                                ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                : 'border-border hover:border-brand-300'
                                 }`}
                         >
                             <span className="font-medium">Custom Crop</span>
@@ -312,7 +312,7 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
                     <div className="p-4 bg-muted/50 rounded-lg">
                         <div className="relative mx-auto w-32 h-40 border-2 border-dashed border-muted-foreground/30">
                             <div
-                                className="absolute bg-purple-200 dark:bg-purple-800/50"
+                                className="absolute bg-brand-200 dark:bg-brand-800/50"
                                 style={{
                                     top: 0,
                                     left: 0,
@@ -321,7 +321,7 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
                                 }}
                             />
                             <div
-                                className="absolute bg-purple-200 dark:bg-purple-800/50"
+                                className="absolute bg-brand-200 dark:bg-brand-800/50"
                                 style={{
                                     bottom: 0,
                                     left: 0,
@@ -330,7 +330,7 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
                                 }}
                             />
                             <div
-                                className="absolute bg-purple-200 dark:bg-purple-800/50"
+                                className="absolute bg-brand-200 dark:bg-brand-800/50"
                                 style={{
                                     top: 0,
                                     bottom: 0,
@@ -339,7 +339,7 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
                                 }}
                             />
                             <div
-                                className="absolute bg-purple-200 dark:bg-purple-800/50"
+                                className="absolute bg-brand-200 dark:bg-brand-800/50"
                                 style={{
                                     top: 0,
                                     bottom: 0,
@@ -360,7 +360,7 @@ export function PdfCrop({ file, onReset }: PdfCropProps) {
 
             <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                    className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                    className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                     onClick={handleCrop}
                 >
                     <Crop className="h-4 w-4" />

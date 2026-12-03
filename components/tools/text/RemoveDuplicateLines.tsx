@@ -185,7 +185,7 @@ export function RemoveDuplicateLines({ title, description, features, useCases, f
                                 <Button
                                     variant="default"
                                     size="sm"
-                                    className="gap-1.5 h-7 text-xs bg-purple-600 hover:bg-purple-700"
+                                    className="gap-1.5 h-7 text-xs bg-brand-600 hover:bg-brand-700"
                                     onClick={handleCopy}
                                     disabled={!result.text}
                                 >

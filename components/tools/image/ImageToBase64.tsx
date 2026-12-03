@@ -127,8 +127,8 @@ export function ImageToBase64({ file, onReset }: ImageToBase64Props) {
         return (
             <Card className="p-6">
                 <div className="flex items-center gap-4">
-                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-purple-100 dark:bg-purple-900/30 animate-pulse">
-                        <Code className="h-6 w-6 text-purple-600 dark:text-purple-400" />
+                    <div className="flex h-12 w-12 items-center justify-center rounded-xl bg-brand-100 dark:bg-brand-900/30 animate-pulse">
+                        <Code className="h-6 w-6 text-brand-600 dark:text-brand-400" />
                     </div>
                     <div>
                         <h3 className="font-semibold">Converting to Base64...</h3>

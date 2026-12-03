@@ -111,9 +111,9 @@ const presetOptions: PresetOption[] = [
     name: 'Standard',
     description: 'Best balance of size & quality',
     icon: <Check className="h-5 w-5" />,
-    color: 'text-purple-500',
-    bgColor: 'bg-purple-100 dark:bg-purple-900/30',
-    borderColor: 'hover:border-purple-500',
+    color: 'text-brand-500',
+    bgColor: 'bg-brand-100 dark:bg-brand-900/30',
+    borderColor: 'hover:border-brand-500',
     expectedReduction: '55-75%',
     quality: '65%',
     dpi: '100 DPI',
@@ -297,9 +297,9 @@ export function PdfCompressor({ file, onReset }: PdfCompressorProps) {
             <button
               key={preset.id}
               onClick={() => handlePresetSelect(preset.id)}
-              className="w-full relative rounded-xl border-2 border-purple-500 bg-purple-50/50 dark:bg-purple-900/20 p-3 text-left transition-all hover:shadow-lg ring-2 ring-purple-500/20"
+              className="w-full relative rounded-xl border-2 border-brand-500 bg-brand-50/50 dark:bg-brand-900/20 p-3 text-left transition-all hover:shadow-lg ring-2 ring-brand-500/20"
             >
-              <div className="absolute -top-2.5 left-3 px-2 py-0.5 bg-purple-600 text-white text-xs font-bold rounded-full">
+              <div className="absolute -top-2.5 left-3 px-2 py-0.5 bg-brand-600 text-white text-xs font-bold rounded-full">
                 ✨ RECOMMENDED
               </div>
               <div className="flex items-center gap-3">
@@ -480,7 +480,7 @@ export function PdfCompressor({ file, onReset }: PdfCompressorProps) {
       {/* Actions */}
       <div className="flex flex-col sm:flex-row gap-3">
         <Button 
-          className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+          className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
           onClick={handleDownload}
         >
           <Download className="h-4 w-4" />

@@ -78,7 +78,7 @@ export function WeekNumberCalculator({ title, description, features, useCases, f
 
             <main className="flex-1 mx-auto max-w-5xl px-4 py-8 sm:px-6 w-full space-y-8">
                 {/* Current Week Hero */}
-                <Card className="p-8 text-center bg-gradient-to-br from-indigo-50 to-purple-50 dark:from-indigo-950/20 dark:to-purple-950/20 border-indigo-100 dark:border-indigo-900">
+                <Card className="p-8 text-center bg-gradient-to-br from-indigo-50 to-brand-50 dark:from-indigo-950/20 dark:to-brand-950/20 border-indigo-100 dark:border-indigo-900">
                     <Label className="text-muted-foreground uppercase tracking-widest text-xs font-semibold">Current Week Number</Label>
                     <div className="text-6xl md:text-8xl font-bold text-indigo-600 dark:text-indigo-400 mt-2">
                         {currentWeek?.week}

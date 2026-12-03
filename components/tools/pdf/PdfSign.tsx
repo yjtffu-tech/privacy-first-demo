@@ -184,7 +184,7 @@ export function PdfSign({ file, onReset }: PdfSignProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -246,7 +246,7 @@ export function PdfSign({ file, onReset }: PdfSignProps) {
                         ) : (
                             <button
                                 onClick={() => inputRef.current?.click()}
-                                className="w-full border-2 border-dashed rounded-lg p-8 hover:border-purple-300 transition-colors text-center"
+                                className="w-full border-2 border-dashed rounded-lg p-8 hover:border-brand-300 transition-colors text-center"
                             >
                                 <Upload className="h-8 w-8 mx-auto mb-2 text-muted-foreground" />
                                 <p className="font-medium">Upload signature image</p>
@@ -264,8 +264,8 @@ export function PdfSign({ file, onReset }: PdfSignProps) {
                                     key={pos.value}
                                     onClick={() => setPosition(pos.value)}
                                     className={`px-3 py-2 text-sm rounded-lg border transition-all ${position === pos.value
-                                        ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
-                                        : 'border-border hover:border-purple-300'
+                                        ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
+                                        : 'border-border hover:border-brand-300'
                                         }`}
                                 >
                                     {pos.label}
@@ -302,7 +302,7 @@ export function PdfSign({ file, onReset }: PdfSignProps) {
 
             <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                    className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                    className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                     onClick={handleSign}
                     disabled={!signatureFile}
                 >

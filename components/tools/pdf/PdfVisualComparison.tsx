@@ -152,12 +152,12 @@ export function PdfVisualComparison({
         {/* Compressed */}
         <div className="space-y-3">
              <div className="flex items-center justify-between">
-                <span className="font-medium text-purple-600 dark:text-purple-400">Compressed</span>
+                <span className="font-medium text-brand-600 dark:text-brand-400">Compressed</span>
                 <span className="text-sm font-semibold text-green-600 dark:text-green-400">{formatFileSize(compressedSize)}</span>
             </div>
              <Dialog>
                 <DialogTrigger asChild>
-                    <div className="relative group cursor-zoom-in overflow-hidden rounded-lg border border-purple-200 dark:border-purple-900 bg-muted/30">
+                    <div className="relative group cursor-zoom-in overflow-hidden rounded-lg border border-brand-200 dark:border-brand-900 bg-muted/30">
                         {/* eslint-disable-next-line @next/next/no-img-element */}
                         <img 
                             src={compressedPreview} 
@@ -172,7 +172,7 @@ export function PdfVisualComparison({
                 <DialogContent className="max-w-4xl w-full h-[80vh] flex flex-col p-0 overflow-hidden">
                     <DialogTitle className="sr-only">Compressed PDF Preview</DialogTitle>
                     <div className="p-4 border-b flex justify-between items-center bg-background z-10">
-                        <span className="font-semibold text-purple-600">Compressed File</span>
+                        <span className="font-semibold text-brand-600">Compressed File</span>
                         <span className="text-green-600 font-medium">{formatFileSize(compressedSize)}</span>
                     </div>
                     <div className="flex-1 overflow-auto bg-muted/30 p-4 flex items-center justify-center">

@@ -174,7 +174,7 @@ export function TextToSlug({ title, description, features, useCases, faq }: Text
                             <Button
                                 variant="default"
                                 size="sm"
-                                className="gap-2 bg-purple-600 hover:bg-purple-700"
+                                className="gap-2 bg-brand-600 hover:bg-brand-700"
                                 onClick={handleCopy}
                                 disabled={!slugText}
                             >
@@ -185,7 +185,7 @@ export function TextToSlug({ title, description, features, useCases, faq }: Text
                         <Textarea
                             readOnly
                             placeholder="Slug will match generated here..."
-                            className="flex-1 font-mono text-lg p-4 resize-none bg-background/50 text-purple-700 dark:text-purple-300"
+                            className="flex-1 font-mono text-lg p-4 resize-none bg-background/50 text-brand-700 dark:text-brand-300"
                             value={slugText}
                         />
                     </Card>

@@ -234,7 +234,7 @@ export function PdfPageNumbers({ file, onReset }: PdfPageNumbersProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -256,8 +256,8 @@ export function PdfPageNumbers({ file, onReset }: PdfPageNumbersProps) {
             <Card className="p-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30">
-                            <Hash className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 dark:bg-brand-900/30">
+                            <Hash className="h-5 w-5 text-brand-600 dark:text-brand-400" />
                         </div>
                         <div>
                             <h3 className="font-semibold">Add Page Numbers</h3>
@@ -269,7 +269,7 @@ export function PdfPageNumbers({ file, onReset }: PdfPageNumbersProps) {
 
                     <Button
                         onClick={handleAddPageNumbers}
-                        className="bg-purple-600 hover:bg-purple-700 gap-2"
+                        className="bg-brand-600 hover:bg-brand-700 gap-2"
                     >
                         <Check className="h-4 w-4" />
                         Add Page Numbers
@@ -288,7 +288,7 @@ export function PdfPageNumbers({ file, onReset }: PdfPageNumbersProps) {
                                 key={opt.value}
                                 onClick={() => setPosition(opt.value)}
                                 className={`p-3 rounded-lg border-2 text-center transition-all ${position === opt.value
-                                        ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
+                                        ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
                                         : 'border-transparent bg-muted/50 hover:border-muted-foreground/20'
                                     }`}
                             >
@@ -308,7 +308,7 @@ export function PdfPageNumbers({ file, onReset }: PdfPageNumbersProps) {
                                 key={opt.value}
                                 onClick={() => setFormat(opt.value)}
                                 className={`w-full p-3 rounded-lg border-2 text-left transition-all ${format === opt.value
-                                        ? 'border-purple-600 bg-purple-50 dark:bg-purple-900/20'
+                                        ? 'border-brand-600 bg-brand-50 dark:bg-brand-900/20'
                                         : 'border-transparent bg-muted/50 hover:border-muted-foreground/20'
                                     }`}
                             >
@@ -369,7 +369,7 @@ export function PdfPageNumbers({ file, onReset }: PdfPageNumbersProps) {
 
                         {/* Page number position indicator */}
                         <div
-                            className={`absolute text-xs font-medium px-2 py-1 bg-purple-600 text-white rounded ${position.includes('top') ? 'top-2' : 'bottom-2'
+                            className={`absolute text-xs font-medium px-2 py-1 bg-brand-600 text-white rounded ${position.includes('top') ? 'top-2' : 'bottom-2'
                                 } ${position.includes('left') ? 'left-2' :
                                     position.includes('right') ? 'right-2' :
                                         'left-1/2 -translate-x-1/2'

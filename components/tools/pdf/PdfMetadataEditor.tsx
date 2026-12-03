@@ -214,7 +214,7 @@ export function PdfMetadataEditor({ file, onReset }: PdfMetadataEditorProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -236,8 +236,8 @@ export function PdfMetadataEditor({ file, onReset }: PdfMetadataEditorProps) {
             <Card className="p-6">
                 <div className="flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
                     <div className="flex items-center gap-3">
-                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-purple-100 dark:bg-purple-900/30">
-                            <Settings className="h-5 w-5 text-purple-600 dark:text-purple-400" />
+                        <div className="flex h-10 w-10 items-center justify-center rounded-lg bg-brand-100 dark:bg-brand-900/30">
+                            <Settings className="h-5 w-5 text-brand-600 dark:text-brand-400" />
                         </div>
                         <div>
                             <h3 className="font-semibold">Edit PDF Metadata</h3>
@@ -250,7 +250,7 @@ export function PdfMetadataEditor({ file, onReset }: PdfMetadataEditorProps) {
                     <Button
                         onClick={handleSave}
                         disabled={!hasChanges()}
-                        className="bg-purple-600 hover:bg-purple-700 gap-2"
+                        className="bg-brand-600 hover:bg-brand-700 gap-2"
                     >
                         <Save className="h-4 w-4" />
                         Save Changes
@@ -360,7 +360,7 @@ export function PdfMetadataEditor({ file, onReset }: PdfMetadataEditorProps) {
             {/* Changes indicator */}
             {hasChanges() && (
                 <div className="flex justify-center text-muted-foreground text-sm gap-2">
-                    <Check className="h-4 w-4 text-purple-600" />
+                    <Check className="h-4 w-4 text-brand-600" />
                     <span>You have unsaved changes - Click &quot;Save Changes&quot; to apply</span>
                 </div>
             )}

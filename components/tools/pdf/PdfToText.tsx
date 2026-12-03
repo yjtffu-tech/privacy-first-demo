@@ -214,7 +214,7 @@ export function PdfToText({ file, onReset }: PdfToTextProps) {
 
             <div className="flex flex-col sm:flex-row gap-3">
                 <Button
-                    className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                    className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                     onClick={handleExtract}
                 >
                     <FileText className="h-4 w-4" />

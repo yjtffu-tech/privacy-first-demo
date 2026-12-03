@@ -323,7 +323,7 @@ export function CaseConverter({
                          <div className="space-y-2">
                              <h3 className="text-sm font-medium text-muted-foreground uppercase tracking-wider px-1">Misc</h3>
                              <div className="grid grid-cols-1 gap-2">
-                                <Button variant="outline" onClick={toAlternatingCase} className="justify-start h-10 px-4 hover:border-purple-500/50 hover:bg-purple-500/5 hover:text-purple-600 transition-all">
+                                <Button variant="outline" onClick={toAlternatingCase} className="justify-start h-10 px-4 hover:border-brand-500/50 hover:bg-brand-500/5 hover:text-brand-600 transition-all">
                                     <CaseSensitive className="h-4 w-4 mr-3" />
                                     aLtErNaTiNg
                                 </Button>

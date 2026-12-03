@@ -66,7 +66,7 @@ const FORMAT_METADATA: Record<string, FormatMetadata> = {
   jpg: { label: 'JPG/JPEG', description: 'Standard photo format', color: 'bg-amber-500' },
   png: { label: 'PNG', description: 'Lossless with transparency', color: 'bg-blue-500' },
   webp: { label: 'WebP', description: 'Modern web format', color: 'bg-green-500' },
-  gif: { label: 'GIF', description: 'Animated images', color: 'bg-purple-500' },
+  gif: { label: 'GIF', description: 'Animated images', color: 'bg-brand-500' },
   bmp: { label: 'BMP', description: 'Uncompressed bitmap', color: 'bg-pink-500' },
   svg: { label: 'SVG', description: 'Vector graphics', color: 'bg-orange-500' },
   ico: { label: 'ICO', description: 'Windows icons', color: 'bg-yellow-500' },
@@ -210,7 +210,7 @@ function FilterSidebar({
           <button
             onClick={() => onFilterChange('category', null)}
             className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${filters.category === null
-              ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
+              ? 'bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300'
               : 'hover:bg-muted'
               }`}
           >
@@ -229,7 +229,7 @@ function FilterSidebar({
                 key={category.id}
                 onClick={() => onFilterChange('category', category.id)}
                 className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${filters.category === category.id
-                  ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
+                  ? 'bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300'
                   : 'hover:bg-muted'
                   }`}
               >
@@ -262,7 +262,7 @@ function FilterSidebar({
                   key={formatId}
                   onClick={() => onFilterChange('inputFormat', filters.inputFormat === formatId ? null : formatId)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${filters.inputFormat === formatId
-                    ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
+                    ? 'bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300'
                     : 'hover:bg-muted'
                     }`}
                 >
@@ -296,7 +296,7 @@ function FilterSidebar({
                   key={formatId}
                   onClick={() => onFilterChange('outputFormat', filters.outputFormat === formatId ? null : formatId)}
                   className={`w-full flex items-center justify-between px-3 py-2 rounded-lg text-sm transition-colors ${filters.outputFormat === formatId
-                    ? 'bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300'
+                    ? 'bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300'
                     : 'hover:bg-muted'
                     }`}
                 >
@@ -324,7 +324,7 @@ function ToolCardGrid({ tool }: { tool: ToolSummary }) {
 
   return (
     <Link href={`/tools/${tool.category}/${tool.slug}`} className="group block">
-      <Card className="h-full transition-all duration-300 hover:shadow-lg hover:shadow-purple-500/10 hover:border-purple-500/50 hover:-translate-y-1">
+      <Card className="h-full transition-all duration-300 hover:shadow-lg hover:shadow-brand-500/10 hover:border-brand-500/50 hover:-translate-y-1">
         <div className="flex h-full flex-col p-5">
           {/* Format Conversion Visual */}
           {inputFormat && (
@@ -335,7 +335,7 @@ function ToolCardGrid({ tool }: { tool: ToolSummary }) {
               {outputFormat && (
                 <>
                   <ArrowRight className="h-3 w-3 text-muted-foreground" />
-                  <span className="px-2 py-1 rounded bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 font-mono font-medium text-xs">
+                  <span className="px-2 py-1 rounded bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 font-mono font-medium text-xs">
                     {outputFormat.toUpperCase()}
                   </span>
                 </>
@@ -344,7 +344,7 @@ function ToolCardGrid({ tool }: { tool: ToolSummary }) {
           )}
 
           {/* Title */}
-          <h3 className="font-semibold group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors">
+          <h3 className="font-semibold group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors">
             {tool.name}
           </h3>
 
@@ -354,7 +354,7 @@ function ToolCardGrid({ tool }: { tool: ToolSummary }) {
           </p>
 
           {/* CTA */}
-          <div className="mt-3 flex items-center gap-1 text-sm font-medium text-purple-600 dark:text-purple-400">
+          <div className="mt-3 flex items-center gap-1 text-sm font-medium text-brand-600 dark:text-brand-400">
             <span>Use Tool</span>
             <ArrowUpRight className="h-4 w-4 group-hover:translate-x-0.5 group-hover:-translate-y-0.5 transition-transform" />
           </div>
@@ -370,7 +370,7 @@ function ToolCardList({ tool }: { tool: ToolSummary }) {
 
   return (
     <Link href={`/tools/${tool.category}/${tool.slug}`} className="group block">
-      <Card className="transition-all duration-200 hover:shadow-md hover:border-purple-500/50">
+      <Card className="transition-all duration-200 hover:shadow-md hover:border-brand-500/50">
         <div className="flex items-center gap-3 p-3 sm:gap-6 sm:p-4">
           {/* Format Visual */}
           <div className="flex flex-col sm:flex-row items-start sm:items-center gap-1 sm:gap-2 min-w-[60px] sm:w-32 flex-shrink-0">
@@ -383,7 +383,7 @@ function ToolCardList({ tool }: { tool: ToolSummary }) {
                   <>
                     <ArrowRight className="hidden sm:block h-3 w-3 text-muted-foreground" />
                     <ArrowRight className="sm:hidden h-2 w-2 text-muted-foreground rotate-90" />
-                    <Badge variant="outline" className="px-1.5 py-0.5 text-[10px] sm:text-xs font-mono bg-purple-100 dark:bg-purple-900/30 text-purple-700 dark:text-purple-300 border-0">
+                    <Badge variant="outline" className="px-1.5 py-0.5 text-[10px] sm:text-xs font-mono bg-brand-100 dark:bg-brand-900/30 text-brand-700 dark:text-brand-300 border-0">
                       {outputFormat.toUpperCase()}
                     </Badge>
                   </>
@@ -394,7 +394,7 @@ function ToolCardList({ tool }: { tool: ToolSummary }) {
 
           {/* Content */}
           <div className="flex-1 min-w-0">
-            <h3 className="font-semibold text-sm sm:text-base group-hover:text-purple-600 dark:group-hover:text-purple-400 transition-colors truncate">
+            <h3 className="font-semibold text-sm sm:text-base group-hover:text-brand-600 dark:group-hover:text-brand-400 transition-colors truncate">
               {tool.name}
             </h3>
             <p className="hidden sm:block text-sm text-muted-foreground truncate">{tool.description}</p>

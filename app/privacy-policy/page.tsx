@@ -24,7 +24,7 @@ export default function PrivacyPolicyPage() {
       <section className="relative py-16 sm:py-24">
         <div className="mx-auto max-w-4xl px-4 sm:px-6">
           <div className="text-center">
-            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-purple-600 to-blue-600 mb-6">
+            <div className="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-gradient-to-br from-brand-600 to-blue-600 mb-6">
               <Shield className="h-8 w-8 text-white" />
             </div>
             <h1 className="text-4xl font-bold tracking-tight sm:text-5xl">Privacy Policy</h1>
@@ -56,7 +56,7 @@ export default function PrivacyPolicyPage() {
                   </p>
                 </div>
                 <div className="rounded-xl border bg-card p-6">
-                  <Server className="h-8 w-8 text-purple-600 mb-3" />
+                  <Server className="h-8 w-8 text-brand-600 mb-3" />
                   <h3 className="font-semibold">Hosting Requests</h3>
                   <p className="text-sm text-muted-foreground mt-1">
                     Your browser still makes ordinary requests to load pages and assets.

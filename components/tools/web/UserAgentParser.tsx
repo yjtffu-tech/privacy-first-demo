@@ -136,9 +136,9 @@ export function UserAgentParser({ title, description, features, useCases, faq }:
                         </Card>
 
                         {/* OS Info */}
-                        <Card className="p-6 shadow-md hover:shadow-lg transition-shadow border-t-4 border-t-purple-500">
+                        <Card className="p-6 shadow-md hover:shadow-lg transition-shadow border-t-4 border-t-brand-500">
                             <div className="flex items-center justify-between mb-4">
-                                <div className="p-2 bg-purple-500/10 rounded-lg text-purple-600">
+                                <div className="p-2 bg-brand-500/10 rounded-lg text-brand-600">
                                     <Monitor className="h-6 w-6" />
                                 </div>
                                 <span className="text-xs font-bold text-muted-foreground uppercase tracking-widest">Operating System</span>

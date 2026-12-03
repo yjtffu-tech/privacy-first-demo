@@ -292,7 +292,7 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
 
                 <div className="flex flex-col sm:flex-row gap-3">
                     <Button
-                        className="flex-1 gap-2 bg-purple-600 hover:bg-purple-700"
+                        className="flex-1 gap-2 bg-brand-600 hover:bg-brand-700"
                         onClick={handleDownload}
                     >
                         <Download className="h-4 w-4" />
@@ -327,7 +327,7 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
                         <Button
                             onClick={handleRotate}
                             disabled={!hasRotations}
-                            className="bg-purple-600 hover:bg-purple-700 gap-2"
+                            className="bg-brand-600 hover:bg-brand-700 gap-2"
                         >
                             <Check className="h-4 w-4" />
                             Apply Rotation
@@ -430,8 +430,8 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
                     <div
                         key={index}
                         className={`group relative flex flex-col gap-2 rounded-xl border-2 bg-background p-2 shadow-sm transition-all cursor-pointer hover:shadow-md ${selectedPages.has(index)
-                                ? 'border-purple-600 ring-2 ring-purple-600/20 shadow-lg'
-                                : 'border-transparent hover:border-purple-200 dark:hover:border-purple-800'
+                                ? 'border-brand-600 ring-2 ring-brand-600/20 shadow-lg'
+                                : 'border-transparent hover:border-brand-200 dark:hover:border-brand-800'
                             }`}
                         onClick={() => togglePage(index)}
                     >
@@ -445,7 +445,7 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
                         {/* Rotation Badge */}
                         {page.rotation !== 0 && (
                             <div className="absolute top-1 right-1 z-10">
-                                <span className="px-1.5 py-0.5 text-xs font-semibold bg-purple-600 text-white rounded shadow-sm">
+                                <span className="px-1.5 py-0.5 text-xs font-semibold bg-brand-600 text-white rounded shadow-sm">
                                     {page.rotation}°
                                 </span>
                             </div>
@@ -453,7 +453,7 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
 
                         {/* Selection Indicator */}
                         {selectedPages.has(index) && (
-                            <div className="absolute top-1 right-1 z-20 bg-purple-600 text-white rounded-full p-0.5 shadow-sm">
+                            <div className="absolute top-1 right-1 z-20 bg-brand-600 text-white rounded-full p-0.5 shadow-sm">
                                 <Check className="h-3 w-3" />
                             </div>
                         )}
@@ -474,7 +474,7 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
                             <p className="text-xs text-muted-foreground">
                                 Page {index + 1}
                                 {page.rotation !== 0 && (
-                                    <span className="text-purple-600 font-medium"> • {page.rotation}°</span>
+                                    <span className="text-brand-600 font-medium"> • {page.rotation}°</span>
                                 )}
                             </p>
                         </div>
@@ -485,7 +485,7 @@ export function PdfRotator({ file, onReset }: PdfRotatorProps) {
             {/* Footer with tip */}
             {hasRotations && (
                 <div className="flex justify-center text-muted-foreground text-sm gap-2">
-                    <Check className="h-4 w-4 text-purple-600" />
+                    <Check className="h-4 w-4 text-brand-600" />
                     <span>Rotations ready - Click &quot;Apply Rotation&quot; to save</span>
                 </div>
             )}

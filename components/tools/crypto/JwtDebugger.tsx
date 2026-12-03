@@ -184,7 +184,7 @@ export function JwtDebugger({ title, description, features, useCases, faq }: Jwt
                     {/* Payload */}
                     <Card className="flex flex-col border overflow-hidden h-[400px]">
                         <div className="p-3 bg-muted/30 border-b flex items-center gap-2">
-                            <FileJson className="h-4 w-4 text-purple-500" />
+                            <FileJson className="h-4 w-4 text-brand-500" />
                             <span className="font-semibold text-sm">Payload</span>
                             <span className="text-xs text-muted-foreground ml-auto">Data Claims</span>
                         </div>

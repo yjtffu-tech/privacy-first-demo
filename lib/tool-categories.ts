@@ -76,7 +76,7 @@ export const toolCategories: ToolCategory[] = [
     label: 'Video Tools',
     description: 'GIF and video utilities that run in the browser',
     icon: 'Video',
-    color: 'bg-purple-500',
+    color: 'bg-brand-500',
   },
 ];
 
