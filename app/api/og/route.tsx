@@ -13,18 +13,40 @@ const categoryColors: Record<string, string> = {
     web: '#6366f1',   // indigo-500
 }
 
+// The endpoint is public and renders whatever text the query string carries, so
+// every value is bounded before it reaches the layout. Without these caps a long
+// string either overflows the canvas or inflates the response for no benefit.
+const LIMITS = { title: 90, description: 220, categoryLabel: 40 } as const
+
+function normalise(value: string | null, max: number, fallback: string): string {
+    if (!value) return fallback
+    const cleaned = value
+        // Control characters and line separators break the single-line heading.
+        .replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ')
+        .replace(/\s+/g, ' ')
+        .trim()
+    const clipped = Array.from(cleaned).slice(0, max).join('').trim()
+    return clipped || fallback
+}
+
 export async function GET(req: NextRequest) {
     try {
         const { searchParams } = new URL(req.url)
 
-        // Dynamic params
-        const title = searchParams.get('title') || 'Leyun Tools'
-        const description = searchParams.get('description') || "Free online tools that don't upload your files."
-        const category = searchParams.get('category') || 'web'
-        const categoryLabel = searchParams.get('categoryLabel') || ''
+        const title = normalise(searchParams.get('title'), LIMITS.title, 'Leyun Tools')
+        const description = normalise(
+            searchParams.get('description'),
+            LIMITS.description,
+            "Free online tools that don't upload your files."
+        )
+        // Only known categories can pick a palette; anything else falls back to
+        // the default brand category instead of injecting a colour.
+        const requestedCategory = searchParams.get('category') || 'web'
+        const category = Object.hasOwn(categoryColors, requestedCategory) ? requestedCategory : 'web'
+        const categoryLabel = normalise(searchParams.get('categoryLabel'), LIMITS.categoryLabel, '')
         const isHome = searchParams.get('home') === 'true'
 
-        const categoryColor = categoryColors[category] || '#7c3aed'
+        const categoryColor = categoryColors[category]
 
         return new ImageResponse(
             (
@@ -227,6 +249,8 @@ export async function GET(req: NextRequest) {
                 height: 630,
                 headers: {
                     'Cache-Control': 'public, max-age=86400, s-maxage=604800, stale-while-revalidate=86400',
+                    // An image is not a document; keep it out of the index.
+                    'X-Robots-Tag': 'noindex, noimageindex',
                 },
             }
         )
