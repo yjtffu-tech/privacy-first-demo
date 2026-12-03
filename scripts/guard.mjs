@@ -4,6 +4,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
+import { describeBuildOutput, findRenderedRoots } from './lib/build-output.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const distDir = process.env.NEXT_DIST_DIR || '.next'
@@ -87,22 +88,13 @@ if (expectIndexable) {
       if (legalPlaceholder.test(line)) failures.push(`Legal placeholder at ${rel}:${i + 1}: ${line.trim().slice(0, 120)}`)
     })
   }
-  const htmlRoots = [`${distDir}/server/app`, `${distDir}/server/pages`]
-  const rendered = []
-  // App Router emits one file per route under nested directories
-  // (server/app/tools/[category]/[slug].html), so a single-level readdir would
-  // only ever see the home page and miss every nested route.
-  const collectRendered = (dir) => {
-    for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
-      const full = path.join(dir, entry.name)
-      if (entry.isDirectory()) collectRendered(full)
-      else if (/\.(html|body|meta|rsc|xml)$/.test(entry.name)) rendered.push(full)
-    }
-  }
-  for (const rel of htmlRoots) {
-    const full = path.join(root, rel)
-    if (!fs.existsSync(full)) continue
-    collectRendered(full)
+  // The rendered pages are found rather than assumed: App Router emits one file
+  // per route under nested directories (server/app/tools/[category]/[slug].html),
+  // and Vercel repackages them into .vercel/output/static while the build runs.
+  const renderedRoots = findRenderedRoots(root, distDir)
+  const rendered = renderedRoots.length > 0 ? renderedRoots[0].files : []
+  if (rendered.length === 0) {
+    failures.push(`no rendered HTML to guard\n${describeBuildOutput(root, distDir)}`)
   }
   if (rendered.length > 0 && !rendered.some((file) => /[\\/]tools[\\/]/.test(file))) {
     warnings.push('Guard found no nested /tools/ route in the build output; the noindex scan may be incomplete')
@@ -132,15 +124,41 @@ if (expectIndexable) {
   //   - /alternatives and its children: unverified comparison copy.
   //   - Next.js default 404 / _not-found: search engines should not index errors.
   const intentionallyHidden = /alternatives|_not-found|pages[\\/]404/
+  // A category landing page is only indexable when enough of its tools are, so
+  // /tools/date is deliberately noindex while /tools/pdf is not. The counts come
+  // from the generated index, which is a plain JSON-per-line file this script can
+  // read without a TypeScript loader.
+  const minIndexable = Number((launchLayer.match(/MIN_INDEXABLE_TOOLS_PER_CATEGORY = (\d+)/) ?? [])[1] ?? 3)
+  const categoryCounts = new Map()
+  const indexSource = fs.readFileSync(path.join(root, 'lib/tool-index.generated.ts'), 'utf8')
+  for (const match of indexSource.matchAll(/"slug":"([^"]+)","category":"([^"]+)"/g)) {
+    const [, slug, category] = match
+    const current = categoryCounts.get(category) ?? { total: 0, indexable: 0 }
+    current.total += 1
+    if (indexable.has(slug)) current.indexable += 1
+    categoryCounts.set(category, current)
+  }
+  const indexableCategories = new Set(
+    [...categoryCounts].filter(([, counts]) => counts.indexable >= minIndexable).map(([category]) => category),
+  )
+  // tools/<category>.html or .rsc — exactly one segment below /tools.
+  const categorySlugOf = (rel) => {
+    const parts = rel.split(/[\\/]/).filter(Boolean)
+    const at = parts.indexOf('tools')
+    if (at === -1 || parts.length !== at + 2) return null
+    return parts[at + 1].replace(/\.(html|body|meta|rsc|xml)$/, '')
+  }
+
   for (const file of rendered) {
     const rel = path.relative(root, file)
     if (intentionallyHidden.test(rel)) continue
     const slug = toolSlugOf(rel)
     if (slug && indexable.size > 0 && !indexable.has(slug)) continue
+    const category = slug ? null : categorySlugOf(rel)
+    if (category && !indexableCategories.has(category)) continue
     const text = fs.readFileSync(file, 'utf8')
     if (/noindex|TEMPORARY/i.test(text)) failures.push(`Rendered output contains noindex: ${rel}`)
   }
-  if (rendered.length === 0) warnings.push('No rendered HTML files found; run `next build` before the guard')
 }
 
 if (failures.length) {
