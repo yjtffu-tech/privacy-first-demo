@@ -14,19 +14,31 @@ const categoryColors: Record<string, string> = {
 }
 
 // The endpoint is public and renders whatever text the query string carries, so
-// every value is bounded before it reaches the layout. Without these caps a long
-// string either overflows the canvas or inflates the response for no benefit.
-const LIMITS = { title: 90, description: 220, categoryLabel: 40 } as const
+// every value is bounded before it reaches the layout. The caps are sized to the
+// canvas: a 60-character heading is the most that still fits in the vertical
+// room between the header and the footer after type steps down.
+const LIMITS = { title: 60, description: 120, categoryLabel: 40 } as const
 
-function normalise(value: string | null, max: number, fallback: string): string {
+function normalise(value: string | null, max: number, fallback: string, ellipsis = false): string {
     if (!value) return fallback
     const cleaned = value
         // Control characters and line separators break the single-line heading.
         .replace(/[\u0000-\u001f\u007f\u2028\u2029]/g, ' ')
         .replace(/\s+/g, ' ')
         .trim()
-    const clipped = Array.from(cleaned).slice(0, max).join('').trim()
-    return clipped || fallback
+    const chars = Array.from(cleaned)
+    const clipped = chars.slice(0, max).join('').trim()
+    const text = chars.length > max && ellipsis ? `${clipped}…` : clipped
+    return text || fallback
+}
+
+// Type steps down as the heading grows. A 90px heading only leaves room for one
+// short line between the 70px header and the footer, so longer titles would
+// otherwise wrap into both and collide with the category pill or the footer row.
+function headingSize(title: string, isHome: boolean): number {
+    const length = Array.from(title).length
+    if (isHome) return length <= 22 ? 110 : length <= 32 ? 88 : length <= 45 ? 68 : 54
+    return length <= 16 ? 90 : length <= 24 ? 72 : length <= 34 ? 56 : 44
 }
 
 export async function GET(req: NextRequest) {
@@ -37,7 +49,8 @@ export async function GET(req: NextRequest) {
         const description = normalise(
             searchParams.get('description'),
             LIMITS.description,
-            "Free online tools that don't upload your files."
+            "Free online tools that don't upload your files.",
+            true
         )
         // Only known categories can pick a palette; anything else falls back to
         // the default brand category instead of injecting a colour.
@@ -65,7 +78,7 @@ export async function GET(req: NextRequest) {
                         `,
                         backgroundSize: '100% 100%, 100% 100%, 40px 40px',
                         color: 'white',
-                        padding: '80px',
+                        padding: '64px',
                         fontFamily: 'sans-serif',
                         position: 'relative',
                         overflow: 'hidden',
@@ -76,7 +89,7 @@ export async function GET(req: NextRequest) {
                     <div style={{ position: 'absolute', bottom: '-80px', left: '20%', width: '300px', height: '300px', borderRadius: '50%', backgroundColor: '#4f46e510', filter: 'blur(60px)' }} />
 
                     {/* Header/Branding */}
-                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '40px', position: 'relative' }}>
+                    <div style={{ display: 'flex', alignItems: 'center', marginBottom: '32px', position: 'relative' }}>
                         <div
                             style={{
                                 display: 'flex',
@@ -114,19 +127,19 @@ export async function GET(req: NextRequest) {
 
                     {/* Content Area */}
                     <div style={{ display: 'flex', flexDirection: 'row', flex: 1, alignItems: 'center', position: 'relative' }}>
-                        <div style={{ display: 'flex', flexDirection: 'column', flex: isHome ? 1 : 0.7, justifyContent: 'center' }}>
+                        <div style={{ display: 'flex', flexDirection: 'column', flex: isHome ? 1 : 0.7, minWidth: 0, justifyContent: 'center' }}>
                             {!isHome && categoryLabel && (
                                 <div
                                     style={{
                                         display: 'flex',
-                                        padding: '8px 20px',
+                                        padding: '6px 18px',
                                         borderRadius: '9999px',
                                         backgroundColor: `${categoryColor}20`,
                                         border: `1.5px solid ${categoryColor}40`,
                                         color: categoryColor,
-                                        fontSize: '18px',
+                                        fontSize: '16px',
                                         fontWeight: '700',
-                                        marginBottom: '32px',
+                                        marginBottom: '20px',
                                         alignSelf: 'flex-start',
                                         textTransform: 'uppercase',
                                         letterSpacing: '0.1em',
@@ -138,14 +151,16 @@ export async function GET(req: NextRequest) {
 
                             <h1
                                 style={{
-                                    fontSize: isHome ? '110px' : '90px',
+                                    fontSize: `${headingSize(title, isHome)}px`,
                                     fontWeight: '900',
-                                    margin: '0 0 24px 0',
+                                    margin: '0 0 16px 0',
                                     backgroundImage: 'linear-gradient(to bottom right, #ffffff 30%, #94a3b8)',
                                     backgroundClip: 'text',
                                     color: 'transparent',
-                                    lineHeight: '1',
-                                    letterSpacing: '-0.04em',
+                                    lineHeight: '1.05',
+                                    letterSpacing: '-0.03em',
+                                    maxWidth: '100%',
+                                    wordBreak: 'break-word',
                                 }}
                             >
                                 {title}
@@ -153,12 +168,16 @@ export async function GET(req: NextRequest) {
 
                             <p
                                 style={{
-                                    fontSize: '34px',
+                                    fontSize: '30px',
                                     color: '#94a3b8',
                                     margin: 0,
-                                    maxWidth: isHome ? '1000px' : '750px',
-                                    lineHeight: '1.4',
+                                    maxWidth: isHome ? '1000px' : '720px',
+                                    lineHeight: '1.35',
                                     fontWeight: '400',
+                                    // Two lines is all the vertical budget allows; longer
+                                    // copy is clipped rather than pushed into the footer.
+                                    maxHeight: '81px',
+                                    overflow: 'hidden',
                                 }}
                             >
                                 {description}
