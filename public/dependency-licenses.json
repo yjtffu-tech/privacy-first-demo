@@ -1,9 +1,23 @@
 {
+  "@babel/runtime@7.28.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/babel/babel",
+    "publisher": "The Babel Team (https://babel.dev/team)"
+  },
   "@cantoo/pdf-lib@2.11.1": {
     "licenses": "MIT",
     "repository": "https://github.com/cantoo-scribe/pdf-lib",
-    "publisher": "Andrew Dillon",
-    "email": "andrew.dillon.j@gmail.com"
+    "publisher": "Andrew Dillon"
+  },
+  "@date-fns/tz@1.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/date-fns/tz",
+    "publisher": "Sasha Koss"
+  },
+  "@dnd-kit/accessibility@3.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/clauderic/dnd-kit",
+    "publisher": "Claudéric Demers"
   },
   "@dnd-kit/core@6.3.1": {
     "licenses": "MIT",
@@ -23,26 +37,56 @@
   "@ffmpeg/ffmpeg@0.12.15": {
     "licenses": "MIT",
     "repository": "https://github.com/ffmpegwasm/ffmpeg.wasm",
-    "publisher": "Jerome Wu",
-    "email": "jeromewus@gmail.com"
+    "publisher": "Jerome Wu"
   },
   "@ffmpeg/util@0.12.2": {
     "licenses": "MIT",
     "repository": "https://github.com/ffmpegwasm/ffmpeg.wasm",
-    "publisher": "Jerome Wu",
-    "email": "jeromewus@gmail.com"
+    "publisher": "Jerome Wu"
   },
   "@hookform/resolvers@3.10.0": {
     "licenses": "MIT",
     "repository": "https://github.com/react-hook-form/resolvers",
-    "publisher": "bluebill1049",
-    "email": "bluebill1049@hotmail.com"
+    "publisher": "bluebill1049"
+  },
+  "@jsep-plugin/assignment@1.3.0": {
+    "licenses": "MIT",
+    "repository": "EricSmekens/jsep",
+    "publisher": "Shelly (https://github.com/6utt3rfly)"
+  },
+  "@jsep-plugin/regex@1.0.4": {
+    "licenses": "MIT",
+    "repository": "EricSmekens/jsep",
+    "publisher": "Shelly (https://github.com/6utt3rfly)"
+  },
+  "@monaco-editor/loader@1.7.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/suren-atoyan/monaco-loader",
+    "publisher": "Suren Atoyan"
   },
   "@monaco-editor/react@4.7.0": {
     "licenses": "MIT",
     "repository": "https://github.com/suren-atoyan/monaco-react",
-    "publisher": "Suren Atoyan",
-    "email": "contact@surenatoyan.com"
+    "publisher": "Suren Atoyan"
+  },
+  "@next/env@16.4.6": {
+    "licenses": "MIT",
+    "repository": "https://github.com/vercel/next.js",
+    "publisher": "Next.js Team"
+  },
+  "@one-ini/wasm@0.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/one-ini/core"
+  },
+  "@pdf-lib/standard-fonts@1.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/Hopding/standard-fonts",
+    "publisher": "Andrew Dillon"
+  },
+  "@pdf-lib/upng@1.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/Hopding/upng",
+    "publisher": "photopea (https://github.com/photopea)"
   },
   "@radix-ui/react-accordion@1.2.2": {
     "licenses": "MIT",
@@ -152,9 +196,10 @@
     "licenses": "MIT",
     "repository": "https://github.com/radix-ui/primitives"
   },
-  "@tailwindcss/postcss@4.1.18": {
-    "licenses": "MIT",
-    "repository": "https://github.com/tailwindlabs/tailwindcss"
+  "@swc/helpers@0.5.23": {
+    "licenses": "Apache-2.0",
+    "repository": "https://github.com/swc-project/swc",
+    "publisher": "강동윤"
   },
   "@types/bcryptjs@3.0.0": {
     "licenses": "MIT"
@@ -163,18 +208,47 @@
     "licenses": "MIT",
     "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
-  "@types/diff@8.0.0": {
-    "licenses": "MIT"
+  "@types/d3-array@3.2.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-color@3.1.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-ease@3.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-interpolate@3.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-path@3.1.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-scale@4.0.9": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-shape@3.1.8": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-time@3.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
+  },
+  "@types/d3-timer@3.0.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
   "@types/js-beautify@1.14.3": {
     "licenses": "MIT",
     "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
   "@types/js-yaml@4.0.9": {
-    "licenses": "MIT",
-    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
-  },
-  "@types/jsbarcode@3.11.4": {
     "licenses": "MIT",
     "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
@@ -186,145 +260,305 @@
     "licenses": "MIT",
     "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
-  "@types/qrcode@1.5.6": {
-    "licenses": "MIT",
-    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
-  },
-  "@types/react-dom@19.2.3": {
-    "licenses": "MIT",
-    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
-  },
-  "@types/react@19.2.8": {
-    "licenses": "MIT",
-    "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
-  },
   "@types/ua-parser-js@0.7.39": {
     "licenses": "MIT",
     "repository": "https://github.com/DefinitelyTyped/DefinitelyTyped"
   },
-  "@zxing/library@0.23.0": {
-    "licenses": "Apache-2.0",
-    "repository": "https://github.com/zxing-js/library"
+  "abbrev@2.0.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/npm/abbrev-js",
+    "publisher": "GitHub Inc."
   },
-  "audio-decode@3.12.0": {
+  "ansi-regex@5.0.1": {
     "licenses": "MIT",
-    "repository": "https://github.com/audiojs/decode",
-    "publisher": "Dmitry Iv.",
-    "email": "dfcreative@gmail.com"
+    "repository": "chalk/ansi-regex",
+    "publisher": "Sindre Sorhus"
+  },
+  "ansi-styles@4.3.0": {
+    "licenses": "MIT",
+    "repository": "chalk/ansi-styles",
+    "publisher": "Sindre Sorhus"
+  },
+  "argparse@2.0.1": {
+    "licenses": "Python-2.0",
+    "repository": "nodeca/argparse"
   },
   "autoprefixer@10.4.23": {
     "licenses": "MIT",
-    "repository": "https://github.com/postcss/autoprefixer",
-    "publisher": "Andrey Sitnik",
-    "email": "andrey@sitnik.ru"
+    "repository": "postcss/autoprefixer",
+    "publisher": "Andrey Sitnik"
+  },
+  "balanced-match@4.0.4": {
+    "licenses": "MIT",
+    "repository": "git://github.com/juliangruber/balanced-match"
   },
   "bcryptjs@3.0.3": {
     "licenses": "BSD-3-Clause",
     "repository": "https://github.com/dcodeIO/bcrypt.js",
-    "publisher": "Daniel Wirtz",
-    "email": "dcode@dcode.io"
+    "publisher": "Daniel Wirtz"
+  },
+  "brace-expansion@5.1.2": {
+    "licenses": "MIT",
+    "repository": "https://github.com/juliangruber/brace-expansion"
+  },
+  "browserslist@4.29.6": {
+    "licenses": "MIT",
+    "repository": "browserslist/browserslist",
+    "publisher": "Andrey Sitnik"
+  },
+  "camelcase@5.3.1": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/camelcase",
+    "publisher": "Sindre Sorhus"
+  },
+  "caniuse-lite@1.0.30001764": {
+    "licenses": "CC-BY-4.0",
+    "repository": "browserslist/caniuse-lite",
+    "publisher": "Ben Briggs"
+  },
+  "caniuse-lite@1.0.30001829": {
+    "licenses": "CC-BY-4.0",
+    "repository": "browserslist/caniuse-lite",
+    "publisher": "Ben Briggs"
   },
   "class-variance-authority@0.7.1": {
     "licenses": "Apache-2.0",
     "repository": "https://github.com/joe-bell/cva",
-    "publisher": "Joe Bell",
-    "url": "https://joebell.co.uk"
+    "publisher": "Joe Bell (https://joebell.co.uk)"
+  },
+  "cliui@6.0.0": {
+    "licenses": "ISC",
+    "repository": "http://github.com/yargs/cliui",
+    "publisher": "Ben Coe"
   },
   "clsx@2.1.1": {
     "licenses": "MIT",
-    "repository": "https://github.com/lukeed/clsx",
-    "publisher": "Luke Edwards",
-    "email": "luke.edwards05@gmail.com",
-    "url": "https://lukeed.com"
+    "repository": "lukeed/clsx",
+    "publisher": "Luke Edwards"
   },
   "cmdk@1.0.4": {
     "licenses": "MIT",
     "repository": "https://github.com/pacocoursey/cmdk",
-    "publisher": "Paco",
-    "url": "https://github.com/pacocoursey"
+    "publisher": "Paco"
+  },
+  "color-convert@2.0.1": {
+    "licenses": "MIT",
+    "repository": "Qix-/color-convert",
+    "publisher": "Heather Arthur"
+  },
+  "color-name@1.1.4": {
+    "licenses": "MIT",
+    "repository": "git@github.com:colorjs/color-name",
+    "publisher": "DY"
+  },
+  "commander@2.20.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/tj/commander.js",
+    "publisher": "TJ Holowaychuk"
+  },
+  "config-chain@1.1.13": {
+    "licenses": "MIT",
+    "repository": "https://github.com/dominictarr/config-chain",
+    "publisher": "Dominic Tarr"
+  },
+  "core-util-is@1.0.3": {
+    "licenses": "MIT",
+    "repository": "git://github.com/isaacs/core-util-is",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "cross-spawn@7.1.2": {
+    "licenses": "MIT",
+    "repository": "git@github.com:moxystudio/node-cross-spawn",
+    "publisher": "André Cruz"
   },
   "crypto-js@4.2.0": {
     "licenses": "MIT",
-    "repository": "https://github.com/brix/crypto-js",
-    "publisher": "Evan Vosberg",
-    "url": "http://github.com/evanvosberg"
+    "repository": "http://github.com/brix/crypto-js",
+    "publisher": "Evan Vosberg"
+  },
+  "csstype@3.2.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/frenic/csstype",
+    "publisher": "Fredrik Nicol"
+  },
+  "date-fns-jalali@4.1.0-0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/date-fns-jalali/date-fns-jalali"
   },
   "date-fns@4.1.0": {
     "licenses": "MIT",
     "repository": "https://github.com/date-fns/date-fns"
   },
+  "decamelize@1.2.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/decamelize",
+    "publisher": "Sindre Sorhus"
+  },
+  "decimal.js-light@2.5.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/MikeMcl/decimal.js-light",
+    "publisher": "Michael Mclaughlin"
+  },
   "diff@8.0.3": {
     "licenses": "BSD-3-Clause",
     "repository": "https://github.com/kpdecker/jsdiff"
   },
+  "dijkstrajs@1.0.3": {
+    "licenses": "MIT",
+    "repository": "git://github.com/tcort/dijkstrajs"
+  },
+  "discontinuous-range@1.0.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/dtudury/discontinuous-range",
+    "publisher": "David Tudury"
+  },
+  "dom-helpers@5.2.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/react-bootstrap/dom-helpers",
+    "publisher": "Jason Quense"
+  },
   "dompurify@3.5.0": {
     "licenses": "(MPL-2.0 OR Apache-2.0)",
-    "repository": "https://github.com/cure53/DOMPurify",
-    "publisher": "Dr.-Ing. Mario Heiderich, Cure53",
-    "email": "mario@cure53.de",
-    "url": "https://cure53.de/"
+    "repository": "git://github.com/cure53/DOMPurify",
+    "publisher": "Dr.-Ing. Mario Heiderich, Cure53"
+  },
+  "editorconfig@1.0.4": {
+    "licenses": "MIT",
+    "repository": "git://github.com/editorconfig/editorconfig-core-js",
+    "publisher": "EditorConfig Team"
+  },
+  "electron-to-chromium@1.5.497": {
+    "licenses": "ISC",
+    "repository": "https://github.com/Kilian/electron-to-chromium",
+    "publisher": "Kilian Valkhof"
   },
   "embla-carousel-react@8.5.1": {
     "licenses": "MIT",
     "repository": "https://github.com/davidjerleke/embla-carousel",
     "publisher": "David Jerleke"
   },
-  "eslint-config-next@16.4.6": {
+  "embla-carousel-reactive-utils@8.5.1": {
     "licenses": "MIT",
-    "repository": "https://github.com/vercel/next.js"
+    "repository": "https://github.com/davidjerleke/embla-carousel",
+    "publisher": "David Jerleke"
   },
-  "eslint@10.16.0": {
+  "embla-carousel@8.5.1": {
     "licenses": "MIT",
-    "repository": "https://github.com/eslint/eslint",
-    "publisher": "Nicholas C. Zakas",
-    "email": "nicholas+npm@nczconsulting.com"
+    "repository": "https://github.com/davidjerleke/embla-carousel",
+    "publisher": "David Jerleke"
   },
-  "exifr@7.1.3": {
+  "emoji-regex@8.0.0": {
     "licenses": "MIT",
-    "repository": "https://github.com/MikeKovarik/exifr",
-    "publisher": "Mike Kovarik"
+    "repository": "https://github.com/mathiasbynens/emoji-regex",
+    "publisher": "Mathias Bynens"
+  },
+  "eventemitter3@4.0.7": {
+    "licenses": "MIT",
+    "repository": "git://github.com/primus/eventemitter3",
+    "publisher": "Arnout Kazemier"
   },
   "fast-xml-parser@5.12.1": {
     "licenses": "MIT",
     "repository": "https://github.com/NaturalIntelligence/fast-xml-parser",
-    "publisher": "Amit Gupta",
-    "url": "https://solothought.com"
+    "publisher": "Amit Gupta (https://solothought.com)"
+  },
+  "find-up@4.1.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/find-up",
+    "publisher": "Sindre Sorhus"
+  },
+  "foreground-child@3.3.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/tapjs/foreground-child",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "fraction.js@5.3.4": {
+    "licenses": "MIT",
+    "repository": "ssh://git@github.com/rawify/Fraction.js",
+    "publisher": "Robert Eisele"
+  },
+  "get-caller-file@2.0.5": {
+    "licenses": "ISC",
+    "repository": "https://github.com/stefanpenner/get-caller-file",
+    "publisher": "Stefan Penner"
   },
   "gifenc@1.0.3": {
     "licenses": "MIT",
-    "repository": "https://github.com/mattdesl/gifenc",
-    "publisher": "Matt DesLauriers",
-    "email": "dave.des@gmail.com",
-    "url": "https://github.com/mattdesl"
+    "repository": "git://github.com/mattdesl/gifenc",
+    "publisher": "Matt DesLauriers"
   },
   "gifuct-js@2.1.2": {
     "licenses": "MIT",
     "repository": "https://github.com/matt-way/gifuct-js",
     "publisher": "Matt Way"
   },
+  "glob@10.5.0": {
+    "licenses": "ISC",
+    "repository": "git://github.com/isaacs/node-glob",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "immediate@3.0.6": {
+    "licenses": "MIT",
+    "repository": "git://github.com/calvinmetcalf/immediate"
+  },
+  "inherits@2.0.4": {
+    "licenses": "ISC",
+    "repository": "git://github.com/isaacs/inherits"
+  },
+  "ini@1.3.8": {
+    "licenses": "ISC",
+    "repository": "git://github.com/isaacs/ini",
+    "publisher": "Isaac Z. Schlueter"
+  },
   "input-otp@1.4.1": {
     "licenses": "MIT",
     "repository": "https://github.com/guilhermerodz/input-otp",
-    "publisher": "Guilherme Rodz",
-    "email": "g@rodz.dev"
+    "publisher": "Guilherme Rodz"
   },
-  "jpeg-js@0.4.4": {
-    "licenses": "BSD-3-Clause",
-    "repository": "https://github.com/eugeneware/jpeg-js",
-    "publisher": "Eugene Ware",
-    "email": "eugene@noblesamurai.com"
+  "is-fullwidth-code-point@3.0.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/is-fullwidth-code-point",
+    "publisher": "Sindre Sorhus"
+  },
+  "isarray@1.0.0": {
+    "licenses": "MIT",
+    "repository": "git://github.com/juliangruber/isarray",
+    "publisher": "Julian Gruber"
+  },
+  "isexe@2.0.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/isaacs/isexe",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "jackspeak@3.4.3": {
+    "licenses": "BlueOak-1.0.0",
+    "repository": "https://github.com/isaacs/jackspeak",
+    "publisher": "Isaac Z. Schlueter"
   },
   "js-beautify@1.15.4": {
     "licenses": "MIT",
-    "repository": "https://github.com/beautifier/js-beautify",
-    "publisher": "Einar Lielmanis",
-    "email": "einar@beautifier.io"
+    "repository": "git://github.com/beautifier/js-beautify",
+    "publisher": "Einar Lielmanis"
+  },
+  "js-binary-schema-parser@2.0.3": {
+    "licenses": "MIT",
+    "repository": "https://github.com/matt-way/jsBinarySchemaParser",
+    "publisher": "Matt Way"
+  },
+  "js-cookie@3.0.8": {
+    "licenses": "MIT",
+    "repository": "git://github.com/js-cookie/js-cookie",
+    "publisher": "Klaus Hartl"
+  },
+  "js-tokens@4.0.0": {
+    "licenses": "MIT",
+    "repository": "lydell/js-tokens",
+    "publisher": "Simon Lydell"
   },
   "js-yaml@4.3.2": {
     "licenses": "MIT",
-    "repository": "https://github.com/nodeca/js-yaml",
-    "publisher": "Vladimir Zapparov",
-    "email": "dervus.grim@gmail.com"
+    "repository": "nodeca/js-yaml",
+    "publisher": "Vladimir Zapparov"
   },
   "jsbarcode@3.12.3": {
     "licenses": "MIT",
@@ -333,24 +567,32 @@
   },
   "jsonpath-plus@11.1.1": {
     "licenses": "MIT",
-    "repository": "https://github.com/s3u/JSONPath",
+    "repository": "git://github.com/s3u/JSONPath",
     "publisher": "Stefan Goessner"
-  },
-  "jsqr@1.4.0": {
-    "licenses": "Apache-2.0",
-    "repository": "https://github.com/cozmo/jsQR"
   },
   "jszip@3.10.2": {
     "licenses": "(MIT OR GPL-3.0-or-later)",
     "repository": "https://github.com/Stuk/jszip",
-    "publisher": "Stuart Knightley",
-    "email": "stuart@stuartk.com"
+    "publisher": "Stuart Knightley"
   },
-  "license-checker@25.0.1": {
-    "licenses": "BSD-3-Clause",
-    "repository": "https://github.com/davglass/license-checker",
-    "publisher": "Dav Glass",
-    "email": "davglass@gmail.com"
+  "lie@3.3.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/calvinmetcalf/lie"
+  },
+  "locate-path@5.0.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/locate-path",
+    "publisher": "Sindre Sorhus"
+  },
+  "lodash@4.18.1": {
+    "licenses": "MIT",
+    "repository": "lodash/lodash",
+    "publisher": "John-David Dalton"
+  },
+  "loose-envify@1.4.0": {
+    "licenses": "MIT",
+    "repository": "git://github.com/zertosh/loose-envify",
+    "publisher": "Andres Suarez"
   },
   "lucide-react@0.454.0": {
     "licenses": "ISC",
@@ -362,16 +604,35 @@
     "repository": "https://github.com/markedjs/marked",
     "publisher": "Christopher Jeffrey"
   },
+  "minimatch@9.0.7": {
+    "licenses": "ISC",
+    "repository": "git://github.com/isaacs/minimatch",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "minipass@7.1.2": {
+    "licenses": "ISC",
+    "repository": "https://github.com/isaacs/minipass",
+    "publisher": "Isaac Z. Schlueter"
+  },
   "monaco-editor@0.52.2": {
     "licenses": "MIT",
     "repository": "https://github.com/microsoft/monaco-editor",
     "publisher": "Microsoft Corporation"
   },
-  "music-metadata@13.0.1": {
+  "moo@0.5.2": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/tjvr/moo",
+    "publisher": "Tim Radvan"
+  },
+  "nanoid@3.3.18": {
     "licenses": "MIT",
-    "repository": "https://github.com/Borewit/music-metadata",
-    "publisher": "Borewit",
-    "url": "https://github.com/Borewit"
+    "repository": "ai/nanoid",
+    "publisher": "Andrey Sitnik"
+  },
+  "nearley@2.20.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/hardmath123/nearley",
+    "publisher": "Hardmath123"
   },
   "next-themes@0.4.6": {
     "licenses": "MIT",
@@ -379,50 +640,133 @@
   },
   "next@16.4.6": {
     "licenses": "MIT",
-    "repository": "https://github.com/vercel/next.js"
+    "repository": "vercel/next.js"
+  },
+  "node-releases@2.0.67": {
+    "licenses": "MIT",
+    "repository": "https://github.com/chicoxyzzy/node-releases",
+    "publisher": "Sergey Rubanov"
+  },
+  "nopt@7.2.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/npm/nopt",
+    "publisher": "GitHub Inc."
+  },
+  "object-assign@4.1.1": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/object-assign",
+    "publisher": "Sindre Sorhus"
+  },
+  "p-limit@2.3.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/p-limit",
+    "publisher": "Sindre Sorhus"
+  },
+  "p-locate@4.1.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/p-locate",
+    "publisher": "Sindre Sorhus"
+  },
+  "p-try@2.2.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/p-try",
+    "publisher": "Sindre Sorhus"
+  },
+  "package-json-from-dist@1.0.1": {
+    "licenses": "BlueOak-1.0.0",
+    "repository": "https://github.com/isaacs/package-json-from-dist",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "pako@1.0.11": {
+    "licenses": "(MIT AND Zlib)",
+    "repository": "nodeca/pako"
   },
   "papaparse@5.5.3": {
     "licenses": "MIT",
     "repository": "https://github.com/mholt/PapaParse",
-    "publisher": "Matthew Holt",
-    "url": "https://twitter.com/mholt6"
+    "publisher": "Matthew Holt"
+  },
+  "path-exists@4.0.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/path-exists",
+    "publisher": "Sindre Sorhus"
+  },
+  "path-key@3.1.1": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/path-key",
+    "publisher": "Sindre Sorhus"
+  },
+  "path-scurry@1.11.1": {
+    "licenses": "BlueOak-1.0.0",
+    "repository": "https://github.com/isaacs/path-scurry",
+    "publisher": "Isaac Z. Schlueter"
   },
   "pdf-lib@1.17.1": {
     "licenses": "MIT",
     "repository": "https://github.com/Hopding/pdf-lib",
-    "publisher": "Andrew Dillon",
-    "email": "andrew.dillon.j@gmail.com"
+    "publisher": "Andrew Dillon"
   },
   "pdfjs-dist@5.4.530": {
     "licenses": "Apache-2.0",
     "repository": "https://github.com/mozilla/pdf.js"
   },
-  "piexifjs@1.0.6": {
-    "licenses": "MIT",
-    "repository": "https://github.com/hMatoba/piexifjs",
-    "publisher": "hMatoba"
+  "picocolors@1.1.1": {
+    "licenses": "ISC",
+    "repository": "alexeyraspopov/picocolors",
+    "publisher": "Alexey Raspopov"
   },
-  "pngjs@7.0.0": {
+  "pngjs@5.0.0": {
     "licenses": "MIT",
-    "repository": "https://github.com/pngjs/pngjs"
+    "repository": "git://github.com/lukeapage/pngjs"
+  },
+  "postcss-value-parser@4.2.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/TrySound/postcss-value-parser",
+    "publisher": "Bogdan Chadkin"
+  },
+  "postcss@8.5.23": {
+    "licenses": "MIT",
+    "repository": "postcss/postcss",
+    "publisher": "Andrey Sitnik"
   },
   "postcss@8.5.34": {
     "licenses": "MIT",
-    "repository": "https://github.com/postcss/postcss",
-    "publisher": "Andrey Sitnik",
-    "email": "andrey@sitnik.es"
+    "repository": "postcss/postcss",
+    "publisher": "Andrey Sitnik"
+  },
+  "process-nextick-args@2.0.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/calvinmetcalf/process-nextick-args",
+    "publisher": ""
+  },
+  "prop-types@15.8.1": {
+    "licenses": "MIT",
+    "repository": "facebook/prop-types"
+  },
+  "proto-list@1.2.4": {
+    "licenses": "ISC",
+    "repository": "https://github.com/isaacs/proto-list",
+    "publisher": "Isaac Z. Schlueter"
   },
   "qrcode@1.5.4": {
     "licenses": "MIT",
-    "repository": "https://github.com/soldair/node-qrcode",
-    "publisher": "Ryan Day",
-    "email": "soldair@gmail.com"
+    "repository": "git://github.com/soldair/node-qrcode",
+    "publisher": "Ryan Day"
+  },
+  "railroad-diagrams@1.0.0": {
+    "licenses": "CC0-1.0",
+    "repository": "https://github.com/tabatkins/railroad-diagrams",
+    "publisher": "Tab Atkins Jr."
+  },
+  "randexp@0.4.6": {
+    "licenses": "MIT",
+    "repository": "git://github.com/fent/randexp.js",
+    "publisher": "Roly Fentanes (https://github.com/fent)"
   },
   "react-day-picker@9.8.0": {
     "licenses": "MIT",
     "repository": "https://github.com/gpbl/react-day-picker",
-    "publisher": "Giampaolo Bellavite",
-    "email": "io@gpbl.dev"
+    "publisher": "Giampaolo Bellavite"
   },
   "react-dom@19.2.9": {
     "licenses": "MIT",
@@ -431,34 +775,134 @@
   "react-hook-form@7.71.1": {
     "licenses": "MIT",
     "repository": "https://github.com/react-hook-form/react-hook-form",
-    "publisher": "Beier",
-    "email": "bluebill1049@hotmail.com",
-    "url": "Bill"
+    "publisher": "Beier(Bill) Luo"
+  },
+  "react-is@16.13.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/react"
+  },
+  "react-is@18.3.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/react"
   },
   "react-resizable-panels@2.1.9": {
     "licenses": "MIT",
     "repository": "https://github.com/bvaughn/react-resizable-panels",
-    "publisher": "Brian Vaughn",
-    "email": "brian.david.vaughn@gmail.com"
+    "publisher": "Brian Vaughn"
+  },
+  "react-smooth@4.0.4": {
+    "licenses": "MIT",
+    "repository": "https://github.com/recharts/react-smooth",
+    "publisher": "JasonHzq"
+  },
+  "react-transition-group@4.4.5": {
+    "licenses": "BSD-3-Clause",
+    "repository": "https://github.com/reactjs/react-transition-group",
+    "publisher": ""
   },
   "react@19.2.9": {
     "licenses": "MIT",
     "repository": "https://github.com/react/react"
+  },
+  "readable-stream@2.3.8": {
+    "licenses": "MIT",
+    "repository": "git://github.com/nodejs/readable-stream"
+  },
+  "recharts-scale@0.4.5": {
+    "licenses": "MIT",
+    "repository": "https://github.com/recharts/recharts-scale",
+    "publisher": "recharts group"
   },
   "recharts@2.15.4": {
     "licenses": "MIT",
     "repository": "https://github.com/recharts/recharts",
     "publisher": "recharts group"
   },
+  "require-directory@2.1.1": {
+    "licenses": "MIT",
+    "repository": "git://github.com/troygoode/node-require-directory",
+    "publisher": "Troy Goode"
+  },
+  "require-main-filename@2.0.0": {
+    "licenses": "ISC",
+    "repository": "ssh://git@github.com/yargs/require-main-filename",
+    "publisher": "Ben Coe"
+  },
+  "ret@0.1.15": {
+    "licenses": "MIT",
+    "repository": "git://github.com/fent/ret.js",
+    "publisher": "Roly Fentanes (https://github.com/fent)"
+  },
+  "safe-buffer@5.1.2": {
+    "licenses": "MIT",
+    "repository": "git://github.com/feross/safe-buffer",
+    "publisher": "Feross Aboukhadijeh"
+  },
+  "scheduler@0.27.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/facebook/react"
+  },
+  "semver@7.7.3": {
+    "licenses": "ISC",
+    "repository": "https://github.com/npm/node-semver",
+    "publisher": "GitHub Inc."
+  },
+  "set-blocking@2.0.0": {
+    "licenses": "ISC",
+    "repository": "https://github.com/yargs/set-blocking",
+    "publisher": "Ben Coe"
+  },
+  "setimmediate@1.0.5": {
+    "licenses": "MIT",
+    "repository": "YuzuJS/setImmediate",
+    "publisher": "YuzuJS"
+  },
+  "shebang-command@2.0.0": {
+    "licenses": "MIT",
+    "repository": "kevva/shebang-command",
+    "publisher": "Kevin Mårtensson"
+  },
+  "shebang-regex@3.0.0": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/shebang-regex",
+    "publisher": "Sindre Sorhus"
+  },
   "sonner@1.7.4": {
     "licenses": "MIT",
     "repository": "https://github.com/emilkowalski/sonner",
-    "publisher": "Emil Kowalski",
-    "email": "e@emilkowal.ski"
+    "publisher": "Emil Kowalski"
+  },
+  "source-map-js@1.3.0": {
+    "licenses": "BSD-3-Clause",
+    "repository": "7rulnik/source-map-js",
+    "publisher": "Valentin 7rulnik Semirulnik"
   },
   "sql-formatter@15.7.0": {
     "licenses": "MIT",
     "repository": "https://github.com/sql-formatter-org/sql-formatter"
+  },
+  "state-local@1.0.7": {
+    "licenses": "MIT",
+    "repository": "https://github.com/suren-atoyan/state-local",
+    "publisher": "Suren Atoyan"
+  },
+  "string-width@4.2.3": {
+    "licenses": "MIT",
+    "repository": "sindresorhus/string-width",
+    "publisher": "Sindre Sorhus"
+  },
+  "string_decoder@1.1.1": {
+    "licenses": "MIT",
+    "repository": "git://github.com/nodejs/string_decoder"
+  },
+  "strip-ansi@6.0.1": {
+    "licenses": "MIT",
+    "repository": "chalk/strip-ansi",
+    "publisher": "Sindre Sorhus"
+  },
+  "styled-jsx@5.1.6": {
+    "licenses": "MIT",
+    "repository": "vercel/styled-jsx"
   },
   "tailwind-merge@3.4.0": {
     "licenses": "MIT",
@@ -467,46 +911,74 @@
   },
   "tailwindcss-animate@1.0.7": {
     "licenses": "MIT",
-    "publisher": "Jamie Kyle",
-    "email": "me@thejameskyle.com"
+    "publisher": "Jamie Kyle"
   },
-  "tailwindcss@4.1.18": {
-    "licenses": "MIT",
-    "repository": "https://github.com/tailwindlabs/tailwindcss"
-  },
-  "tsx@4.23.15": {
-    "licenses": "MIT",
-    "repository": "https://github.com/privatenumber/tsx",
-    "publisher": "Hiroki Osame",
-    "email": "hiroki.osame@gmail.com"
-  },
-  "tw-animate-css@1.3.3": {
-    "licenses": "MIT",
-    "repository": "https://github.com/Wombosvideo/tw-animate-css",
-    "publisher": "Luca Bosin",
-    "url": "https://github.com/Wombosvideo"
-  },
-  "typescript@5.9.3": {
-    "licenses": "Apache-2.0",
-    "repository": "https://github.com/microsoft/TypeScript",
+  "tslib@2.8.1": {
+    "licenses": "0BSD",
+    "repository": "https://github.com/Microsoft/tslib",
     "publisher": "Microsoft Corp."
   },
   "ua-parser-js@1.0.41": {
     "licenses": "MIT",
     "repository": "https://github.com/faisalman/ua-parser-js",
-    "publisher": "Faisal Salman",
-    "email": "f@faisalman.com",
-    "url": "http://faisalman.com"
+    "publisher": "Faisal Salman"
+  },
+  "undici-types@6.21.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/nodejs/undici"
+  },
+  "update-browserslist-db@1.4.0": {
+    "licenses": "MIT",
+    "repository": "browserslist/update-db",
+    "publisher": "Andrey Sitnik"
+  },
+  "util-deprecate@1.0.2": {
+    "licenses": "MIT",
+    "repository": "git://github.com/TooTallNate/util-deprecate",
+    "publisher": "Nathan Rajlich"
   },
   "vaul@1.1.2": {
     "licenses": "MIT",
     "repository": "https://github.com/emilkowalski/vaul",
-    "publisher": "Emil Kowalski",
-    "email": "e@emilkowal.ski"
+    "publisher": "Emil Kowalski"
+  },
+  "victory-vendor@36.9.2": {
+    "licenses": "MIT AND ISC",
+    "repository": "https://github.com/FormidableLabs/victory",
+    "publisher": "Formidable"
+  },
+  "which-module@2.0.1": {
+    "licenses": "ISC",
+    "repository": "https://github.com/nexdrew/which-module",
+    "publisher": "nexdrew"
+  },
+  "which@2.0.2": {
+    "licenses": "ISC",
+    "repository": "git://github.com/isaacs/node-which",
+    "publisher": "Isaac Z. Schlueter"
+  },
+  "wrap-ansi@6.2.0": {
+    "licenses": "MIT",
+    "repository": "chalk/wrap-ansi",
+    "publisher": "Sindre Sorhus"
   },
   "xlsx@0.20.3": {
     "licenses": "Apache-2.0",
     "repository": "https://git.sheetjs.com/SheetJS/sheetjs",
     "publisher": "sheetjs"
+  },
+  "y18n@4.0.3": {
+    "licenses": "ISC",
+    "repository": "git@github.com:yargs/y18n",
+    "publisher": "Ben Coe"
+  },
+  "yargs-parser@18.1.3": {
+    "licenses": "ISC",
+    "repository": "https://github.com/yargs/yargs-parser",
+    "publisher": "Ben Coe"
+  },
+  "yargs@15.4.1": {
+    "licenses": "MIT",
+    "repository": "https://github.com/yargs/yargs"
   }
 }

@@ -54,7 +54,9 @@ Set in `next.config.mjs`:
 
 ## Build gates
 
-`npm run build` runs, in order: ESLint, the three generators (lazy routes, llms, OG allow-list), the tool-index generator, `next build`, `scripts/budget.mjs`, `scripts/guard.mjs`.
+`npm run build` runs, in order: ESLint, the three generators (lazy routes, llms, OG allow-list), the tool-index generator, `scripts/gen-licenses.mjs`, `next build`, `scripts/budget.mjs`, `scripts/guard.mjs`.
+
+- `gen-licenses.mjs` walks the installed production tree with `createRequire` and writes `public/dependency-licenses.json`. It replaced `license-checker`, whose `read-package-json → glob@7` chain could not move to a maintained glob (glob 10 dropped the callback API it calls).
 
 - `budget.mjs` fails the build when a page's gzip HTML or JS passes its ceiling.
 - `guard.mjs` walks the prerendered output and fails when an A-layer tool page is not indexable, when an indexable page carries `noindex`, or when a generated file is stale.
