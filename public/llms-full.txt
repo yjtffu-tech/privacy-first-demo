@@ -3,6 +3,144 @@
 > Your files are processed in your browser and are not uploaded to our servers.
 > Only A-layer tools are listed here. Other tools on the site are hidden from search engines.
 
+## Image Resizer
+- URL: https://leyunke.com/tools/image/image-resizer
+- Category: image
+- Description: Resize images online free. Change photo dimensions by pixels, percentage, or social media presets. No upload required.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JPG to PNG
+- URL: https://leyunke.com/tools/image/jpg-to-png
+- Category: image
+- Description: Convert JPG images to PNG format with transparency support
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JPG to WebP
+- URL: https://leyunke.com/tools/image/jpg-to-webp
+- Category: image
+- Description: Convert JPG to WebP for smaller file sizes and faster websites
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PNG to JPG
+- URL: https://leyunke.com/tools/image/png-to-jpg
+- Category: image
+- Description: Convert PNG images to JPG format for smaller file sizes
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PNG to WebP
+- URL: https://leyunke.com/tools/image/png-to-webp
+- Category: image
+- Description: Convert PNG to WebP for optimized web images with transparency
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## WebP to PNG
+- URL: https://leyunke.com/tools/image/webp-to-png
+- Category: image
+- Description: Convert WebP images to universally compatible PNG format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## WebP to JPG
+- URL: https://leyunke.com/tools/image/webp-to-jpg
+- Category: image
+- Description: Convert WebP images to widely supported JPG format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## BMP to PNG
+- URL: https://leyunke.com/tools/image/bmp-to-png
+- Category: image
+- Description: Convert BMP bitmap images to compressed PNG format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## GIF to PNG
+- URL: https://leyunke.com/tools/image/gif-to-png
+- Category: image
+- Description: Convert GIF images to PNG with better color depth
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## GIF to JPG
+- URL: https://leyunke.com/tools/image/gif-to-jpg
+- Category: image
+- Description: Convert GIF images to JPG format for universal compatibility
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## GIF to WebP
+- URL: https://leyunke.com/tools/image/gif-to-webp
+- Category: image
+- Description: Convert GIF images to modern WebP format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## BMP to JPG
+- URL: https://leyunke.com/tools/image/bmp-to-jpg
+- Category: image
+- Description: Convert BMP bitmap images to compressed JPG format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## BMP to WebP
+- URL: https://leyunke.com/tools/image/bmp-to-webp
+- Category: image
+- Description: Convert BMP bitmap images to modern WebP format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## SVG to PNG
+- URL: https://leyunke.com/tools/image/svg-to-png
+- Category: image
+- Description: Convert SVG vector graphics to PNG bitmap images
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## SVG to JPG
+- URL: https://leyunke.com/tools/image/svg-to-jpg
+- Category: image
+- Description: Convert SVG vector graphics to JPG for universal sharing
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## SVG to WebP
+- URL: https://leyunke.com/tools/image/svg-to-webp
+- Category: image
+- Description: Convert SVG vector graphics to modern WebP format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## ICO to PNG
+- URL: https://leyunke.com/tools/image/ico-to-png
+- Category: image
+- Description: Convert Windows ICO icon files to PNG format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Image Metadata Viewer
+- URL: https://leyunke.com/tools/image/image-metadata
+- Category: image
+- Description: View detailed metadata and properties of your images
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Image to Base64
+- URL: https://leyunke.com/tools/image/image-to-base64
+- Category: image
+- Description: Convert images to Base64 encoded strings
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Base64 to Image
+- URL: https://leyunke.com/tools/image/base64-to-image
+- Category: image
+- Description: Convert Base64 strings back to image files
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PDF to PNG
+- URL: https://leyunke.com/tools/pdf/pdf-to-png
+- Category: pdf
+- Description: Convert PDF document pages to high-quality PNG images
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PDF to JPG
+- URL: https://leyunke.com/tools/pdf/pdf-to-jpg
+- Category: pdf
+- Description: Convert PDF document pages to compressed JPG images
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PDF Compressor
+- URL: https://leyunke.com/tools/pdf/pdf-compress
+- Category: pdf
+- Description: Compress PDF files to reduce file size with customizable quality presets
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## Split PDF
 - URL: https://leyunke.com/tools/pdf/pdf-split
 - Category: pdf
@@ -15,16 +153,364 @@
 - Description: Combine multiple PDF files into one document
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
+## Organize PDF
+- URL: https://leyunke.com/tools/pdf/pdf-organize
+- Category: pdf
+- Description: Rearrange, rotate, and delete PDF pages with drag-and-drop
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Unlock PDF
+- URL: https://leyunke.com/tools/pdf/pdf-unlock
+- Category: pdf
+- Description: Remove password protection from PDF files
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Rotate PDF
+- URL: https://leyunke.com/tools/pdf/pdf-rotate
+- Category: pdf
+- Description: Rotate PDF pages by 90°, 180°, or 270°
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add Page Numbers
+- URL: https://leyunke.com/tools/pdf/pdf-page-numbers
+- Category: pdf
+- Description: Add page numbers to your PDF documents
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Edit PDF Metadata
+- URL: https://leyunke.com/tools/pdf/pdf-metadata
+- Category: pdf
+- Description: View and edit PDF document metadata
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Add PDF Watermark
+- URL: https://leyunke.com/tools/pdf/pdf-watermark
+- Category: pdf
+- Description: Add text or image watermarks to PDF documents
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Delete PDF Pages
+- URL: https://leyunke.com/tools/pdf/pdf-delete-pages
+- Category: pdf
+- Description: Remove unwanted pages from PDF documents
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PDF to Text
+- URL: https://leyunke.com/tools/pdf/pdf-to-text
+- Category: pdf
+- Description: Extract text content from PDF files
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Images to PDF
+- URL: https://leyunke.com/tools/pdf/images-to-pdf
+- Category: pdf
+- Description: Combine multiple images into a single PDF document
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PDF to Grayscale
+- URL: https://leyunke.com/tools/pdf/pdf-grayscale
+- Category: pdf
+- Description: Convert colored PDF documents to black and white
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Sign PDF
+- URL: https://leyunke.com/tools/pdf/pdf-sign
+- Category: pdf
+- Description: Add signature images to PDF documents
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## PDF Header & Footer
+- URL: https://leyunke.com/tools/pdf/pdf-header-footer
+- Category: pdf
+- Description: Add headers and footers to PDF documents
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Flatten PDF
+- URL: https://leyunke.com/tools/pdf/pdf-flatten
+- Category: pdf
+- Description: Flatten PDF form fields and convert to static content
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Crop PDF
+- URL: https://leyunke.com/tools/pdf/pdf-crop
+- Category: pdf
+- Description: Trim margins and borders from PDF pages
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## Word Counter
 - URL: https://leyunke.com/tools/text/word-counter
 - Category: text
 - Description: Count words, characters, sentences, and paragraphs in your text files
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
+## Case Converter
+- URL: https://leyunke.com/tools/text/case-converter
+- Category: text
+- Description: Convert text between different letter cases (UPPER, lower, Title, Camel, etc.)
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Text Diff/Compare
+- URL: https://leyunke.com/tools/text/text-diff
+- Category: text
+- Description: Compare two texts side-by-side and highlight differences
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Find & Replace
+- URL: https://leyunke.com/tools/text/find-replace
+- Category: text
+- Description: Bulk find and replace text with Regex support
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Lorem Ipsum Generator
+- URL: https://leyunke.com/tools/text/lorem-ipsum
+- Category: text
+- Description: Generate placeholder text for designs and mockups
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Text to Slug
+- URL: https://leyunke.com/tools/text/text-to-slug
+- Category: text
+- Description: Convert text to SEO-friendly URL slugs
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Remove Duplicate Lines
+- URL: https://leyunke.com/tools/text/remove-duplicate-lines
+- Category: text
+- Description: Remove duplicate lines from text lists
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Unix Timestamp Converter
+- URL: https://leyunke.com/tools/date/unix-timestamp
+- Category: date
+- Description: Convert Unix Timestamps to Human-Readable Dates
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Time Difference Calculator
+- URL: https://leyunke.com/tools/date/time-difference
+- Category: date
+- Description: Calculate duration between two dates
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Time Zone Converter
+- URL: https://leyunke.com/tools/date/time-zone-converter
+- Category: date
+- Description: Convert time across multiple time zones
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Date Format Converter
+- URL: https://leyunke.com/tools/date/date-format-converter
+- Category: date
+- Description: Parse and format dates into standard strings
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Week Number Calculator
+- URL: https://leyunke.com/tools/date/week-number-calculator
+- Category: date
+- Description: Find ISO week number for any date
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Age Calculator
+- URL: https://leyunke.com/tools/date/age-calculator
+- Category: date
+- Description: Calculate exact age & next birthday
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Business Days Calculator
+- URL: https://leyunke.com/tools/date/business-days-calculator
+- Category: date
+- Description: Calculate working days between dates
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## JSON Formatter
 - URL: https://leyunke.com/tools/json/json-formatter
 - Category: json
 - Description: Paste text into the editor or pull a .json / .txt file from disk with Load File.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON Comparison
+- URL: https://leyunke.com/tools/json/json-comparison
+- Category: json
+- Description: Compare two JSON objects and highlight differences
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON to CSV
+- URL: https://leyunke.com/tools/json/json-to-csv
+- Category: json
+- Description: Convert JSON array to CSV
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## CSV to JSON
+- URL: https://leyunke.com/tools/json/csv-to-json
+- Category: json
+- Description: Convert CSV to JSON array
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON to TypeScript
+- URL: https://leyunke.com/tools/json/json-to-typescript
+- Category: json
+- Description: Convert JSON to TypeScript Interfaces
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON to YAML
+- URL: https://leyunke.com/tools/json/json-to-yaml
+- Category: json
+- Description: Convert JSON to YAML format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## YAML to JSON
+- URL: https://leyunke.com/tools/json/yaml-to-json
+- Category: json
+- Description: Convert YAML to JSON format
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSONPath Tester
+- URL: https://leyunke.com/tools/json/jsonpath-tester
+- Category: json
+- Description: Test and evaluate JSONPath expressions online
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON to XML
+- URL: https://leyunke.com/tools/json/json-to-xml
+- Category: json
+- Description: Convert JSON to XML format online
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## XML to JSON
+- URL: https://leyunke.com/tools/json/xml-to-json
+- Category: json
+- Description: Convert XML to JSON format online
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON to SQL
+- URL: https://leyunke.com/tools/json/json-to-sql
+- Category: json
+- Description: Convert JSON to SQL INSERT and CREATE TABLE statements
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON Validator & Fixer
+- URL: https://leyunke.com/tools/json/json-validator
+- Category: json
+- Description: Validate JSON syntax and auto-fix formatting errors
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON to JSON Schema
+- URL: https://leyunke.com/tools/json/json-to-schema
+- Category: json
+- Description: Generate JSON Schema from sample JSON
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON Viewer
+- URL: https://leyunke.com/tools/json/json-viewer
+- Category: json
+- Description: Interactive JSON Tree Visualizer & Explorer
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON Minifier
+- URL: https://leyunke.com/tools/json/json-minifier
+- Category: json
+- Description: Compress and minify JSON to reduce payload size
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON Unescape & Stringify
+- URL: https://leyunke.com/tools/json/json-unescape
+- Category: json
+- Description: Unescape stringified JSON or escape JSON into code literals
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JSON Sorter
+- URL: https://leyunke.com/tools/json/json-sorter
+- Category: json
+- Description: Sort and alphabetize JSON keys recursively
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## MD5 Generator
+- URL: https://leyunke.com/tools/crypto/md5-generator
+- Category: crypto
+- Description: Generate MD5 hash from text
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## SHA Generator
+- URL: https://leyunke.com/tools/crypto/sha-generator
+- Category: crypto
+- Description: Generate SHA-1, SHA-256, SHA-512 hashes
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Bcrypt Generator
+- URL: https://leyunke.com/tools/crypto/bcrypt-generator
+- Category: crypto
+- Description: Generate and verify Bcrypt paasswords
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## AES Encryption
+- URL: https://leyunke.com/tools/crypto/aes-encryption
+- Category: crypto
+- Description: Encrypt and Decrypt text with AES
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Base64 Encoder/Decoder
+- URL: https://leyunke.com/tools/crypto/base64-encoder
+- Category: crypto
+- Description: Encode and Decode Base64 strings
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## JWT Debugger
+- URL: https://leyunke.com/tools/crypto/jwt-debugger
+- Category: crypto
+- Description: Decode, Verify and Debug JWTs
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## SQL Formatter
+- URL: https://leyunke.com/tools/web/sql-formatter
+- Category: web
+- Description: Format and beautify SQL queries
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## HTML Formatter
+- URL: https://leyunke.com/tools/web/html-formatter
+- Category: web
+- Description: Beautify and format HTML code
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## CSS Formatter
+- URL: https://leyunke.com/tools/web/css-formatter
+- Category: web
+- Description: Beautify and format CSS styles
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## URL Encoder/Decoder
+- URL: https://leyunke.com/tools/web/url-encoder
+- Category: web
+- Description: Encode and decode URLs and components
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## URL Parser
+- URL: https://leyunke.com/tools/web/url-parser
+- Category: web
+- Description: Parse URLs into their base components
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## User Agent Parser
+- URL: https://leyunke.com/tools/web/user-agent-parser
+- Category: web
+- Description: Parse User Agent strings for browser and device info
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## HTML Entity Converter
+- URL: https://leyunke.com/tools/web/html-entity-converter
+- Category: web
+- Description: Encode and decode HTML entities
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## Color Converter
+- URL: https://leyunke.com/tools/web/color-converter
+- Category: web
+- Description: Convert between HEX, RGB, HSL, and CMYK formats
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
+## CSS Unit Converter
+- URL: https://leyunke.com/tools/web/css-unit-converter
+- Category: web
+- Description: Convert between PX, REM, EM, and viewport units
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
 ## Excel to CSV

@@ -6,20 +6,102 @@ Leyun Tools is a collection of browser-based file, text and developer tools. You
 The page needs an internet connection to load. File processing itself runs locally in the browser.
 
 ## Tool Categories
-- [PDF Tools](https://leyunke.com/tools/pdf): Split PDF, Merge PDF, Excel to CSV, Markdown to HTML, Word to HTML, Protect PDF, Extract Images from PDF.
-- [Text Tools](https://leyunke.com/tools/text): Word Counter.
-- [JSON Tools](https://leyunke.com/tools/json): JSON Formatter.
-- [Image Tools](https://leyunke.com/tools/image): Compress Image Size, Image Cropper, EXIF Remover.
-- [Web Tools](https://leyunke.com/tools/web): QR Code Generator, Barcode Generator.
-- [Crypto & Security](https://leyunke.com/tools/crypto): Password Generator, UUID Generator.
+- [Image Tools](https://leyunke.com/tools/image): Image Resizer, JPG to PNG, JPG to WebP, PNG to JPG, PNG to WebP, WebP to PNG, WebP to JPG, BMP to PNG, GIF to PNG, GIF to JPG, GIF to WebP, BMP to JPG, BMP to WebP, SVG to PNG, SVG to JPG, SVG to WebP, ICO to PNG, Image Metadata Viewer, Image to Base64, Base64 to Image, Compress Image Size, Image Cropper, EXIF Remover.
+- [PDF Tools](https://leyunke.com/tools/pdf): PDF to PNG, PDF to JPG, PDF Compressor, Split PDF, Merge PDF, Organize PDF, Unlock PDF, Rotate PDF, Add Page Numbers, Edit PDF Metadata, Add PDF Watermark, Delete PDF Pages, PDF to Text, Images to PDF, PDF to Grayscale, Sign PDF, PDF Header & Footer, Flatten PDF, Crop PDF, Excel to CSV, Markdown to HTML, Word to HTML, Protect PDF, Extract Images from PDF.
+- [Text Tools](https://leyunke.com/tools/text): Word Counter, Case Converter, Text Diff/Compare, Find & Replace, Lorem Ipsum Generator, Text to Slug, Remove Duplicate Lines.
+- [Date & Time](https://leyunke.com/tools/date): Unix Timestamp Converter, Time Difference Calculator, Time Zone Converter, Date Format Converter, Week Number Calculator, Age Calculator, Business Days Calculator.
+- [JSON Tools](https://leyunke.com/tools/json): JSON Formatter, JSON Comparison, JSON to CSV, CSV to JSON, JSON to TypeScript, JSON to YAML, YAML to JSON, JSONPath Tester, JSON to XML, XML to JSON, JSON to SQL, JSON Validator & Fixer, JSON to JSON Schema, JSON Viewer, JSON Minifier, JSON Unescape & Stringify, JSON Sorter.
+- [Crypto & Security](https://leyunke.com/tools/crypto): MD5 Generator, SHA Generator, Bcrypt Generator, AES Encryption, Base64 Encoder/Decoder, JWT Debugger, Password Generator, UUID Generator.
+- [Web Tools](https://leyunke.com/tools/web): SQL Formatter, HTML Formatter, CSS Formatter, URL Encoder/Decoder, URL Parser, User Agent Parser, HTML Entity Converter, Color Converter, CSS Unit Converter, QR Code Generator, Barcode Generator.
 - [Audio Tools](https://leyunke.com/tools/audio): Trim Audio, Equalizer, Reverse Audio, Audio Mixer, Metronome, Change Volume, Audio Joiner.
 - [Video Tools](https://leyunke.com/tools/video): Change GIF Speed, Trim Video, Merge Videos, Crop Video, Rotate Video, Flip Video, Resize Video, Loop Video, Change Video Volume, Change Video Speed, Add Audio to Video, Add Image to Video, Add Text to Video, Video Converter, Video to GIF.
 
 ## Indexed Tools
+- [Image Resizer](https://leyunke.com/tools/image/image-resizer): Resize images online free. Change photo dimensions by pixels, percentage, or social media presets. No upload required.
+- [JPG to PNG](https://leyunke.com/tools/image/jpg-to-png): Convert JPG images to PNG format with transparency support.
+- [JPG to WebP](https://leyunke.com/tools/image/jpg-to-webp): Convert JPG to WebP for smaller file sizes and faster websites.
+- [PNG to JPG](https://leyunke.com/tools/image/png-to-jpg): Convert PNG images to JPG format for smaller file sizes.
+- [PNG to WebP](https://leyunke.com/tools/image/png-to-webp): Convert PNG to WebP for optimized web images with transparency.
+- [WebP to PNG](https://leyunke.com/tools/image/webp-to-png): Convert WebP images to universally compatible PNG format.
+- [WebP to JPG](https://leyunke.com/tools/image/webp-to-jpg): Convert WebP images to widely supported JPG format.
+- [BMP to PNG](https://leyunke.com/tools/image/bmp-to-png): Convert BMP bitmap images to compressed PNG format.
+- [GIF to PNG](https://leyunke.com/tools/image/gif-to-png): Convert GIF images to PNG with better color depth.
+- [GIF to JPG](https://leyunke.com/tools/image/gif-to-jpg): Convert GIF images to JPG format for universal compatibility.
+- [GIF to WebP](https://leyunke.com/tools/image/gif-to-webp): Convert GIF images to modern WebP format.
+- [BMP to JPG](https://leyunke.com/tools/image/bmp-to-jpg): Convert BMP bitmap images to compressed JPG format.
+- [BMP to WebP](https://leyunke.com/tools/image/bmp-to-webp): Convert BMP bitmap images to modern WebP format.
+- [SVG to PNG](https://leyunke.com/tools/image/svg-to-png): Convert SVG vector graphics to PNG bitmap images.
+- [SVG to JPG](https://leyunke.com/tools/image/svg-to-jpg): Convert SVG vector graphics to JPG for universal sharing.
+- [SVG to WebP](https://leyunke.com/tools/image/svg-to-webp): Convert SVG vector graphics to modern WebP format.
+- [ICO to PNG](https://leyunke.com/tools/image/ico-to-png): Convert Windows ICO icon files to PNG format.
+- [Image Metadata Viewer](https://leyunke.com/tools/image/image-metadata): View detailed metadata and properties of your images.
+- [Image to Base64](https://leyunke.com/tools/image/image-to-base64): Convert images to Base64 encoded strings.
+- [Base64 to Image](https://leyunke.com/tools/image/base64-to-image): Convert Base64 strings back to image files.
+- [PDF to PNG](https://leyunke.com/tools/pdf/pdf-to-png): Convert PDF document pages to high-quality PNG images.
+- [PDF to JPG](https://leyunke.com/tools/pdf/pdf-to-jpg): Convert PDF document pages to compressed JPG images.
+- [PDF Compressor](https://leyunke.com/tools/pdf/pdf-compress): Compress PDF files to reduce file size with customizable quality presets.
 - [Split PDF](https://leyunke.com/tools/pdf/pdf-split): Split PDF files and extract pages.
 - [Merge PDF](https://leyunke.com/tools/pdf/pdf-merge): Combine multiple PDF files into one document.
+- [Organize PDF](https://leyunke.com/tools/pdf/pdf-organize): Rearrange, rotate, and delete PDF pages with drag-and-drop.
+- [Unlock PDF](https://leyunke.com/tools/pdf/pdf-unlock): Remove password protection from PDF files.
+- [Rotate PDF](https://leyunke.com/tools/pdf/pdf-rotate): Rotate PDF pages by 90°, 180°, or 270°.
+- [Add Page Numbers](https://leyunke.com/tools/pdf/pdf-page-numbers): Add page numbers to your PDF documents.
+- [Edit PDF Metadata](https://leyunke.com/tools/pdf/pdf-metadata): View and edit PDF document metadata.
+- [Add PDF Watermark](https://leyunke.com/tools/pdf/pdf-watermark): Add text or image watermarks to PDF documents.
+- [Delete PDF Pages](https://leyunke.com/tools/pdf/pdf-delete-pages): Remove unwanted pages from PDF documents.
+- [PDF to Text](https://leyunke.com/tools/pdf/pdf-to-text): Extract text content from PDF files.
+- [Images to PDF](https://leyunke.com/tools/pdf/images-to-pdf): Combine multiple images into a single PDF document.
+- [PDF to Grayscale](https://leyunke.com/tools/pdf/pdf-grayscale): Convert colored PDF documents to black and white.
+- [Sign PDF](https://leyunke.com/tools/pdf/pdf-sign): Add signature images to PDF documents.
+- [PDF Header & Footer](https://leyunke.com/tools/pdf/pdf-header-footer): Add headers and footers to PDF documents.
+- [Flatten PDF](https://leyunke.com/tools/pdf/pdf-flatten): Flatten PDF form fields and convert to static content.
+- [Crop PDF](https://leyunke.com/tools/pdf/pdf-crop): Trim margins and borders from PDF pages.
 - [Word Counter](https://leyunke.com/tools/text/word-counter): Count words, characters, sentences, and paragraphs in your text files.
+- [Case Converter](https://leyunke.com/tools/text/case-converter): Convert text between different letter cases (UPPER, lower, Title, Camel, etc.).
+- [Text Diff/Compare](https://leyunke.com/tools/text/text-diff): Compare two texts side-by-side and highlight differences.
+- [Find & Replace](https://leyunke.com/tools/text/find-replace): Bulk find and replace text with Regex support.
+- [Lorem Ipsum Generator](https://leyunke.com/tools/text/lorem-ipsum): Generate placeholder text for designs and mockups.
+- [Text to Slug](https://leyunke.com/tools/text/text-to-slug): Convert text to SEO-friendly URL slugs.
+- [Remove Duplicate Lines](https://leyunke.com/tools/text/remove-duplicate-lines): Remove duplicate lines from text lists.
+- [Unix Timestamp Converter](https://leyunke.com/tools/date/unix-timestamp): Convert Unix Timestamps to Human-Readable Dates.
+- [Time Difference Calculator](https://leyunke.com/tools/date/time-difference): Calculate duration between two dates.
+- [Time Zone Converter](https://leyunke.com/tools/date/time-zone-converter): Convert time across multiple time zones.
+- [Date Format Converter](https://leyunke.com/tools/date/date-format-converter): Parse and format dates into standard strings.
+- [Week Number Calculator](https://leyunke.com/tools/date/week-number-calculator): Find ISO week number for any date.
+- [Age Calculator](https://leyunke.com/tools/date/age-calculator): Calculate exact age & next birthday.
+- [Business Days Calculator](https://leyunke.com/tools/date/business-days-calculator): Calculate working days between dates.
 - [JSON Formatter](https://leyunke.com/tools/json/json-formatter): Paste text into the editor or pull a .json / .txt file from disk with Load File.
+- [JSON Comparison](https://leyunke.com/tools/json/json-comparison): Compare two JSON objects and highlight differences.
+- [JSON to CSV](https://leyunke.com/tools/json/json-to-csv): Convert JSON array to CSV.
+- [CSV to JSON](https://leyunke.com/tools/json/csv-to-json): Convert CSV to JSON array.
+- [JSON to TypeScript](https://leyunke.com/tools/json/json-to-typescript): Convert JSON to TypeScript Interfaces.
+- [JSON to YAML](https://leyunke.com/tools/json/json-to-yaml): Convert JSON to YAML format.
+- [YAML to JSON](https://leyunke.com/tools/json/yaml-to-json): Convert YAML to JSON format.
+- [JSONPath Tester](https://leyunke.com/tools/json/jsonpath-tester): Test and evaluate JSONPath expressions online.
+- [JSON to XML](https://leyunke.com/tools/json/json-to-xml): Convert JSON to XML format online.
+- [XML to JSON](https://leyunke.com/tools/json/xml-to-json): Convert XML to JSON format online.
+- [JSON to SQL](https://leyunke.com/tools/json/json-to-sql): Convert JSON to SQL INSERT and CREATE TABLE statements.
+- [JSON Validator & Fixer](https://leyunke.com/tools/json/json-validator): Validate JSON syntax and auto-fix formatting errors.
+- [JSON to JSON Schema](https://leyunke.com/tools/json/json-to-schema): Generate JSON Schema from sample JSON.
+- [JSON Viewer](https://leyunke.com/tools/json/json-viewer): Interactive JSON Tree Visualizer & Explorer.
+- [JSON Minifier](https://leyunke.com/tools/json/json-minifier): Compress and minify JSON to reduce payload size.
+- [JSON Unescape & Stringify](https://leyunke.com/tools/json/json-unescape): Unescape stringified JSON or escape JSON into code literals.
+- [JSON Sorter](https://leyunke.com/tools/json/json-sorter): Sort and alphabetize JSON keys recursively.
+- [MD5 Generator](https://leyunke.com/tools/crypto/md5-generator): Generate MD5 hash from text.
+- [SHA Generator](https://leyunke.com/tools/crypto/sha-generator): Generate SHA-1, SHA-256, SHA-512 hashes.
+- [Bcrypt Generator](https://leyunke.com/tools/crypto/bcrypt-generator): Generate and verify Bcrypt paasswords.
+- [AES Encryption](https://leyunke.com/tools/crypto/aes-encryption): Encrypt and Decrypt text with AES.
+- [Base64 Encoder/Decoder](https://leyunke.com/tools/crypto/base64-encoder): Encode and Decode Base64 strings.
+- [JWT Debugger](https://leyunke.com/tools/crypto/jwt-debugger): Decode, Verify and Debug JWTs.
+- [SQL Formatter](https://leyunke.com/tools/web/sql-formatter): Format and beautify SQL queries.
+- [HTML Formatter](https://leyunke.com/tools/web/html-formatter): Beautify and format HTML code.
+- [CSS Formatter](https://leyunke.com/tools/web/css-formatter): Beautify and format CSS styles.
+- [URL Encoder/Decoder](https://leyunke.com/tools/web/url-encoder): Encode and decode URLs and components.
+- [URL Parser](https://leyunke.com/tools/web/url-parser): Parse URLs into their base components.
+- [User Agent Parser](https://leyunke.com/tools/web/user-agent-parser): Parse User Agent strings for browser and device info.
+- [HTML Entity Converter](https://leyunke.com/tools/web/html-entity-converter): Encode and decode HTML entities.
+- [Color Converter](https://leyunke.com/tools/web/color-converter): Convert between HEX, RGB, HSL, and CMYK formats.
+- [CSS Unit Converter](https://leyunke.com/tools/web/css-unit-converter): Convert between PX, REM, EM, and viewport units.
 - [Excel to CSV](https://leyunke.com/tools/pdf/excel-to-csv): Export any sheet of an xlsx or xls workbook as a CSV file.
 - [Markdown to HTML](https://leyunke.com/tools/pdf/markdown-to-html): Render Markdown as clean HTML you can preview, copy or download.
 - [Word to HTML](https://leyunke.com/tools/pdf/word-to-html): Turn a .docx file into structured HTML.

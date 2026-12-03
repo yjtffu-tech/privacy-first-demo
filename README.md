@@ -76,10 +76,9 @@ To add a tool: add the entry to the registry, create the component, register it 
 
 ## Indexability policy
 
-Search engines only see what the A layer allows.
+Every tool page is indexable as of 2026-12-03.
 
-- `lib/launch-layer.ts` lists the slugs that are finished: `A_LAYER_HOST_SLUGS` (authored here) and `A_LAYER_MIGRATED_SLUGS` (ported and rewritten). 38 tools today.
-- Everything else stays online with `noindex, nofollow` and is absent from the sitemap and `llms.txt`.
+- `lib/launch-layer.ts` lists the slugs that are in the index: `A_LAYER_HOST_SLUGS` (authored here) and `A_LAYER_MIGRATED_SLUGS` (ported and rewritten). 119 tools today, which is the whole registry. A page comes back out of the index by moving its slug out of those lists.
 - A category page is only indexable while at least 3 of its tools are (`MIN_INDEXABLE_TOOLS_PER_CATEGORY`), so a category cannot advertise a wall of hidden pages.
 - `/alternatives` stays behind `ENABLE_ALTERNATIVES=1` until the comparison copy is fact-checked.
 - Preview deployments set `X-Robots-Tag: noindex` and return an empty sitemap.
@@ -110,6 +109,6 @@ Vercel project `privacy-first-demo`. `main` is production; pushing a feature bra
 
 The site code is MIT, inherited from the upstream project by Varun Deva; `LICENSE` is kept intact and the upstream notices remain on `/credits`. Third-party components and their licences are listed on `/licenses` and in `THIRD_PARTY_NOTICES.md`.
 
-The FFmpeg wasm core is GPL-2.0-or-later. Its source archive and the build provenance are documented on `/licenses`; the archive is stored as a release asset and served through this domain.
+The FFmpeg wasm core is GPL-2.0-or-later. Its source archive and the build provenance are documented on `/licenses`; the archive sits at `public/gpl/` and is served from this domain, so the licence link does not depend on a third party staying up.
 
 `patches/@ffmpeg__ffmpeg@0.12.15.patch` exists because the published class passes a possibly-undefined `classWorkerURL` into `new URL(…)`, which Turbopack 16.4 tries to resolve at build time and aborts on. The patch passes the URL string straight to `new Worker()`; remove it once upstream fixes the call.

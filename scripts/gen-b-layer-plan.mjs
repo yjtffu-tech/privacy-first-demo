@@ -44,6 +44,32 @@ const pending = toolsConfig.filter((tool) => !isIndexableTool(tool.slug))
 const assigned = new Set()
 const rows = []
 
+// Nothing left to schedule: the last 81 tools moved in one step on 2026-12-03
+// instead of waiting for W1 and W2, so the plan is now a record, not a queue.
+if (pending.length === 0) {
+  const doc = [
+    '# B-layer release plan',
+    '',
+    `Generated ${new Date().toISOString().slice(0, 10)} by \`scripts/gen-b-layer-plan.mjs\`.`,
+    '',
+    `**No tools are waiting.** All ${toolsConfig.length} registry entries are in the A layer and indexable.`,
+    '',
+    '## History',
+    '',
+    '- 2026-12-03 — the site launched with 38 indexable tools and 81 held back with `noindex`.',
+    '- 2026-12-17 and 2027-01-07 were the proposed waves for the remaining 81 (37 image and document, then 44 text, JSON, crypto, web and date).',
+    '- 2026-12-03 — the whole backlog went out in one step: English copy throughout, features, use cases and an FAQ on every page, every page prerendering cleanly. The planned waves were dropped as unnecessary.',
+    '',
+    'To hold a page back again, remove its slug from `A_LAYER_MIGRATED_SLUGS` in `lib/launch-layer.ts` and rebuild; `guard.mjs` then expects it to be `noindex`.',
+    '',
+  ]
+  const out = path.join(root, 'docs/B-LAYER-ROLLOUT.md')
+  fs.mkdirSync(path.dirname(out), { recursive: true })
+  fs.writeFileSync(out, doc.join('\n'))
+  console.log(`b-layer plan: nothing pending, ${toolsConfig.length} tools indexable -> docs/B-LAYER-ROLLOUT.md`)
+  process.exit(0)
+}
+
 for (const wave of WAVES) {
   for (const tool of pending) {
     if (assigned.has(tool.slug)) continue
