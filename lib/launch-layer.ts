@@ -68,3 +68,19 @@ export function isIndexableTool(slug: string): boolean {
   if (A_LAYER_HELD.has(slug)) return false
   return A_LAYER_SLUGS.has(slug)
 }
+
+/**
+ * A category landing page is only worth indexing if enough of the tools it
+ * lists can be indexed too. Without this, /tools/video stayed in the sitemap
+ * while 14 of its 15 cards pointed at noindex pages, which is a thin page whose
+ * outgoing links all tell crawlers to ignore them.
+ */
+export const MIN_INDEXABLE_TOOLS_PER_CATEGORY = 3
+
+export function countIndexableTools(slugs: readonly string[]): number {
+  return slugs.reduce((total, slug) => (isIndexableTool(slug) ? total + 1 : total), 0)
+}
+
+export function isIndexableCategory(slugs: readonly string[]): boolean {
+  return countIndexableTools(slugs) >= MIN_INDEXABLE_TOOLS_PER_CATEGORY
+}

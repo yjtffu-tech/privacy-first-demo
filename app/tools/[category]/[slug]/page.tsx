@@ -146,26 +146,12 @@ function generateBreadcrumbSchema(tool: NonNullable<ReturnType<typeof getToolByS
   };
 }
 
-// Generate HowTo structured data for converter / action tools
+// Generate HowTo structured data. Only tools with authored, page-accurate steps
+// emit it: the old three-step fallback repeated the same generic text on 88
+// pages, which is duplicate structured data rather than useful markup.
 function generateHowToSchema(tool: NonNullable<ReturnType<typeof getToolBySlug>>) {
-  // Tools with authored instructions use the exact wording shown on the page;
-  // others keep the generic three-step fallback rather than showing nothing.
-  const steps = tool.seo.howTo ?? [
-    {
-      title: 'Select or input your file',
-      body: tool.acceptedFormats.length > 0
-        ? `Choose your ${tool.acceptedFormats.join(', ')} file to load directly into the browser.`
-        : 'Paste or enter your input into the tool interface.',
-    },
-    {
-      title: 'Adjust preferences',
-      body: 'Configure your desired conversion, format, or compression settings.',
-    },
-    {
-      title: 'Download your result',
-      body: 'Processing completes in your browser via Web Workers. Download your file instantly with complete data privacy.',
-    },
-  ];
+  const steps = tool.seo.howTo;
+  if (!steps || steps.length === 0) return null;
 
   return {
     '@context': 'https://schema.org',
@@ -214,10 +200,12 @@ export default async function ToolPage(props: PageProps) {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
-      <script
-        type="application/ld+json"
-        dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
-      />
+      {howToSchema && (
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{ __html: JSON.stringify(howToSchema) }}
+        />
+      )}
 
       <HydrationGate />
       <ToolPageClient

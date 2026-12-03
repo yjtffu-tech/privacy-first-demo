@@ -3,6 +3,8 @@ import { SITE_URL } from '@/lib/site-config';
 import type { Metadata } from 'next';
 import Link from 'next/link';
 import { toolCategories, getToolsByCategory, getCategoryById, ToolCategoryId } from '@/lib/tools-config';
+import { isIndexableCategory } from '@/lib/launch-layer';
+import { SHOULD_NOINDEX } from '@/lib/site-config';
 import { Card } from '@/components/ui/card';
 import { Badge } from '@/components/ui/badge';
 import { ArrowLeft, ArrowRight, Shield, Zap, Lock, Sparkles, CheckCircle2, ChevronRight, HelpCircle, ChevronDown } from 'lucide-react';
@@ -129,9 +131,18 @@ export async function generateMetadata(props: CategoryPageProps): Promise<Metada
   const title = `Free ${category.label} - Processed in Your Browser`;
   const description = `Free browser-based ${category.label.toLowerCase()}. ${category.description}. Process files entirely on your device with zero cloud uploads and full data privacy.`;
 
+  // Same rule as the sitemap: a category page whose cards mostly point at
+  // noindex tools must not be indexed itself. `follow` stays on so the few
+  // indexable tools underneath still receive link equity.
+  const categoryTools = getToolsByCategory(category.id);
+  const indexable = isIndexableCategory(categoryTools.map((tool) => tool.slug));
+
   return {
     title,
     description,
+    robots: SHOULD_NOINDEX || !indexable
+      ? { index: false, follow: true }
+      : { index: true, follow: true },
     keywords: [
       category.label.toLowerCase(),
       `free ${category.label.toLowerCase()}`,

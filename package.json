@@ -1,7 +1,10 @@
 {
-  "name": "my-v0-project",
+  "name": "leyun-tools",
   "version": "0.1.0",
   "private": true,
+  "engines": {
+    "node": ">=20.9.0"
+  },
   "scripts": {
     "build": "eslint . && node scripts/gen-lazy.mjs && node scripts/gen-llms.mjs && node scripts/gen-og-registry.mjs && npm run licenses:json && next build && node scripts/budget.mjs && node scripts/guard.mjs",
     "dev": "next dev",

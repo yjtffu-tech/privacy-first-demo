@@ -25,6 +25,14 @@ export const SITE_URL = appUrl.origin
 export const SITE_NAME = 'Leyun Tools'
 export const CONTACT_EMAIL = 'tool@leyunke.com'
 
+/**
+ * Fallback `lastmod` for the sitemap, used only when neither the build epoch
+ * (SOURCE_DATE_EPOCH) nor a local git checkout is available. Bump it whenever
+ * published copy changes so a git-less build does not claim an older date than
+ * the content it ships.
+ */
+export const CONTENT_REVISED = '2026-12-03T00:00:00.000Z'
+
 /** FORCE_NOINDEX is intentionally server-side only (not NEXT_PUBLIC). */
 export const FORCE_NOINDEX = process.env.FORCE_NOINDEX === '1'
 

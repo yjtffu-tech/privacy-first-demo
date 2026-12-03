@@ -1,14 +1,50 @@
+import { execFileSync } from 'node:child_process'
 import { MetadataRoute } from 'next'
 import { toolsConfig, toolCategories } from '@/lib/tools-config'
-import { A_LAYER_SLUGS } from '@/lib/launch-layer'
+import {
+  A_LAYER_SLUGS,
+  isIndexableCategory,
+} from '@/lib/launch-layer'
 import { competitorsData } from '@/lib/alternatives-data'
-import { ALTERNATIVES_ENABLED, SITE_URL, SHOULD_NOINDEX } from '@/lib/site-config'
+import {
+  ALTERNATIVES_ENABLED,
+  CONTENT_REVISED,
+  SITE_URL,
+  SHOULD_NOINDEX,
+} from '@/lib/site-config'
 
-const LAST_MODIFIED = new Date('2026-11-27T00:00:00.000Z')
+/**
+ * `lastmod` has to describe the deployed content, not a date someone typed
+ * once. Prefer the build epoch (reproducible, set by CI when it knows the
+ * revision), then the commit timestamp of the working tree, then a constant
+ * that is bumped by hand in a git-less build.
+ */
+function resolveLastModified(): Date {
+  const epoch = process.env.SOURCE_DATE_EPOCH
+  if (epoch) {
+    const fromEpoch = new Date(Number(epoch) * 1000)
+    if (!Number.isNaN(fromEpoch.getTime())) return fromEpoch
+  }
+
+  try {
+    const iso = execFileSync('git', ['log', '-1', '--format=%cI'], {
+      encoding: 'utf8',
+      stdio: ['ignore', 'pipe', 'ignore'],
+    }).trim()
+    const fromGit = new Date(iso)
+    if (!Number.isNaN(fromGit.getTime())) return fromGit
+  } catch {
+    // No git binary or no repository (tarball export, minimal CI image).
+  }
+
+  return new Date(CONTENT_REVISED)
+}
 
 export default function sitemap(): MetadataRoute.Sitemap {
   // Hidden copies must not publish a sitemap of pages they ask robots to ignore.
   if (SHOULD_NOINDEX) return []
+
+  const lastModified = resolveLastModified()
 
   // /alternatives returns 404 until ENABLE_ALTERNATIVES=1 after a rewrite/fact-check.
   const staticRoutes = [
@@ -24,26 +60,34 @@ export default function sitemap(): MetadataRoute.Sitemap {
     ...(ALTERNATIVES_ENABLED ? ['/alternatives'] : []),
   ].map((route) => ({
     url: `${SITE_URL}${route}`,
-    lastModified: LAST_MODIFIED,
+    lastModified,
     changeFrequency: (route === '' || route === '/tools' ? 'daily' : 'monthly') as 'daily' | 'monthly',
     priority: route === '' ? 1 : route === '/tools' ? 0.9 : route === '/about' ? 0.7 : 0.5,
   }))
 
   const listedTools = toolsConfig.filter((tool) => A_LAYER_SLUGS.has(tool.slug))
-  const listedCategoryIds = new Set(listedTools.map((tool) => tool.category))
 
+  // Category pages follow their children: a category that has fewer than the
+  // threshold of indexable tools stays out of the sitemap and out of the index,
+  // because every card on it would point at a noindex page.
   const categoryRoutes = toolCategories
-    .filter((cat) => listedCategoryIds.has(cat.id))
     .map((cat) => ({
+      cat,
+      slugs: toolsConfig
+        .filter((tool) => tool.category === cat.id)
+        .map((tool) => tool.slug),
+    }))
+    .filter(({ slugs }) => isIndexableCategory(slugs))
+    .map(({ cat }) => ({
       url: `${SITE_URL}/tools/${cat.id}`,
-      lastModified: LAST_MODIFIED,
+      lastModified,
       changeFrequency: 'weekly' as const,
       priority: 0.8,
     }))
 
   const toolRoutes = listedTools.map((tool) => ({
     url: `${SITE_URL}/tools/${tool.category}/${tool.slug}`,
-    lastModified: LAST_MODIFIED,
+    lastModified,
     changeFrequency: 'weekly' as const,
     priority: 0.7,
   }))
@@ -51,7 +95,7 @@ export default function sitemap(): MetadataRoute.Sitemap {
   const alternativeRoutes = ALTERNATIVES_ENABLED
     ? Object.keys(competitorsData).map((slug) => ({
         url: `${SITE_URL}/alternatives/${slug}`,
-        lastModified: LAST_MODIFIED,
+        lastModified,
         changeFrequency: 'monthly' as const,
         priority: 0.5,
       }))
