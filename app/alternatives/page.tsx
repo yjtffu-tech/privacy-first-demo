@@ -12,7 +12,7 @@ const BASE_URL = SITE_URL
 export const metadata: Metadata = {
   title: 'Free & Private Alternatives to Popular Online Converters | Leyun Tools',
   description:
-    'Compare private by design browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG. Zero file uploads, unlimited usage, and complete confidentiality.',
+    'Compare browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG. Files are processed in your browser with no upload and no daily usage cap.',
   // Only indexable after ENABLE_ALTERNATIVES=1 and a fact-check pass.
   robots: ALTERNATIVES_NOINDEX ? { index: false, follow: false } : { index: true, follow: true },
   alternates: {
@@ -21,7 +21,7 @@ export const metadata: Metadata = {
   openGraph: {
     title: 'Free & Private Alternatives to Popular Online Converters',
     description:
-      'Compare private by design browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG.',
+      'Compare browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG.',
     type: 'website',
     url: `${BASE_URL}/alternatives`,
     siteName: 'Leyun Tools',
@@ -60,7 +60,7 @@ export default function AlternativesIndexPage() {
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed text-balance">
-              Most online conversion utilities upload your sensitive documents, contracts, and images to remote cloud servers. Discover how Leyun Tools provides faster, unlimited, and private by design alternatives that process files entirely on your device.
+              Many online conversion tools process files on remote servers. Leyun Tools offers browser-based alternatives that keep file processing on your device, with no daily usage cap.
             </p>
           </div>
         </div>
@@ -77,12 +77,12 @@ export default function AlternativesIndexPage() {
                       {comp.category}
                     </span>
                     <Badge variant="outline" className="text-xs">
-                      100% Local
+                      In-Browser
                     </Badge>
                   </div>
 
                   <h2 className="text-xl font-bold group-hover:text-primary transition-colors">
-                    Best {comp.name} Alternative
+                    {comp.name} Alternative
                   </h2>
 
                   <p className="text-sm text-muted-foreground leading-relaxed">

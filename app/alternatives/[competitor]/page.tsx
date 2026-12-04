@@ -169,15 +169,15 @@ export default async function AlternativePage(props: PageProps) {
             <div className="space-y-4 max-w-3xl">
               <div className="inline-flex items-center gap-2 px-3 py-1 rounded-full text-xs font-semibold bg-primary/10 text-primary border border-primary/20">
                 <Sparkles className="h-3.5 w-3.5" />
-                <span>Honest Competitor Comparison</span>
+                <span>Browser-Based Comparison</span>
               </div>
 
               <h1 className="text-3xl font-extrabold tracking-tight sm:text-5xl text-balance">
-                The Best Private Alternative to {data.name}
+                A Browser-Based Alternative to {data.name}
               </h1>
 
               <p className="text-lg text-muted-foreground leading-relaxed text-balance">
-                {data.tagline}. Why upload confidential documents and photos to {data.name}&apos;s cloud servers when you can process them 100% locally in your browser with zero limits?
+                {data.tagline}. See how in-browser file processing compares with {data.name}&apos;s cloud-based workflow.
               </p>
 
               <div className="flex flex-wrap items-center gap-3 pt-2">
@@ -187,11 +187,11 @@ export default async function AlternativePage(props: PageProps) {
                 </Badge>
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5">
                   <Lock className="h-3.5 w-3.5 text-blue-500" />
-                  <span>Zero Cloud File Uploads</span>
+                  <span>No File Upload</span>
                 </Badge>
                 <Badge variant="outline" className="flex items-center gap-1.5 py-1 px-2.5">
                   <Zap className="h-3.5 w-3.5 text-amber-500" />
-                  <span>Unlimited Free Usage</span>
+                  <span>No Daily Usage Cap</span>
                 </Badge>
               </div>
             </div>
@@ -206,7 +206,7 @@ export default async function AlternativePage(props: PageProps) {
                 Leyun Tools vs {data.name} At-A-Glance
               </h2>
               <p className="text-muted-foreground">
-                Compare privacy, security architecture, daily quotas, and pricing.
+                Compare file processing location, quotas, and plan requirements.
               </p>
             </div>
 
@@ -286,7 +286,7 @@ export default async function AlternativePage(props: PageProps) {
             <Card className="p-6 space-y-4">
               <div className="flex items-center gap-2 font-bold text-lg text-muted-foreground">
                 <HelpCircle className="h-5 w-5" />
-                <h3>Where {data.name} Falls Short</h3>
+                <h3>{data.name} Plan Limits</h3>
               </div>
               <ul className="space-y-3 text-sm text-muted-foreground">
                 {data.competitorCons.map((con, i) => (
@@ -306,7 +306,7 @@ export default async function AlternativePage(props: PageProps) {
                 Recommended Free Replacements
               </h2>
               <p className="text-muted-foreground">
-                Switch to these client-side utilities and stop uploading files today:
+                Try these browser-based tools:
               </p>
             </div>
 
