@@ -48,6 +48,24 @@ function collect(dir, out = []) {
   return out
 }
 
+/**
+ * Pick the candidate with the most HTML pages. Several roots can co-exist on
+ * Vercel: `dist-pages` holds only 404/500 while the real prerendered pages are
+ * repackaged into `.vercel/output/static`. Taking the first non-empty root lets
+ * a 2-page artefact satisfy every gate silently.
+ *
+ * @returns {{ name: string, dir: string, files: string[], htmlCount: number } | null}
+ */
+export function pickPrimaryRenderedRoot(root, distDir) {
+  const roots = findRenderedRoots(root, distDir)
+  let best = null
+  for (const candidate of roots) {
+    const htmlCount = candidate.files.filter((file) => file.endsWith('.html')).length
+    if (!best || htmlCount > best.htmlCount) best = { ...candidate, htmlCount }
+  }
+  return best
+}
+
 /** Human-readable state of the build output, printed only when nothing is found. */
 export function describeBuildOutput(root, distDir) {
   const lines = [`build output not found (root=${root}, distDir=${distDir})`]

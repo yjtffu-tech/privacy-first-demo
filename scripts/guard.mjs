@@ -4,7 +4,7 @@
  */
 import fs from 'node:fs'
 import path from 'node:path'
-import { describeBuildOutput, findRenderedRoots } from './lib/build-output.mjs'
+import { describeBuildOutput, pickPrimaryRenderedRoot } from './lib/build-output.mjs'
 
 const root = path.resolve(import.meta.dirname, '..')
 const distDir = process.env.NEXT_DIST_DIR || '.next'
@@ -91,10 +91,10 @@ if (expectIndexable) {
   // The rendered pages are found rather than assumed: App Router emits one file
   // per route under nested directories (server/app/tools/[category]/[slug].html),
   // and Vercel repackages them into .vercel/output/static while the build runs.
-  const renderedRoots = findRenderedRoots(root, distDir)
-  const rendered = renderedRoots.length > 0 ? renderedRoots[0].files : []
-  if (rendered.length === 0) {
-    failures.push(`no rendered HTML to guard\n${describeBuildOutput(root, distDir)}`)
+  const primaryRoot = pickPrimaryRenderedRoot(root, distDir)
+  const rendered = primaryRoot ? primaryRoot.files : []
+  if (primaryRoot === null || primaryRoot.htmlCount < 130) {
+    failures.push(`no complete rendered HTML to guard (${primaryRoot?.htmlCount ?? 0} pages in ${primaryRoot?.name ?? 'none'}; expected >= 130)\n${describeBuildOutput(root, distDir)}`)
   }
   if (rendered.length > 0 && !rendered.some((file) => /[\\/]tools[\\/]/.test(file))) {
     warnings.push('Guard found no nested /tools/ route in the build output; the noindex scan may be incomplete')
