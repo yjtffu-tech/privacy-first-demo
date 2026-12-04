@@ -11,7 +11,10 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
-const RENDERED_EXT = /\.(html|body|meta|rsc|xml)$/
+// On Vercel the Build Output API stores prerendered pages as
+// `<route>.prerender-fallback.html` inside `.next/output/functions`, so the
+// extension check must accept those files too.
+const RENDERED_EXT = /(\.html$|\.prerender-fallback\.html$|\.body$|\.meta$|\.rsc$|\.xml$)/
 
 /**
  * @param {string} root repository root
@@ -22,6 +25,11 @@ export function findRenderedRoots(root, distDir) {
   const candidates = [
     { name: 'dist-app', dir: path.join(root, distDir, 'server', 'app') },
     { name: 'dist-pages', dir: path.join(root, distDir, 'server', 'pages') },
+    // Vercel's Build Output API copies prerendered pages here while `next build`
+    // is still running. Depending on the platform version the same tree appears
+    // under either `.next/output/static` or `.vercel/output/static`.
+    { name: 'dist-output-static', dir: path.join(root, distDir, 'output', 'static') },
+    { name: 'dist-output-functions', dir: path.join(root, distDir, 'output', 'functions') },
     { name: 'vercel-static', dir: path.join(root, '.vercel', 'output', 'static') },
   ]
 
@@ -56,11 +64,16 @@ function collect(dir, out = []) {
  *
  * @returns {{ name: string, dir: string, files: string[], htmlCount: number } | null}
  */
+/** Count actual HTML pages, including Vercel's `.prerender-fallback.html` naming. */
+export function countHtml(files) {
+  return files.filter((file) => /\.html$/.test(file)).length
+}
+
 export function pickPrimaryRenderedRoot(root, distDir) {
   const roots = findRenderedRoots(root, distDir)
   let best = null
   for (const candidate of roots) {
-    const htmlCount = candidate.files.filter((file) => file.endsWith('.html')).length
+    const htmlCount = countHtml(candidate.files)
     if (!best || htmlCount > best.htmlCount) best = { ...candidate, htmlCount }
   }
   return best
@@ -78,7 +91,14 @@ export function describeBuildOutput(root, distDir) {
   }
   probe('dist', path.join(root, distDir))
   probe('dist/server', path.join(root, distDir, 'server'))
+  probe('dist/server/app', path.join(root, distDir, 'server', 'app'))
+  probe('dist/output', path.join(root, distDir, 'output'))
+  probe('dist/output/static', path.join(root, distDir, 'output', 'static'))
+  probe('dist/output/functions', path.join(root, distDir, 'output', 'functions'))
   probe('vercel', path.join(root, '.vercel', 'output'))
   probe('vercel/static', path.join(root, '.vercel', 'output', 'static'))
+  for (const candidate of findRenderedRoots(root, distDir)) {
+    lines.push(`  ${candidate.name} files=${candidate.files.length} html=${countHtml(candidate.files)}`)
+  }
   return lines.join('\n')
 }

@@ -35,7 +35,7 @@ if (source.htmlCount < MIN_HTML_PAGES) {
 
 // The resolver returns every rendered artefact (.html, .rsc, .body, .meta); the
 // budget is about what a browser downloads for a page, so only HTML is measured.
-const files = source.files.filter((file) => file.endsWith('.html'))
+const files = source.files.filter((file) => /\.html$/.test(file))
 
 for (const file of files) {
   const rel = path.relative(root, file).split(path.sep).join('/')

@@ -116,7 +116,7 @@ if (expectIndexable) {
     const parts = rel.split(/[\\/]/).filter(Boolean)
     const at = parts.indexOf('tools')
     if (at === -1 || parts.length < at + 3) return null
-    const last = parts[parts.length - 1].replace(/\.(html|body|meta|rsc|xml)$/, '')
+    const last = parts[parts.length - 1].replace(/(\.prerender-fallback)?\.(html|body|meta|rsc|xml)$/, '')
     return last && last !== 'page' ? last : (parts[parts.length - 2] ?? null)
   }
 
@@ -146,7 +146,7 @@ if (expectIndexable) {
     const parts = rel.split(/[\\/]/).filter(Boolean)
     const at = parts.indexOf('tools')
     if (at === -1 || parts.length !== at + 2) return null
-    return parts[at + 1].replace(/\.(html|body|meta|rsc|xml)$/, '')
+    return parts[at + 1].replace(/(\.prerender-fallback)?\.(html|body|meta|rsc|xml)$/, '')
   }
 
   for (const file of rendered) {
