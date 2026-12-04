@@ -102,9 +102,9 @@ const nextConfig = {
   // redirects keep the earlier URLs and whatever they earned pointing at the
   // real pages instead of returning 404.
   //
-  // The GPL corresponding source now lives in public/gpl/ and is served from
-  // this domain. It used to be a 302 to a GitHub release asset, which kept the
-  // 67 MB out of the repo but made the licence link depend on a third party
+  // The GPL corresponding source is served from https://gpl.leyunke.com/ via
+  // object storage. It used to be a 302 to a GitHub release asset, which kept
+  // the 67 MB out of the repo but made the licence link depend on a third party
   // staying up and staying public.
   async redirects() {
     return [

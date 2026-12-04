@@ -94,7 +94,7 @@ possible.
 
 Direct source archive (complete corresponding source):
 
-  https://github.com/yjtffu-tech/privacy-first-demo/releases/download/gpl-ffmpeg-core-0.12.10-source/ffmpeg-core-0.12.10-corresponding-source.tar.gz
+  https://gpl.leyunke.com/ffmpeg-core-0.12.10-corresponding-source.tar.gz
 
   SHA256: `72f63e18741dad88ab34f85bcc3d60d63e2db90f4ed137996c1e98e69ebe963c`
 

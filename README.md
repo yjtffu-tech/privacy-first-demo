@@ -87,7 +87,7 @@ Every tool page is indexable as of 2026-12-03.
 
 - No analytics, no third-party scripts, no fonts from a CDN.
 - CSP is same-origin (`'self'`), with `'wasm-unsafe-eval'` for WebAssembly; `connect-src` allows `blob:` only so in-memory downloads work.
-- FFmpeg core is served from this origin rather than a CDN. The core is GPL-2.0-or-later: its corresponding source is published at `/gpl/ffmpeg-core-0.12.10-corresponding-source.tar.gz` and recorded on `/licenses`.
+- FFmpeg core is served from this origin rather than a CDN. The core is GPL-2.0-or-later: its corresponding source is published at `https://gpl.leyunke.com/ffmpeg-core-0.12.10-corresponding-source.tar.gz` and recorded on `/licenses`.
 
 ## Project layout
 
@@ -109,6 +109,6 @@ Vercel project `privacy-first-demo`. `main` is production; pushing a feature bra
 
 The site code is MIT, inherited from the upstream project by Varun Deva; `LICENSE` is kept intact and the upstream notices remain on `/credits`. Third-party components and their licences are listed on `/licenses` and in `THIRD_PARTY_NOTICES.md`.
 
-The FFmpeg wasm core is GPL-2.0-or-later. Its source archive and the build provenance are documented on `/licenses`; the archive sits at `public/gpl/` and is served from this domain, so the licence link does not depend on a third party staying up.
+The FFmpeg wasm core is GPL-2.0-or-later. Its source archive and the build provenance are documented on `/licenses`; the archive is hosted at `https://gpl.leyunke.com/ffmpeg-core-0.12.10-corresponding-source.tar.gz`, so the licence link does not depend on a third party staying up.
 
 `patches/@ffmpeg__ffmpeg@0.12.15.patch` exists because the published class passes a possibly-undefined `classWorkerURL` into `new URL(…)`, which Turbopack 16.4 tries to resolve at build time and aborts on. The patch passes the URL string straight to `new Worker()`; remove it once upstream fixes the call.
