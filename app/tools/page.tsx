@@ -111,6 +111,10 @@ export default function ToolsPage() {
         type="application/ld+json"
         dangerouslySetInnerHTML={{ __html: JSON.stringify(breadcrumbSchema) }}
       />
+      {/* Rendered outside the Suspense boundary: ToolsClient uses
+          useSearchParams, so its markup (including any heading) is replaced by
+          the fallback in the static HTML. Keep the page's H1 server-rendered. */}
+      <h1 className="sr-only">The full tool index</h1>
       <Suspense fallback={<Loading />}>
         <ToolsClient />
       </Suspense>

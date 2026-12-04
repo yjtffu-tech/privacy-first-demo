@@ -163,7 +163,9 @@ function Breadcrumb() {
 function PageHeader() {
   return (
     <div className="mb-8">
-      <h1 className="text-3xl font-bold sm:text-4xl">The full tool index</h1>
+      {/* The H1 is rendered server-side in page.tsx so it survives the
+          useSearchParams Suspense boundary; keep a div here for layout. */}
+      <div className="text-3xl font-bold sm:text-4xl">The full tool index</div>
       <p className="mt-2 text-lg text-muted-foreground">
         {toolIndex.length} browser-side utilities, sorted into nine subject groups. Pick one and the file stays on your device.
       </p>

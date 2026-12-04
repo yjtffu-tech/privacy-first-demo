@@ -1,6 +1,7 @@
 'use client';
 
 import type { ReactNode } from 'react';
+import Link from 'next/link';
 import { ToolShell } from '@/components/tools/ToolShell';
 import { ToolSeoSections, type HowToStep } from '@/components/tools/ToolSeoSections';
 import { RelatedTools } from '@/components/tools/RelatedTools';
@@ -178,10 +179,35 @@ export function ToolPageClient({
   categoryLabel,
 }: ToolPageClientProps) {
 
-  // Migrated tools own their page body; append the shared SEO sections once.
+  // Migrated tools own their page body and bypass ToolShell (which carries the
+  // H1 in ToolHeader). Render an equivalent server-visible heading here so the
+  // page keeps one H1 in the static HTML, then append the shared SEO sections.
   const withSeo = (node: ReactNode) => (
     <>
-      {node}
+      <header className="border-b bg-gradient-to-b from-card to-background">
+        <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8">
+          <nav aria-label="Breadcrumb" className="mb-6">
+            <ol className="flex items-center gap-1.5 text-xs sm:text-sm text-muted-foreground flex-wrap">
+              <li><Link href="/" className="hover:text-foreground transition-colors">Home</Link></li>
+              <li aria-hidden="true" className="text-muted-foreground/50">/</li>
+              <li><Link href="/tools" className="hover:text-foreground transition-colors">All Tools</Link></li>
+              <li aria-hidden="true" className="text-muted-foreground/50">/</li>
+              <li><Link href={`/tools/${category}`} className="hover:text-foreground transition-colors">{categoryLabel}</Link></li>
+              <li aria-hidden="true" className="text-muted-foreground/50">/</li>
+              <li><span className="text-foreground font-medium" aria-current="page">{title}</span></li>
+            </ol>
+          </nav>
+          <h1 className="text-3xl font-bold tracking-tight sm:text-4xl text-balance">
+            {title}
+          </h1>
+          <p className="mt-3 text-base sm:text-lg text-muted-foreground text-balance leading-relaxed">
+            {description}
+          </p>
+        </div>
+      </header>
+      <div className="mx-auto max-w-5xl px-4 py-8 sm:px-6 lg:px-8 w-full">
+        {node}
+      </div>
       {howTo && howTo.length > 0 && (
         <div className="mx-auto max-w-5xl px-4 sm:px-6 w-full">
           <ToolSeoSections
