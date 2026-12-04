@@ -161,6 +161,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Currently, you can resize one image at a time. This ensures maximum quality and gives you precise control over each image. Batch resizing feature is coming soon!',
         },
       ],
+      howTo: [
+        { title: "Add an image", body: "Drop a file onto the zone or click to browse. The width field fills with the picture's native size." },
+        { title: "Choose a sizing mode", body: "Use Pixels for exact dimensions, Percent to scale proportionally, or Presets for common social sizes." },
+        { title: "Set the output format", body: "Under Output Settings pick JPEG for a smaller file, PNG for lossless output, or WebP for the best compression, then adjust Quality." },
+        { title: "Download the result", body: "Start Over resets the tool. The result card shows the converted file ready to save." },
+      ],
     },
   },
 
@@ -211,6 +217,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Currently, you can convert one image at a time. Batch conversion is coming soon!',
         },
       ],
+      howTo: [
+        { title: "Add a JPG", body: "Drop a JPG onto the zone or click to browse. The converter starts as soon as the file is selected." },
+        { title: "Wait for the conversion", body: "A progress panel shows the decoding stage until the PNG has been written in the browser." },
+        { title: "Check the preview", body: "The result view places the original and converted metadata side by side, including size and dimensions." },
+        { title: "Save the PNG", body: "Use the download card to save the lossless PNG, or Convert Another JPG to PNG to start over." },
+      ],
     },
   },
 
@@ -257,6 +269,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is WebP better than JPEG?',
           answer: 'For web use, yes! WebP offers better compression, smaller file sizes, and supports transparency and animation.',
         },
+      ],
+      howTo: [
+        { title: "Add a JPG", body: "Drop a JPG onto the zone or click to browse. Conversion begins automatically." },
+        { title: "Wait for the conversion", body: "The progress panel reports the encoding stage until the WebP is ready." },
+        { title: "Compare the sizes", body: "The result view shows original and converted size, so the reduction is visible before downloading." },
+        { title: "Save the WebP", body: "Download the converted file, or Convert Another JPG to WebP to restart." },
       ],
     },
   },
@@ -308,6 +326,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Our converter uses high quality settings (92%) to minimize visible quality loss while achieving good compression.',
         },
       ],
+      howTo: [
+        { title: "Add a PNG", body: "Drop a PNG onto the zone or click to browse. The tool starts converting immediately." },
+        { title: "Wait for the conversion", body: "A progress panel reports the encoding stage until the JPG is ready." },
+        { title: "Check the result", body: "Original and converted sizes and dimensions are shown together for comparison." },
+        { title: "Save the JPG", body: "Download the result, or Convert Another PNG to JPG to start again." },
+      ],
     },
   },
 
@@ -354,6 +378,12 @@ export const toolsConfig: Tool[] = [
           question: 'Should I use WebP for all images?',
           answer: 'For web use, yes! WebP offers the best balance of quality and file size. For archival or editing, PNG may be preferable.',
         },
+      ],
+      howTo: [
+        { title: "Add a PNG", body: "Drop a PNG onto the zone or click to browse. Conversion starts on selection." },
+        { title: "Wait for the conversion", body: "The progress panel shows the encoding stage until the WebP is written." },
+        { title: "Compare the files", body: "The result view reports source and output sizes and dimensions." },
+        { title: "Save the WebP", body: "Download the converted file, or Convert Another PNG to WebP to restart." },
       ],
     },
   },
@@ -405,6 +435,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, PNG files are typically larger than WebP. This is the tradeoff for universal compatibility.',
         },
       ],
+      howTo: [
+        { title: "Add a WebP", body: "Drop a WebP onto the zone or click to browse. The converter starts automatically." },
+        { title: "Wait for the conversion", body: "The progress panel reports the decoding stage until the PNG is ready." },
+        { title: "Check the preview", body: "Original and converted metadata appear side by side, including size and dimensions." },
+        { title: "Save the PNG", body: "Download the lossless PNG, or Convert Another WebP to PNG to start over." },
+      ],
     },
   },
 
@@ -451,6 +487,12 @@ export const toolsConfig: Tool[] = [
           question: 'What quality setting is used?',
           answer: 'We use 92% quality for optimal balance between file size and visual quality.',
         },
+      ],
+      howTo: [
+        { title: "Add a WebP", body: "Drop a WebP onto the zone or click to browse. Conversion begins immediately." },
+        { title: "Wait for the conversion", body: "The progress panel shows the encoding stage until the JPG is ready." },
+        { title: "Compare the sizes", body: "The result view shows original and converted size and dimensions." },
+        { title: "Save the JPG", body: "Download the result, or Convert Another WebP to JPG to restart." },
       ],
     },
   },
@@ -502,6 +544,12 @@ export const toolsConfig: Tool[] = [
           answer: 'No! PNG uses lossless compression, meaning the converted image is pixel-perfect identical to the original.',
         },
       ],
+      howTo: [
+        { title: "Add a BMP", body: "Drop a BMP onto the zone or click to browse. The tool starts converting on selection." },
+        { title: "Wait for the conversion", body: "The progress panel reports the decoding stage until the PNG is ready." },
+        { title: "See the size change", body: "Original and converted metadata are shown together, making the compression visible." },
+        { title: "Save the PNG", body: "Download the PNG, or Convert Another BMP to PNG to start again." },
+      ],
     },
   },
 
@@ -548,6 +596,12 @@ export const toolsConfig: Tool[] = [
           question: 'Will the file be larger?',
           answer: 'It depends on the image. Simple graphics may be larger in PNG; complex images with gradients will have similar or smaller size.',
         },
+      ],
+      howTo: [
+        { title: "Add a GIF", body: "Drop a GIF onto the zone or click to browse. Conversion begins on selection." },
+        { title: "Wait for the conversion", body: "The progress panel reports the decoding stage. For an animated GIF the first frame is extracted." },
+        { title: "Check the preview", body: "Original and converted metadata are shown together with the output dimensions." },
+        { title: "Save the PNG", body: "Download the PNG, or Convert Another GIF to PNG to restart." },
       ],
     },
   },
@@ -599,6 +653,12 @@ export const toolsConfig: Tool[] = [
           answer: 'We use 92% quality setting for optimal balance between file size and visual quality.',
         },
       ],
+      howTo: [
+        { title: "Add a GIF", body: "Drop a GIF onto the zone or click to browse. The tool starts converting immediately." },
+        { title: "Wait for the conversion", body: "The first frame is extracted from animated GIFs; the progress panel shows the encoding stage." },
+        { title: "Compare the sizes", body: "Original and converted sizes and dimensions appear side by side." },
+        { title: "Save the JPG", body: "Download the JPG, or Convert Another GIF to JPG to start over." },
+      ],
     },
   },
 
@@ -645,6 +705,12 @@ export const toolsConfig: Tool[] = [
           question: 'What about the animation?',
           answer: 'This tool extracts the first frame. Animated WebP conversion is coming soon!',
         },
+      ],
+      howTo: [
+        { title: "Add a GIF", body: "Drop a GIF onto the zone or click to browse. Conversion starts automatically." },
+        { title: "Wait for the conversion", body: "The progress panel reports the encoding stage until the WebP is ready." },
+        { title: "Check the result", body: "Original and converted metadata appear together for comparison." },
+        { title: "Save the WebP", body: "Download the WebP, or Convert Another GIF to WebP to restart." },
       ],
     },
   },
@@ -696,6 +762,12 @@ export const toolsConfig: Tool[] = [
           answer: 'BMP stores every pixel uncompressed. A 1920x1080 image can be 6MB+ as BMP but under 500KB as JPG.',
         },
       ],
+      howTo: [
+        { title: "Add a BMP", body: "Drop a BMP onto the zone or click to browse. Conversion starts automatically." },
+        { title: "Wait for the conversion", body: "The progress panel reports the encoding stage until the JPG is ready." },
+        { title: "Compare the files", body: "The result view reports original and converted size and dimensions." },
+        { title: "Save the JPG", body: "Download the converted file, or Convert Another BMP to JPG to restart." },
+      ],
     },
   },
 
@@ -742,6 +814,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is WebP widely supported?',
           answer: 'Yes! All modern browsers and many applications now support WebP.',
         },
+      ],
+      howTo: [
+        { title: "Add a BMP", body: "Drop a BMP onto the zone or click to browse. The tool starts converting immediately." },
+        { title: "Wait for the conversion", body: "The progress panel shows the encoding stage until the WebP is ready." },
+        { title: "Check the result", body: "Original and converted metadata appear side by side." },
+        { title: "Save the WebP", body: "Download the WebP, or Convert Another BMP to WebP to start over." },
       ],
     },
   },
@@ -793,6 +871,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! PNG fully supports transparency, so your SVG\'s transparent areas will be preserved.',
         },
       ],
+      howTo: [
+        { title: "Add an SVG", body: "Drop an SVG onto the zone or click to browse. The tool starts converting on selection." },
+        { title: "Wait for the conversion", body: "The progress panel shows the rasterising stage until the PNG is ready." },
+        { title: "Check the preview", body: "The result view shows the output size and the PNG dimensions." },
+        { title: "Save the PNG", body: "Download the PNG, or Convert Another SVG to PNG to start over." },
+      ],
     },
   },
 
@@ -840,6 +924,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! We use 92% quality setting for excellent visual quality with reasonable file size.',
         },
       ],
+      howTo: [
+        { title: "Add an SVG", body: "Drop an SVG onto the zone or click to browse. Conversion begins immediately." },
+        { title: "Wait for the conversion", body: "The progress panel reports the rasterising and encoding stages." },
+        { title: "Check the result", body: "Original and converted metadata are shown together." },
+        { title: "Save the JPG", body: "Download the JPG, or Convert Another SVG to JPG to restart." },
+      ],
     },
   },
 
@@ -886,6 +976,12 @@ export const toolsConfig: Tool[] = [
           question: 'What about scalability?',
           answer: 'Unlike SVG, WebP is a bitmap format. Keep your original SVG for cases where scalability is needed.',
         },
+      ],
+      howTo: [
+        { title: "Add an SVG", body: "Drop an SVG onto the zone or click to browse. The tool starts converting automatically." },
+        { title: "Wait for the conversion", body: "The progress panel shows the rasterising stage until the WebP is ready." },
+        { title: "Compare the files", body: "The result view reports the output size and dimensions." },
+        { title: "Save the WebP", body: "Download the WebP, or Convert Another SVG to WebP to start over." },
       ],
     },
   },
@@ -937,6 +1033,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Favicons are ICO files, and this tool converts them to PNG perfectly.',
         },
       ],
+      howTo: [
+        { title: "Add an ICO", body: "Drop a Windows ICO file onto the zone or click to browse." },
+        { title: "Wait for the conversion", body: "The largest icon size inside the ICO is decoded and written as a PNG." },
+        { title: "Check the preview", body: "The result shows the extracted PNG with its dimensions and transparency intact." },
+        { title: "Save the PNG", body: "Download the PNG, or Convert Another ICO to PNG to restart." },
+      ],
     },
   },
 
@@ -987,6 +1089,12 @@ export const toolsConfig: Tool[] = [
           answer: 'No! Your image is processed entirely in your browser. It is processed in your browser and is not uploaded to our servers.',
         },
       ],
+      howTo: [
+        { title: "Add an image", body: "Drop an image onto the zone or click to browse. The reader starts as soon as the file is selected." },
+        { title: "Read the file information", body: "File Information lists the name, width, height, file size and aspect ratio." },
+        { title: "Check colour and EXIF", body: "Colour Information reports colour depth and transparency; the EXIF section says No readable EXIF tags when none are present." },
+        { title: "View another", body: "Use Preview to inspect the picture, or View Another to replace the file." },
+      ],
     },
   },
   {
@@ -1033,6 +1141,12 @@ export const toolsConfig: Tool[] = [
           answer: 'All common image formats: JPG, PNG, GIF, WebP, BMP, SVG, and ICO.',
         },
       ],
+      howTo: [
+        { title: "Add an image", body: "Drop an image onto the zone or click to browse. Conversion starts automatically." },
+        { title: "Check the conversion stats", body: "The panel reports original and Base64 size, file type, dimensions, Base64 length and size increase." },
+        { title: "Pick an output form", body: "Choose Data URL for a complete src value, Base64 Only for the raw string, HTML Tag for an img element, or CSS for a background-image declaration." },
+        { title: "Copy or download", body: "Copy the chosen form to the clipboard or use Download; Convert Another starts over." },
+      ],
     },
   },
   {
@@ -1078,6 +1192,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is my data secure?',
           answer: 'Yes! Everything is processed in your browser. No data is sent to any server.',
         },
+      ],
+      howTo: [
+        { title: "Paste the string", body: "Enter Base64 or a complete data URL in the Base64 or Data URL field, then choose Convert to Image." },
+        { title: "Pick an output format", body: "Under Output Format choose PNG for best quality, JPEG for a smaller size, or WebP for a modern format." },
+        { title: "Check the preview", body: "The Decoded Image view reports width, height and estimated size before saving." },
+        { title: "Download", body: "Use Download Image to save the file, or Convert Another to decode a different string." },
       ],
     },
   },
@@ -1133,6 +1253,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Password-protected PDFs are not currently supported. You\'ll need to remove the password first.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. Each page is rendered as a PNG." },
+        { title: "Preview the pages", body: "The result view shows one PNG per page with a Download This Page action." },
+        { title: "Download", body: "Save a single page or use All Pages to take the full set, then Convert Another PDF to restart." },
+      ],
     },
   },
   {
@@ -1178,6 +1303,11 @@ export const toolsConfig: Tool[] = [
           question: 'Is my PDF secure?',
           answer: 'Absolutely! Your PDF is processed entirely in your browser. No data is ever uploaded to any server.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. Each page is rendered as a JPG." },
+        { title: "Preview the pages", body: "The result view shows one JPG per page with a Download This Page action." },
+        { title: "Download", body: "Save a single page or use All Pages for the full set, then Convert Another PDF to restart." },
       ],
     },
   },
@@ -1228,6 +1358,12 @@ export const toolsConfig: Tool[] = [
           question: 'What types of PDFs work best?',
           answer: 'PDFs with embedded images see the most compression. Text-only documents may not reduce as much since text is already efficient.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. The tool reports whether the file has selectable text." },
+        { title: "Choose a compression level", body: "Pick a preset and adjust Quality to trade image detail against file size." },
+        { title: "Review the savings", body: "The panel shows original size, compressed size, space saved, compression ratio and the new file size." },
+        { title: "Download", body: "Save the compressed file, use Try Different Preset to compare, or Compress Another PDF to restart." },
       ],
     },
   },
@@ -1371,6 +1507,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No data is ever uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. Page thumbnails appear in Organize Pages." },
+        { title: "Reorder or remove", body: "Rearrange the thumbnails, delete unwanted pages, and use Restore Pages or Reset to undo." },
+        { title: "Save the changes", body: "Choose Save Changes to apply the new page order." },
+        { title: "Download", body: "Use Download Organized PDF, or Organize Another PDF to start over." },
+      ],
     },
   },
   {
@@ -1420,6 +1562,12 @@ export const toolsConfig: Tool[] = [
           question: 'What types of PDF encryption are supported?',
           answer: 'This tool supports standard PDF password encryption (both user and owner passwords). It may not work with some advanced DRM systems.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone. The tool first checks whether it is password protected." },
+        { title: "Enter the password if asked", body: "If the file is protected, the Enter Password to Unlock panel requests the PDF Password before continuing." },
+        { title: "Confirm the result", body: "An unprotected PDF is reported as PDF is Not Password Protected and becomes ready to download." },
+        { title: "Download", body: "Use Download Unlocked PDF, or Unlock Another PDF to restart." },
       ],
     },
   },
@@ -1471,6 +1619,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. Page thumbnails appear under Rotate PDF Pages." },
+        { title: "Select and rotate", body: "Pick the pages, choose a rotation, and press Apply Rotation. Quick rotate all turns every page at once." },
+        { title: "Review", body: "Use Reset to clear the selection or Clear selection to start the page choice again." },
+        { title: "Download", body: "Use Download Rotated PDF, or Rotate Another PDF to restart." },
+      ],
     },
   },
   {
@@ -1521,6 +1675,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. The Add Page Numbers panel opens." },
+        { title: "Set position and format", body: "Choose a Position and a Format, then adjust Font Size (pt), Margin from Edge (pt) and Start From Number." },
+        { title: "Preview", body: "The Preview shows where the numbers will appear before saving." },
+        { title: "Download", body: "Use Download PDF, or Process Another PDF to start again." },
+      ],
     },
   },
   {
@@ -1570,6 +1730,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is my PDF secure?',
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are uploaded to any server.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. The Edit PDF Metadata panel loads the current values." },
+        { title: "Edit document information", body: "Change Title, Subject, Keywords, Author, Creator Application or PDF Producer. Keywords are separated with commas." },
+        { title: "Check dates", body: "Creation Date and Last Modified appear under Date Information as read-only; the modification date updates when you save." },
+        { title: "Save and download", body: "Choose Save Changes, then Download PDF, or Edit Another PDF to restart." },
       ],
     },
   },
@@ -1622,6 +1788,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are ever uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse." },
+        { title: "Choose a watermark type", body: "Pick Text and enter something like CONFIDENTIAL, or pick Image and use Select Image (PNG or JPG)." },
+        { title: "Set the position", body: "Choose a Position for the mark, then press Add Watermark." },
+        { title: "Download", body: "The tool confirms the watermark is on all pages; use Download Watermarked PDF or Watermark Another PDF." },
+      ],
     },
   },
   // PDF Delete Pages
@@ -1672,6 +1844,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is my PDF secure?',
           answer: 'Yes! Your PDF is processed in your browser and is not uploaded to our servers. All processing happens locally in your browser.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse. Original Pages appear as thumbnails." },
+        { title: "Select pages", body: "Click the pages to remove; the selection is highlighted and counted under Pages Deleted." },
+        { title: "Check the count", body: "New Page Count shows how many pages remain before you save." },
+        { title: "Download", body: "Use Download Modified PDF, or Edit Another PDF to restart." },
       ],
     },
   },
@@ -1724,6 +1902,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse, then press Extract Text." },
+        { title: "Read the result", body: "Extracted Text shows the content; the panel reports Pages, Words and Characters. A PDF with no text reports No text found in PDF." },
+        { title: "Copy or download", body: "Use Download .txt to save the text, or Extract from Another PDF to restart." },
+      ],
     },
   },
   // Images to PDF
@@ -1774,6 +1957,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is my data secure?',
           answer: 'Yes! All images are processed entirely in your browser. Nothing is uploaded to any server.',
         },
+      ],
+      howTo: [
+        { title: "Add images", body: "Click to add images or drop files; JPG, PNG, WebP, GIF and BMP are supported. Use Add More for extra files." },
+        { title: "Set the page layout", body: "Choose Page Size and Orientation for the PDF pages." },
+        { title: "Build the PDF", body: "Press Create PDF; the panel reports Images Combined and shows the output file." },
+        { title: "Download", body: "Use Download PDF, or Convert More Images to start again." },
       ],
     },
   },
@@ -1826,6 +2015,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are ever uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse." },
+        { title: "Check the mode", body: "Color Mode is set to Grayscale; the note explains that colours become grey." },
+        { title: "Convert", body: "Press Convert to Grayscale. The tool reports Pages Converted when finished." },
+        { title: "Download", body: "Use Download Grayscale PDF, or Convert Another PDF to restart." },
+      ],
     },
   },
   // PDF Sign
@@ -1876,6 +2071,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is my document secure?',
           answer: 'Yes! Your PDF and signature are processed entirely in your browser. Nothing is uploaded to any server.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse." },
+        { title: "Add a signature image", body: "Use Upload signature image or Change; PNG or JPG with a transparent background works best." },
+        { title: "Place it", body: "Choose a Position and decide whether to Apply signature to all pages, then press Sign PDF." },
+        { title: "Download", body: "The tool confirms Pages Signed; use Download Signed PDF or Sign Another PDF." },
       ],
     },
   },
@@ -1928,6 +2129,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are ever uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse." },
+        { title: "Add a header", body: "Press Add Header, enter optional Header Text, choose a Position, and enable Include page numbers if needed." },
+        { title: "Add a footer", body: "Press Add Footer and enter optional Footer Text. Skip first page (title page) keeps a cover clean." },
+        { title: "Apply and download", body: "Press Add Header/Footer, then use Download PDF or Edit Another PDF." },
+      ],
     },
   },
   // PDF Flatten
@@ -1979,6 +2186,12 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are ever uploaded to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse." },
+        { title: "Review the effect", body: "The note explains that flattening locks in current field values, removes form data structures, and keeps appearance consistent." },
+        { title: "Flatten", body: "Press Flatten PDF; the panel reports Form Fields Flattened and Status Complete." },
+        { title: "Download", body: "Use Download Flattened PDF, or Flatten Another PDF to restart." },
+      ],
     },
   },
   // PDF Crop
@@ -2029,6 +2242,12 @@ export const toolsConfig: Tool[] = [
           question: 'Is my PDF secure?',
           answer: 'Yes! Your PDF is processed entirely in your browser. No files are ever uploaded to any server.',
         },
+      ],
+      howTo: [
+        { title: "Add a PDF", body: "Drop a PDF onto the zone or click to browse." },
+        { title: "Choose a crop mode", body: "Use Uniform Crop with one Crop Amount (points), or Custom Crop to set Top, Bottom, Left and Right separately." },
+        { title: "Check the preview", body: "The Content preview marks in purple the areas that will be cropped." },
+        { title: "Crop and download", body: "Press Crop PDF, then use Download Cropped PDF or Crop Another PDF." },
       ],
     },
   },
@@ -2126,6 +2345,11 @@ export const toolsConfig: Tool[] = [
           answer: 'No. All processing happens locally in your web browser. Your text is processed in your browser and is not uploaded to our servers.',
         },
       ],
+      howTo: [
+        { title: "Add text", body: "Type or paste into the editor, or use Upload File to load a text file." },
+        { title: "Pick a case", body: "Under Standard, UPPERCASE, Title Case, Sentence case, Code and PascalCase, choose the output style. Misc has extra variants." },
+        { title: "Save the result", body: "The editor updates as you type. Use Download File to save it or Start Over to clear." },
+      ],
     },
   },
   {
@@ -2171,6 +2395,11 @@ export const toolsConfig: Tool[] = [
           question: 'Is my text data secure?',
           answer: 'Yes! All comparison happens in your browser. Your text is not uploaded to any server.',
         },
+      ],
+      howTo: [
+        { title: "Add both versions", body: "Paste the first version into Original Text and the second into Modified Text. Swap exchanges the two; Load Sample fills an example." },
+        { title: "Choose a view", body: "Use Split or Unified for the layout, and choose Key Features such as case handling if needed." },
+        { title: "Read the diff", body: "Comparison Results shows the Unified Diff Stream with additions and removals highlighted." },
       ],
     },
   },
@@ -2227,6 +2456,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Absolutely. All processing happens in your browser. Nothing is ever sent to a server.',
         },
       ],
+      howTo: [
+        { title: "Add text", body: "Paste or type the source text into the input area." },
+        { title: "Set the pair", body: "Enter the text to find and its replacement, then choose whether the match is case sensitive." },
+        { title: "Apply", body: "Run the replacement and check the updated output before copying it." },
+      ],
     },
   },
 
@@ -2273,6 +2507,11 @@ export const toolsConfig: Tool[] = [
           question: 'Can I generate words only?',
           answer: 'Yes! Select the "Words" tab to generate a specific number of random Latin words.',
         },
+      ],
+      howTo: [
+        { title: "Choose a generate type", body: "Pick Paragraphs, Sentences or Words under Generate Type." },
+        { title: "Set the count", body: "Enter the number you need in Count; the Generated Text area updates immediately." },
+        { title: "Copy or download", body: "Use Copy Text for the clipboard or Download to save it as a text file." },
       ],
     },
   },
@@ -2321,6 +2560,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Common words like "a", "an", "the", "and", "or", etc., which are often unnecessary for SEO-friendly URLs.',
         },
       ],
+      howTo: [
+        { title: "Add text", body: "Paste or type into Input Text; the Generated Slug field previews the result." },
+        { title: "Set the separator", body: "Under Separator choose Hyphen (-) or another delimiter." },
+        { title: "Tune the options", body: "Enable Preserve case or Remove stop words (a, the, and...) if needed, then use Copy Slug." },
+      ],
     },
   },
 
@@ -2367,6 +2611,12 @@ export const toolsConfig: Tool[] = [
           question: 'Does it sort the output?',
           answer: 'No, this tool preserves the original order of the first occurrence of each line. Use the "Sort Lines" tool if you need sorting.',
         },
+      ],
+      howTo: [
+        { title: "Add lines", body: "Paste a list into the input, for example emails, IDs or logs." },
+        { title: "Tune the matching", body: "Enable Case Sensitive to distinguish Text from text, and Trim Whitespace to ignore surrounding spaces." },
+        { title: "Check the counts", body: "Total Lines, Unique and Removed report what changed." },
+        { title: "Copy", body: "Use Copy Result to take the deduplicated list, or Clear to start again." },
       ],
     },
   },
@@ -2415,6 +2665,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, it uses your browser\'s native Date engine, so it handles time zones and leap years correctly for your system.',
         },
       ],
+      howTo: [
+        { title: "Read the clock", body: "Current Unix Timestamp shows the live value with a Copy action." },
+        { title: "Convert a timestamp", body: "Under Timestamp to Date enter a value in Unix Timestamp and press Convert; seconds and milliseconds are both accepted." },
+        { title: "Generate a timestamp", body: "Under Date to Timestamp set Year, Month, Day, Hour (24h), Minute and Second, then press Generate Timestamp." },
+      ],
     },
   },
 
@@ -2461,6 +2716,10 @@ export const toolsConfig: Tool[] = [
           question: 'Is it accurate across time zones?',
           answer: 'The tool uses your local browser time for both inputs, so the relative difference is preserved accurately.',
         },
+      ],
+      howTo: [
+        { title: "Set the two times", body: "Choose the start and end values for the comparison." },
+        { title: "Read the parts", body: "The result breaks the gap into Years, Months, Days, Hours and Mins." },
       ],
     },
   },
@@ -2509,6 +2768,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Use the slider to drag the time forward or backward. You can instantly see what time it will be in all your selected cities simultaneously.',
         },
       ],
+      howTo: [
+        { title: "Start with your zone", body: "YOU marks your local time zone in the list." },
+        { title: "Add zones", body: "Use Add a city/timezone to include more places; each is shown alongside your time." },
+        { title: "Compare moments", body: "The visual representation shows which added zones are in day or night at the chosen moment." },
+      ],
     },
   },
 
@@ -2556,6 +2820,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, the tool provides the .toJSON() output which is the standard ISO string format used in JSON APIs.',
         },
       ],
+      howTo: [
+        { title: "Enter a date", body: "Paste a date string, timestamp or ISO value into Input Date, or press Now to fill the current moment." },
+        { title: "Read the conversions", body: "The tool emits standard formats and flags Invalid Date Format when the input cannot be parsed." },
+        { title: "Copy", body: "Use Copy to take the chosen output." },
+      ],
     },
   },
 
@@ -2592,6 +2861,11 @@ export const toolsConfig: Tool[] = [
           answer: 'ISO 8601 weeks start on Monday. Week 1 is the first week with at least 4 days in the new year.',
         },
       ],
+      howTo: [
+        { title: "Read the current week", body: "Current Week Number shows the ISO week for today." },
+        { title: "Pick a date", body: "Use Select Date to choose another day." },
+        { title: "Check the week", body: "IS0 8601 Week reports the week number; Invalid Date appears if the date cannot be parsed." },
+      ],
     },
   },
   {
@@ -2627,6 +2901,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, it accounts for leap years and exact calendar days.',
         },
       ],
+      howTo: [
+        { title: "Enter the birth date", body: "Fill Date of Birth (Start Date)." },
+        { title: "Set the comparison date", body: "Fill Age at Date (End Date) to measure age at a specific day." },
+        { title: "Read the breakdown", body: "Exact Age reports Years, Months and Days; Detailed Breakdown adds Next Birthday and Days Remaining." },
+      ],
     },
   },
   {
@@ -2661,6 +2940,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does it include the start date?',
           answer: 'The calculation counts full days between the start and end. It typically includes the start date if it is a working day, standard for business counts.',
         },
+      ],
+      howTo: [
+        { title: "Set the range", body: "Under Date Range fill Start Date and End Date." },
+        { title: "Choose exclusions", body: "Leave Exclude Weekends (Sat, Sun) enabled and add optional holidays in Holidays, one YYYY-MM-DD per line." },
+        { title: "Read the totals", body: "Total Business Days, Total Days, Weekends and Holidays summarise the gap; Calendar View marks each day as Holiday or Weekend." },
       ],
     },
   },
@@ -2763,6 +3047,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, the tool supports files up to 10MB. Very large files may be slower depending on your device, since all processing happens locally in your browser.',
         },
       ],
+      howTo: [
+        { title: "Add two documents", body: "Paste the first into Original JSON and the second into Modified JSON. Swap exchanges them and Load Sample fills an example." },
+        { title: "Choose a layout", body: "Use Split or Inline for Monaco Visual JSON Diff, and pick Std, Tall or Max for editor height." },
+        { title: "Tidy the input", body: "Beautify formats both sides; Reset clears the comparison." },
+      ],
     },
   },
   {
@@ -2797,6 +3086,12 @@ export const toolsConfig: Tool[] = [
           question: 'How are nested objects handled?',
           answer: 'Nested objects are flattened using DOT notation (e.g. user.address.city).',
         },
+      ],
+      howTo: [
+        { title: "Add JSON", body: "Paste into JSON Input; Load Sample provides an example." },
+        { title: "Convert", body: "Press Convert to CSV. Nested objects are flattened into dot-notation columns." },
+        { title: "Check the output", body: "CSV Output has Text and Grid views so the rows can be checked before export." },
+        { title: "Reset", body: "Use Reset to clear both panes." },
       ],
     },
   },
@@ -2833,6 +3128,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, we use a robust parser that handles quoted fields and newlines correctly.',
         },
       ],
+      howTo: [
+        { title: "Add CSV", body: "Paste into CSV Input; Text and Grid views show the source." },
+        { title: "Set conversion options", body: "Toggle First row is header, Auto-detect types and Expand dot keys (unflatten)." },
+        { title: "Convert", body: "Press Convert to JSON or Convert to JSON in the toolbar, then check JSON Output." },
+      ],
     },
   },
   {
@@ -2867,6 +3167,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does it handle nested objects?',
           answer: 'Yes, it recursively generates interfaces for nested objects.',
         },
+      ],
+      howTo: [
+        { title: "Add JSON", body: "Paste a sample into JSON Input." },
+        { title: "Set options", body: "Under Options enter a Root Name and enable Use Type Alias if you want a type instead of an interface." },
+        { title: "Convert", body: "Press Convert to TypeScript and read TypeScript Output; Reset clears the panes." },
       ],
     },
   },
@@ -2903,6 +3208,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, arrays are converted to YAML list syntax.',
         },
       ],
+      howTo: [
+        { title: "Add JSON", body: "Paste into JSON Input; the tool validates it as you type." },
+        { title: "Convert", body: "Press Convert to YAML." },
+        { title: "Copy the result", body: "YAML Output holds the indented YAML; Reset clears both panes." },
+      ],
     },
   },
   {
@@ -2937,6 +3247,11 @@ export const toolsConfig: Tool[] = [
           question: 'Are aliases supported?',
           answer: 'Yes, standard YAML aliases and anchors are resolved.',
         },
+      ],
+      howTo: [
+        { title: "Add YAML", body: "Paste into YAML Input; the tool validates the structure." },
+        { title: "Convert", body: "Press Convert to JSON." },
+        { title: "Copy the result", body: "JSON Output holds the formatted JSON; Reset clears both panes." },
       ],
     },
   },
@@ -2978,6 +3293,11 @@ export const toolsConfig: Tool[] = [
           answer: 'All standard JSONPath operators including recursive descent (..), wildcards (*), array slices ([-1:], [0:2]), and filter expressions (?(@.price < 10)).',
         },
       ],
+      howTo: [
+        { title: "Add JSON", body: "Paste a payload into JSON Source or use Load Sample; Beautify tidies it." },
+        { title: "Write a query", body: "Enter an expression in the query field, for example $.store.book[*].title, and pick an example from Examples." },
+        { title: "Read matches", body: "Query Result shows the values selected by the expression as you type." },
+      ],
     },
   },
   {
@@ -3017,6 +3337,11 @@ export const toolsConfig: Tool[] = [
           question: 'Can I add a custom root XML tag?',
           answer: 'Yes, you can specify any custom root tag in the options toolbar (e.g. <catalog> or <root>).',
         },
+      ],
+      howTo: [
+        { title: "Add JSON", body: "Paste into JSON Input or use Load Sample; Beautify formats it first." },
+        { title: "Set options", body: "Under Options enter a Root Element (Optional) and change the Attr Prefix, which defaults to @_ for attributes." },
+        { title: "Convert", body: "Press Convert to XML and check XML Output, then Reset to start over." },
       ],
     },
   },
@@ -3058,6 +3383,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes. Strings representing numbers or booleans (like "44.95" or "true") are automatically parsed into native JSON types.',
         },
       ],
+      howTo: [
+        { title: "Add XML", body: "Paste into XML Input or use Load Sample." },
+        { title: "Set options", body: "Under Options choose Ignore Attributes and Auto-parse Numbers/Booleans." },
+        { title: "Convert", body: "Press Convert to JSON and read JSON Output; Reset clears both panes." },
+      ],
     },
   },
   {
@@ -3097,6 +3427,11 @@ export const toolsConfig: Tool[] = [
           question: 'How are missing or optional keys handled?',
           answer: 'The converter scans every record in your JSON array to identify all unique columns and inserts NULL for missing properties.',
         },
+      ],
+      howTo: [
+        { title: "Add records", body: "Paste a JSON array into JSON Array or use Load Sample; Beautify formats it." },
+        { title: "Set options", body: "Under Options enter a Table Name, choose Statements of INSERT Only or CREATE TABLE, and pick a Dialect: PostgreSQL, MySQL or SQLite." },
+        { title: "Convert", body: "Press Convert to SQL; SQL Output shows the statements with escaped values." },
       ],
     },
   },
@@ -3138,6 +3473,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes. With Monaco editor and Web Worker processing, it smoothly handles multi-megabyte JSON documents.',
         },
       ],
+      howTo: [
+        { title: "Add JSON", body: "Paste or upload JSON into the editor, or use Load Sample." },
+        { title: "Fix errors", body: "Press Auto-Fix JSON to repair trailing commas, single quotes and comments; the Valid JSON indicator updates." },
+        { title: "Format", body: "Use Beautify for readable output or Minify to strip whitespace." },
+      ],
     },
   },
   {
@@ -3177,6 +3517,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does it detect formats like dates and emails?',
           answer: 'Yes. String values matching ISO 8601 timestamps, email addresses, and HTTP URLs automatically get formatted as date-time, email, and uri.',
         },
+      ],
+      howTo: [
+        { title: "Add a sample", body: "Paste a sample into Sample JSON or use Load Sample." },
+        { title: "Set schema options", body: "Under Schema Options choose a Draft Version, then toggle All Fields Required and Strict (No Extra Properties)." },
+        { title: "Generate", body: "Press Generate Schema and read the JSON Schema output." },
       ],
     },
   },
@@ -3219,6 +3564,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Hover over any node in the tree view and click the "Path" badge to copy its exact JSON path to your clipboard.',
         },
       ],
+      howTo: [
+        { title: "Add JSON", body: "Paste into Source JSON or use Load Sample. Valid JSON or Syntax Error reports the state." },
+        { title: "Explore the tree", body: "Switch between Tree and Editor, then use Expand All, Collapse All or Depth: to navigate." },
+        { title: "Find a field", body: "Type in Search keys or values..., then hover a node and use Path or Copy Val to take its value or JSON path." },
+      ],
     },
   },
   {
@@ -3258,6 +3608,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does minifying alter the data values?',
           answer: 'No. Minification preserves all keys, values, and data types identically while stripping cosmetic formatting.',
         },
+      ],
+      howTo: [
+        { title: "Add JSON", body: "Paste into Source JSON or use Load Sample; Beautify Input formats it first." },
+        { title: "Choose a mode", body: "Enable NDJSON Mode when you want one object per line instead of a single compact document." },
+        { title: "Read the result", body: "Minified JSON Output shows the compressed text alongside Original: and Minified: sizes." },
       ],
     },
   },
@@ -3299,6 +3654,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes. The tool automatically detects whether outer quotes are present or omitted and unescapes all internal escape sequences.',
         },
       ],
+      howTo: [
+        { title: "Add the string", body: "Paste escaped or plain JSON into the editor, or use Load Sample." },
+        { title: "Choose a format", body: "Use Format: to pick a language preset such as JavaScript, Python, cURL, Java/C# or SQL." },
+        { title: "Convert or swap", body: "The tool converts in either direction; Swap exchanges input and output so you can reverse the operation." },
+      ],
     },
   },
   {
@@ -3339,6 +3699,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes. Enabling the "Pin id/name First" option keeps primary identifiers (id, name, type, status) at the very top of each object while alphabetizing the rest.',
         },
       ],
+      howTo: [
+        { title: "Add JSON", body: "Paste into Unsorted JSON Input or use Load Sample." },
+        { title: "Set options", body: "Enable Pin 'id/name' First to keep identifiers at the top and Sort Arrays to order primitive arrays." },
+        { title: "Read the result", body: "The sorted output appears beside the input for comparison; Reset clears both." },
+      ],
     },
   },
   {
@@ -3373,6 +3738,11 @@ export const toolsConfig: Tool[] = [
           question: 'Is it secure?',
           answer: 'The hashing happens in your browser. No data is sent to server. Note that MD5 is considered cryptographically broken for security, but useful for checksums.',
         },
+      ],
+      howTo: [
+        { title: "Enter text", body: "Type or paste into Input Text; the result shows Result will appear here... until there is content." },
+        { title: "Read the hash", body: "MD5 Hash updates immediately and the process stays in the browser." },
+        { title: "Copy in your preferred case", body: "Enable Uppercase Hash for capital letters, then copy the value." },
       ],
     },
   },
@@ -3409,6 +3779,11 @@ export const toolsConfig: Tool[] = [
           answer: 'SHA-256 is the industry standard for most security applications. SHA-1 is considered weak and should be avoided for security.',
         },
       ],
+      howTo: [
+        { title: "Enter text", body: "Type or paste into Input Text." },
+        { title: "Choose an algorithm", body: "Under Hash Options pick SHA-1, SHA-256, SHA-512 or SHA-3 in the Algorithm field." },
+        { title: "Copy the digest", body: "Generated Hash updates as you type; Uppercase switches the output to capitals." },
+      ],
     },
   },
   {
@@ -3443,6 +3818,11 @@ export const toolsConfig: Tool[] = [
           question: 'Is my password sent to a server?',
           answer: 'No, all hashing and verification happens locally in your browser using bcryptjs.',
         },
+      ],
+      howTo: [
+        { title: "Generate a hash", body: "Under Generate Hash enter a Password and a Salt Rounds (Cost) value, then press Generate Bcrypt Hash." },
+        { title: "Copy the result", body: "Bcrypt Hash Output holds the generated hash." },
+        { title: "Verify", body: "Under Verify Hash enter the Password and the Hash, then press Verify Match to see whether they agree." },
       ],
     },
   },
@@ -3479,6 +3859,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, encryption happens in your browser. However, for highly sensitive data, consider standard local tools.',
         },
       ],
+      howTo: [
+        { title: "Choose a direction", body: "Switch between Encrypt and Decrypt." },
+        { title: "Enter the key", body: "Type a strong value into Secret Key; the same key is needed on the other side." },
+        { title: "Enter the text", body: "Paste the plaintext or ciphertext, then read the result in the output panel." },
+      ],
     },
   },
   {
@@ -3513,6 +3898,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does it support images?',
           answer: 'This tool is optimized for text. For images, use our Image to Base64 tool (coming soon).',
         },
+      ],
+      howTo: [
+        { title: "Choose a direction", body: "Switch between Encode and Decode." },
+        { title: "Enter text", body: "Paste plain text to encode, or a Base64 string to decode." },
+        { title: "Copy the result", body: "The converted string appears in the result field ready to copy." },
       ],
     },
   },
@@ -3549,6 +3939,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, signature verification happens locally in your browser. Your secret key is never sent to any server.',
         },
       ],
+      howTo: [
+        { title: "Add a token", body: "Paste into Encoded Token, for example a value beginning eyJ, or use Paste Token." },
+        { title: "Read the parts", body: "Header and Payload are decoded into readable JSON and Data Claims lists the token's claims." },
+        { title: "Verify if needed", body: "Choose Verify Signature, enter a secret such as Your-256-bit-secret, and check the Verified or Invalid status." },
+      ],
     },
   },
   {
@@ -3583,6 +3978,11 @@ export const toolsConfig: Tool[] = [
           question: 'Which dialects are supported?',
           answer: 'We support Standard SQL, MySQL, PostgreSQL, MariaDB, Oracle, SQLite, SQL Server, and BigQuery.',
         },
+      ],
+      howTo: [
+        { title: "Add SQL", body: "Paste a query into Input SQL." },
+        { title: "Set options", body: "Under Formatting Options choose a Dialect, an Indent size, and whether to Uppercase Keywords." },
+        { title: "Format or minify", body: "Press Format SQL for readable output or Minify for a single-line statement; Reset clears the panes." },
       ],
     },
   },
@@ -3619,6 +4019,11 @@ export const toolsConfig: Tool[] = [
           answer: 'Yes, it can format JavaScript and CSS within <script> and <style> tags.',
         },
       ],
+      howTo: [
+        { title: "Add HTML", body: "Paste markup into Input HTML." },
+        { title: "Set options", body: "Under HTML Options choose Indent and enable Preserve Newlines if the line breaks matter." },
+        { title: "Beautify or minify", body: "Press Beautify HTML for readable markup or Minify for compact output." },
+      ],
     },
   },
   {
@@ -3653,6 +4058,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does it support SCSS/LESS?',
           answer: 'It is optimized for standard CSS, but can handle many SCSS/LESS features as well.',
         },
+      ],
+      howTo: [
+        { title: "Add CSS", body: "Paste a stylesheet into Input CSS." },
+        { title: "Set options", body: "Under CSS Options choose Indent, Preserve Newlines and Newline Between Rules." },
+        { title: "Beautify or minify", body: "Press Beautify CSS for readable rules or Minify for compact output." },
       ],
     },
   },
@@ -3689,6 +4099,11 @@ export const toolsConfig: Tool[] = [
           answer: 'URL encoding (also known as percent-encoding) is a mechanism for encoding information in a Uniform Resource Identifier (URI). It converts non-ASCII characters and special characters into a format that can be safely transmitted over the internet.',
         },
       ],
+      howTo: [
+        { title: "Choose a direction", body: "Switch between Encode and Decode." },
+        { title: "Enter a URL or component", body: "Paste the full address or the component you want to convert." },
+        { title: "Read or swap", body: "Result shows the converted text; Swap Input/Output reverses the direction and Clear resets the fields." },
+      ],
     },
   },
   {
@@ -3723,6 +4138,11 @@ export const toolsConfig: Tool[] = [
           question: 'Does it support relative URLs?',
           answer: 'The tool is designed for absolute URLs. If you enter a partial URL, it will attempt to parse it assuming it belongs to a secure origin.',
         },
+      ],
+      howTo: [
+        { title: "Enter a URL", body: "Paste an absolute address into Enter URL, for example https://example.com/path?query=value#hash." },
+        { title: "Read the components", body: "Base components lists the scheme, host, path and fragment; Query params lists each parameter." },
+        { title: "Copy a part", body: "Copy an individual component; an invalid address reports Invalid URL." },
       ],
     },
   },
@@ -3759,6 +4179,11 @@ export const toolsConfig: Tool[] = [
           answer: 'A User Agent is a string that a web browser sends to a server to identify itself, its version, and the operating system it is running on. This helps servers deliver content optimized for that specific environment.',
         },
       ],
+      howTo: [
+        { title: "Add a string", body: "Paste into User Agent String, or press My User Agent to fill your own browser's value." },
+        { title: "Read the fields", body: "The result shows Browser, Operating System, Device, Engine, CPU Architecture and Security." },
+        { title: "Clear", body: "Use Clear to reset the input." },
+      ],
     },
   },
   {
@@ -3793,6 +4218,11 @@ export const toolsConfig: Tool[] = [
           question: 'What are HTML entities?',
           answer: 'HTML entities are sequences of characters that represent special characters in HTML. For example, "&lt;" represents the "<" character. They are used to display characters that would otherwise be interpreted as HTML tags.',
         },
+      ],
+      howTo: [
+        { title: "Choose a direction", body: "Switch between Encode Entities and Decode Entities." },
+        { title: "Enter text", body: "Paste the text to protect or the entities to restore." },
+        { title: "Read or swap", body: "Result shows the converted text; Swap Input/Output reverses the direction and Clear resets the fields." },
       ],
     },
   },
@@ -3829,6 +4259,11 @@ export const toolsConfig: Tool[] = [
           answer: 'CMYK (Cyan, Magenta, Yellow, Key/Black) is a subtractive color model used in color printing. It is essential for ensuring colors look correct when printed on paper.',
         },
       ],
+      howTo: [
+        { title: "Pick a colour", body: "Use Select Color or Pick a color to open the colour picker." },
+        { title: "Enter a value", body: "Type a Hex Value or use the picker; Calculating conversions... appears while the formats update." },
+        { title: "Copy a format", body: "Color Formats lists HEX, RGB, HSL and CMYK values to copy." },
+      ],
     },
   },
   {
@@ -3863,6 +4298,11 @@ export const toolsConfig: Tool[] = [
           question: 'Why use REM instead of PX?',
           answer: 'REM units are relative to the root font size, making them better for accessibility. When a user changes their browser font size settings, REM-based layouts will scale proportionally, whereas PX-based layouts stay fixed.',
         },
+      ],
+      howTo: [
+        { title: "Set the basis", body: "Under Configuration enter Base Font Size (PX), commonly 16px, plus Viewport Width (PX) and Viewport Height (PX)." },
+        { title: "Enter a value", body: "Type a number into Pixel Value (Input); Rapid Unit Converter updates the equivalents." },
+        { title: "Copy a unit", body: "Read the px, rem, em and viewport results and copy the one your stylesheet needs." },
       ],
     },
   },
