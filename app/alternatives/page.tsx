@@ -10,7 +10,9 @@ import { competitorsData } from '@/lib/alternatives-data';
 const BASE_URL = SITE_URL
 
 export const metadata: Metadata = {
-  title: 'Free & Private Alternatives to Popular Online Converters | Leyun Tools',
+  // The root layout template appends "| Leyun Tools"; repeating the brand here
+  // produced a double suffix in the SERP title.
+  title: 'Free Alternatives to iLovePDF, Smallpdf & More',
   description:
     'Compare browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG. Files are processed in your browser with no upload and no daily usage cap.',
   // Only indexable after ENABLE_ALTERNATIVES=1 and a fact-check pass.

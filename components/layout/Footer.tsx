@@ -5,52 +5,83 @@ import { Shield, Heart } from 'lucide-react';
 import { toolIndex } from '@/lib/tool-index';
 import { SITE_NAME } from '@/lib/site-config';
 
-// Most viral/popular tools based on search volume
-const viralTools = [
-  { name: 'JPG to PNG', href: '/tools/image/jpg-to-png', hot: true },
-  { name: 'PNG to JPG', href: '/tools/image/png-to-jpg', hot: true },
-  { name: 'WebP to PNG', href: '/tools/image/webp-to-png' },
-  { name: 'Image Resizer', href: '/tools/image/image-resizer', hot: true },
-  { name: 'WebP to JPG', href: '/tools/image/webp-to-jpg' },
-  { name: 'PDF Compressor', href: '/tools/pdf/pdf-compress', hot: true },
-  { name: 'Merge PDF', href: '/tools/pdf/pdf-merge' },
+// Footer link groups. Kept to five per column and spread across every
+// category on purpose: a footer that only lists image converters funnels the
+// whole site's internal link equity into a handful of pages and leaves the
+// audio, video, date and web tools with almost no internal references.
+type FooterTool = { name: string; href: string; hot?: boolean };
+
+const footerColumns: { heading: string; links: FooterTool[] }[] = [
+  {
+    heading: '🔥 Popular Tools',
+    links: [
+      { name: 'JPG to PNG', href: '/tools/image/jpg-to-png', hot: true },
+      { name: 'PNG to JPG', href: '/tools/image/png-to-jpg', hot: true },
+      { name: 'Image Resizer', href: '/tools/image/image-resizer', hot: true },
+      { name: 'PDF Compressor', href: '/tools/pdf/pdf-compress', hot: true },
+      { name: 'Merge PDF', href: '/tools/pdf/pdf-merge' },
+    ],
+  },
+  {
+    heading: 'Image Tools',
+    links: [
+      { name: 'JPG to WebP', href: '/tools/image/jpg-to-webp' },
+      { name: 'PNG to WebP', href: '/tools/image/png-to-webp' },
+      { name: 'SVG to PNG', href: '/tools/image/svg-to-png' },
+      { name: 'GIF to PNG', href: '/tools/image/gif-to-png' },
+      { name: 'BMP to PNG', href: '/tools/image/bmp-to-png' },
+    ],
+  },
+  {
+    heading: 'Document Tools',
+    links: [
+      { name: 'Split PDF', href: '/tools/pdf/pdf-split' },
+      { name: 'PDF to PNG', href: '/tools/pdf/pdf-to-png' },
+      { name: 'Unlock PDF', href: '/tools/pdf/pdf-unlock' },
+      { name: 'Rotate PDF', href: '/tools/pdf/pdf-rotate' },
+      { name: 'Add Page Numbers', href: '/tools/pdf/pdf-page-numbers' },
+    ],
+  },
+  {
+    heading: 'Developer Tools',
+    links: [
+      { name: 'JSON Formatter', href: '/tools/json/json-formatter' },
+      { name: 'JSON Comparison', href: '/tools/json/json-comparison' },
+      { name: 'JSON to CSV', href: '/tools/json/json-to-csv' },
+      { name: 'Base64 Encoder', href: '/tools/crypto/base64-encoder' },
+      { name: 'MD5 Generator', href: '/tools/crypto/md5-generator' },
+    ],
+  },
+  {
+    heading: 'Everyday Tools',
+    links: [
+      { name: 'Word Counter', href: '/tools/text/word-counter' },
+      { name: 'Text Diff', href: '/tools/text/text-diff' },
+      { name: 'Unix Timestamp', href: '/tools/date/unix-timestamp' },
+      { name: 'Time Zone Converter', href: '/tools/date/time-zone-converter' },
+      { name: 'Trim Audio', href: '/tools/audio/trim-audio' },
+    ],
+  },
 ];
 
-// SEO keyword-rich tool categories
-const imageConverters = [
-  { name: 'JPG to WebP', href: '/tools/image/jpg-to-webp' },
-  { name: 'PNG to WebP', href: '/tools/image/png-to-webp' },
-  { name: 'SVG to PNG', href: '/tools/image/svg-to-png' },
-  { name: 'GIF to PNG', href: '/tools/image/gif-to-png' },
-  { name: 'BMP to PNG', href: '/tools/image/bmp-to-png' },
-  { name: 'ICO to PNG', href: '/tools/image/ico-to-png' },
+// Category hubs. Replacing the old `?from=` / `?to=` chips keeps every
+// category one click from any page without linking parameterised, non-canonical
+// URLs sitewide.
+const categoryLinks = [
+  { name: 'Image Tools', href: '/tools/image' },
+  { name: 'PDF Tools', href: '/tools/pdf' },
+  { name: 'Text Tools', href: '/tools/text' },
+  { name: 'JSON Tools', href: '/tools/json' },
+  { name: 'Date & Time Tools', href: '/tools/date' },
+  { name: 'Crypto & Security Tools', href: '/tools/crypto' },
+  { name: 'Web & Code Tools', href: '/tools/web' },
+  { name: 'Audio Tools', href: '/tools/audio' },
+  { name: 'Video Tools', href: '/tools/video' },
 ];
 
-const pdfTools = [
-  { name: 'PDF to PNG', href: '/tools/pdf/pdf-to-png' },
-  { name: 'PDF to JPG', href: '/tools/pdf/pdf-to-jpg' },
-  { name: 'Split PDF', href: '/tools/pdf/pdf-split' },
-  { name: 'Rotate PDF', href: '/tools/pdf/pdf-rotate' },
-  { name: 'Unlock PDF', href: '/tools/pdf/pdf-unlock' },
-  { name: 'PDF Metadata', href: '/tools/pdf/pdf-metadata' },
-];
-
-const developerTools = [
-  { name: 'JSON Formatter', href: '/tools/json/json-formatter' },
-  { name: 'JSON Comparison', href: '/tools/json/json-comparison' },
-  { name: 'JSON to CSV', href: '/tools/json/json-to-csv' },
-  { name: 'JSON to TypeScript', href: '/tools/json/json-to-typescript' },
-  { name: 'Image to Base64', href: '/tools/image/image-to-base64' },
-  { name: 'Base64 to Image', href: '/tools/image/base64-to-image' },
-  { name: 'MD5 Generator', href: '/tools/crypto/md5-generator' },
-];
-
-const textTools = [
-  { name: 'Word Counter', href: '/tools/text/word-counter' },
-  { name: 'Case Converter', href: '/tools/text/case-converter' },
-  { name: 'Text Diff', href: '/tools/text/text-diff' },
-  { name: 'Lorem Ipsum', href: '/tools/text/lorem-ipsum' },
-  { name: 'Text to Slug', href: '/tools/text/text-to-slug' },
+const discoveryLinks = [
+  { name: 'All Tools', href: '/tools' },
+  { name: 'Alternatives to Paid Tools', href: '/alternatives' },
 ];
 
 const companyLinks = [
@@ -67,7 +98,7 @@ export function Footer() {
     <footer className="border-t bg-muted/30">
       {/* Main Footer Content */}
       <div className="mx-auto max-w-7xl px-4 py-12 sm:px-6 lg:py-16">
-        <div className="grid gap-8 lg:grid-cols-6">
+        <div className="grid gap-8 lg:grid-cols-7">
           {/* Brand Column */}
           <div className="lg:col-span-2">
             <Link href="/" className="flex items-center gap-2">
@@ -92,119 +123,41 @@ export function Footer() {
             </div>
           </div>
 
-          {/* Popular Tools - Most Searched */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              🔥 Popular Tools
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {viralTools.map((tool) => (
-                <li key={tool.name}>
-                  <Link
-                    href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
-                  >
-                    {tool.name}
-                    {tool.hot && <span className="text-[10px] bg-red-500 text-white px-1 rounded">HOT</span>}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Image Converters */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Image Converters
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {imageConverters.map((tool) => (
-                <li key={tool.name}>
-                  <Link
-                    href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* PDF Tools */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              PDF Tools
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {pdfTools.map((tool) => (
-                <li key={tool.name}>
-                  <Link
-                    href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Developer & Text Tools */}
-          <div>
-            <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
-              Developer Tools
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {developerTools.slice(0, 4).map((tool) => (
-                <li key={tool.name}>
-                  <Link
-                    href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-
-            <h3 className="mt-6 text-sm font-semibold uppercase tracking-wider text-foreground">
-              Text Tools
-            </h3>
-            <ul className="mt-4 space-y-2">
-              {textTools.slice(0, 3).map((tool) => (
-                <li key={tool.name}>
-                  <Link
-                    href={tool.href}
-                    className="text-sm text-muted-foreground hover:text-foreground transition-colors"
-                  >
-                    {tool.name}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+          {footerColumns.map((column) => (
+            <div key={column.heading}>
+              <h3 className="text-sm font-semibold uppercase tracking-wider text-foreground">
+                {column.heading}
+              </h3>
+              <ul className="mt-4 space-y-2">
+                {column.links.map((tool) => (
+                  <li key={tool.href}>
+                    <Link
+                      href={tool.href}
+                      className="text-sm text-muted-foreground hover:text-foreground transition-colors inline-flex items-center gap-1"
+                    >
+                      {tool.name}
+                      {tool.hot && <span className="text-[10px] bg-red-500 text-white px-1 rounded">HOT</span>}
+                    </Link>
+                  </li>
+                ))}
+              </ul>
+            </div>
+          ))}
         </div>
 
         {/* SEO Keywords Section - Quick Access to All Tool Types */}
         <div className="mt-12 pt-8 border-t">
-          <h3 className="text-sm font-semibold text-center mb-6">Quick Links by Format</h3>
+          <h3 className="text-sm font-semibold text-center mb-6">Browse by Category</h3>
           <div className="flex flex-wrap justify-center gap-2">
-            <Link href="/tools?from=jpg" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Convert JPG</Link>
-            <Link href="/tools?from=png" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Convert PNG</Link>
-            <Link href="/tools?from=webp" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Convert WebP</Link>
-            <Link href="/tools?from=gif" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Convert GIF</Link>
-            <Link href="/tools?from=svg" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Convert SVG</Link>
-            <Link href="/tools?from=bmp" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Convert BMP</Link>
-            <Link href="/tools?to=png" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">To PNG</Link>
-            <Link href="/tools?to=jpg" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">To JPG</Link>
-            <Link href="/tools/image" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Image Tools</Link>
-            <Link href="/tools/pdf" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">PDF Tools</Link>
-            <Link href="/tools/text" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Text Tools</Link>
-            <Link href="/tools/json" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">JSON Tools</Link>
-            <Link href="/tools/date" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Date Tools</Link>
-            <Link href="/tools/crypto" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Crypto Tools</Link>
-            <Link href="/tools/web" className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors">Web Tools</Link>
+            {[...categoryLinks, ...discoveryLinks].map((link) => (
+              <Link
+                key={link.href}
+                href={link.href}
+                className="px-3 py-1 text-xs rounded-full bg-muted hover:bg-muted/80 transition-colors"
+              >
+                {link.name}
+              </Link>
+            ))}
           </div>
         </div>
 

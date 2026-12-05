@@ -46,7 +46,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     name: 'iLovePDF',
     category: 'PDF Tools',
     tagline: 'A Browser-Based Alternative to iLovePDF',
-    metaTitle: 'iLovePDF Alternative - Browser-Based PDF Tools | No File Upload',
+    metaTitle: 'iLovePDF Alternative - Browser-Based PDF Tools',
     metaDescription:
       'Looking for an iLovePDF alternative? Merge, split, compress and convert PDFs in your browser. No file upload and no account required.',
     competitorPros: [
@@ -129,7 +129,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     name: 'Smallpdf',
     category: 'PDF Tools',
     tagline: 'A Browser-Based Alternative to Smallpdf',
-    metaTitle: 'Smallpdf Alternative - Browser PDF Tools | No File Upload',
+    metaTitle: 'Smallpdf Alternative - Browser PDF Tools',
     metaDescription:
       'Looking for a Smallpdf alternative? Compress, convert and organize PDFs in your browser with no daily download counter and no upload.',
     competitorPros: [
@@ -206,7 +206,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     name: 'CloudConvert',
     category: 'File Converters',
     tagline: 'An In-Browser Alternative to CloudConvert',
-    metaTitle: 'CloudConvert Alternative - Browser File Converter | No Daily Credit Cap',
+    metaTitle: 'CloudConvert Alternative - Browser File Converter',
     metaDescription:
       'Looking for a CloudConvert alternative? Convert images, PDFs and data formats in your browser, with no daily credit quota and no upload.',
     competitorPros: [
@@ -282,7 +282,7 @@ export const competitorsData: Record<string, CompetitorData> = {
     name: 'TinyPNG',
     category: 'Image Tools',
     tagline: 'An In-Browser Alternative to TinyPNG',
-    metaTitle: 'TinyPNG Alternative - Browser Image Compression | No File Upload',
+    metaTitle: 'TinyPNG Alternative - Compress Images in Browser',
     metaDescription:
       'Looking for a TinyPNG alternative? Compress and convert images in your browser with no 20-image session cap and no server upload.',
     competitorPros: [
