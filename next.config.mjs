@@ -118,6 +118,13 @@ const nextConfig = {
         destination: '/tools/pdf',
         permanent: true,
       },
+      // Legacy /terms was linked from old pages and still appears in crawl
+      // data. Point it at the real terms page instead of serving a 404.
+      {
+        source: '/terms',
+        destination: '/terms-of-service',
+        permanent: true,
+      },
     ]
   },
   // Explicit empty Turbopack config: Next 16 defaults to Turbopack and rejects
