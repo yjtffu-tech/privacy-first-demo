@@ -239,7 +239,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.jpg', '.jpeg'],
     maxFileSize: 50,
     seo: {
-      title: 'JPG to WebP Converter - Optimize Images for Web | Free Online Tool',
+      title: 'JPG to WebP Converter - Optimize Images for Web',
       metaDescription: 'Convert JPG to WebP for 25-35% smaller files. Free online converter that runs in your browser. Optimize images for faster websites.',
       h1: 'Convert JPG to WebP - Optimize for Web Performance',
       features: [
@@ -295,7 +295,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.png'],
     maxFileSize: 50,
     seo: {
-      title: 'PNG to JPG Converter - Reduce File Size Online | Free & Private',
+      title: 'PNG to JPG Converter - Reduce File Size Online',
       metaDescription: 'Convert PNG to JPG online for free. Reduce file sizes significantly while keeping great quality. No upload - works in your browser.',
       h1: 'Convert PNG to JPG - Reduce File Size Instantly',
       features: [
@@ -404,7 +404,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.webp'],
     maxFileSize: 50,
     seo: {
-      title: 'WebP to PNG Converter - Universal Compatibility | Free Online',
+      title: 'WebP to PNG Converter - Universal Compatibility',
       metaDescription: 'Convert WebP to PNG for universal compatibility. Free online converter - no upload needed. Works with all software and platforms.',
       h1: 'Convert WebP to PNG - Maximum Compatibility',
       features: [
@@ -457,7 +457,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.webp'],
     maxFileSize: 50,
     seo: {
-      title: 'WebP to JPG Converter - Share Anywhere | Free Online Tool',
+      title: 'WebP to JPG Converter - Share Anywhere',
       metaDescription: 'Convert WebP to JPG for universal sharing. Free browser-based converter - your images stay private. Download instantly.',
       h1: 'Convert WebP to JPG - Share on Any Platform',
       features: [
@@ -513,7 +513,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.bmp'],
     maxFileSize: 100,
     seo: {
-      title: 'BMP to PNG Converter - Compress Bitmap Images | Free Online',
+      title: 'BMP to PNG Converter - Compress Bitmap Images',
       metaDescription: 'Convert BMP to PNG and reduce file size by up to 90%. Free online converter - no upload needed. Preserve quality while saving space.',
       h1: 'Convert BMP to PNG - Massive File Size Reduction',
       features: [
@@ -622,7 +622,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.gif'],
     maxFileSize: 50,
     seo: {
-      title: 'GIF to JPG Converter - Extract Frames to JPEG | Free Online',
+      title: 'GIF to JPG Converter - Extract Frames to JPEG',
       metaDescription: 'Convert GIF to JPG online for free. Extract frames from animated GIFs and save as JPEG. Browser-based, no upload needed.',
       h1: 'Convert GIF to JPG - Extract & Share',
       features: [
@@ -675,7 +675,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.gif'],
     maxFileSize: 50,
     seo: {
-      title: 'GIF to WebP Converter - Modern Format | Free Online Tool',
+      title: 'GIF to WebP Converter - Modern Format',
       metaDescription: 'Convert GIF to WebP for better web performance. Extract frames from animated GIFs. Free browser-based converter.',
       h1: 'Convert GIF to WebP - Web Optimized',
       features: [
@@ -731,7 +731,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.bmp'],
     maxFileSize: 100,
     seo: {
-      title: 'BMP to JPG Converter - Compress Bitmap to JPEG | Free Online',
+      title: 'BMP to JPG Converter - Compress Bitmap to JPEG',
       metaDescription: 'Convert BMP to JPG and reduce file size by up to 95%. Free online converter - no upload needed. Preserve quality while saving space.',
       h1: 'Convert BMP to JPG - Maximum Compression',
       features: [
@@ -784,7 +784,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.bmp'],
     maxFileSize: 100,
     seo: {
-      title: 'BMP to WebP Converter - Maximum Compression | Free Online',
+      title: 'BMP to WebP Converter - Maximum Compression',
       metaDescription: 'Convert BMP to WebP for the smallest possible file size. Free browser-based converter. Perfect for web optimization.',
       h1: 'Convert BMP to WebP - Ultimate Compression',
       features: [
@@ -893,7 +893,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.svg'],
     maxFileSize: 10,
     seo: {
-      title: 'SVG to JPG Converter - Vector to JPEG | Free Online Tool',
+      title: 'SVG to JPG Converter - Vector to JPEG',
       metaDescription: 'Convert SVG to JPG for universal compatibility. Rasterize vector graphics to JPEG. Free browser-based converter.',
       h1: 'Convert SVG to JPG - Universal Format',
       features: [
@@ -946,7 +946,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.svg'],
     maxFileSize: 10,
     seo: {
-      title: 'SVG to WebP Converter - Modern Web Format | Free Online',
+      title: 'SVG to WebP Converter - Modern Web Format',
       metaDescription: 'Convert SVG to WebP for optimal web performance. Rasterize vectors to modern format. Free browser-based tool.',
       h1: 'Convert SVG to WebP - Web Optimized',
       features: [
@@ -1002,7 +1002,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.ico'],
     maxFileSize: 5,
     seo: {
-      title: 'ICO to PNG Converter - Convert Icons to PNG | Free Online',
+      title: 'ICO to PNG Converter - Convert Icons to PNG',
       metaDescription: 'Convert ICO to PNG online for free. Extract Windows icons to PNG format. Browser-based, no upload needed.',
       h1: 'Convert ICO to PNG - Extract Icons',
       features: [
@@ -1058,7 +1058,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico'],
     maxFileSize: 50,
     seo: {
-      title: 'Image Metadata Viewer - View Image Properties | Free Online',
+      title: 'Image Metadata Viewer - View Image Properties',
       metaDescription: 'View image metadata online for free. See dimensions, file size, color info, and more. private by design - no upload required.',
       h1: 'Image Metadata Viewer - Analyze Images',
       features: [
@@ -1110,7 +1110,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.jpg', '.jpeg', '.png', '.gif', '.webp', '.bmp', '.svg', '.ico'],
     maxFileSize: 10,
     seo: {
-      title: 'Image to Base64 Converter - Encode Images | Free Online',
+      title: 'Image to Base64 Converter - Encode Images',
       metaDescription: 'Convert images to Base64 online for free. Get Data URL, HTML img tag, or CSS code. Perfect for embedding images. private by design.',
       h1: 'Convert Image to Base64',
       features: [
@@ -1162,7 +1162,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 10,
     seo: {
-      title: 'Base64 to Image Converter - Decode Base64 | Free Online',
+      title: 'Base64 to Image Converter - Decode Base64',
       metaDescription: 'Convert Base64 to image online for free. Decode Base64 strings to PNG, JPEG, or WebP. Preview and download instantly. private by design.',
       h1: 'Convert Base64 to Image',
       features: [
@@ -1324,7 +1324,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'PDF Compressor - Reduce PDF Size Online | Free & Private',
+      title: 'PDF Compressor - Reduce PDF Size Online',
       metaDescription: 'Compress PDF files online for free. Choose from 4 quality presets to reduce file size. Browser-based, no upload needed. private by design and secure.',
       h1: 'Compress PDF - Reduce File Size Instantly',
       features: [
@@ -1380,7 +1380,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Split PDF - Extract Pages Online | Free & Private',
+      title: 'Split PDF - Extract Pages Online',
       metaDescription: 'Split PDF files online for free. Extract specific pages or ranges. Visual page selection. No quality loss. private by design and secure.',
       h1: 'Split PDF - Extract Pages Accurately',
       features: [
@@ -1426,7 +1426,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Merge PDF - Combine PDF Files Online | Free & Private',
+      title: 'Merge PDF - Combine PDF Files Online',
       metaDescription: 'Merge multiple PDF files into one online for free. Drag and drop to reorder. No upload needed. private by design and secure.',
       h1: 'Merge PDF Files - Combine Documents Instantly',
       features: [
@@ -1472,7 +1472,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Organize PDF Pages - Rearrange, Rotate & Delete | Free Online',
+      title: 'Organize PDF Pages - Rearrange, Rotate & Delete',
       metaDescription: 'Organize PDF pages online for free. Drag and drop to rearrange, rotate pages, delete unwanted pages. Visual editor with thumbnails. private by design.',
       h1: 'Organize PDF Pages - Visual Page Editor',
       features: [
@@ -1528,7 +1528,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Unlock PDF - Remove Password Protection | Free Online Tool',
+      title: 'Unlock PDF - Remove Password Protection',
       metaDescription: 'Remove password protection from PDF files online for free. Enter the password and get an unlocked copy. Browser-based, private by design.',
       h1: 'Unlock PDF - Remove Password Protection',
       features: [
@@ -1584,7 +1584,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Rotate PDF Pages - 90°, 180°, 270° | Free Online Tool',
+      title: 'Rotate PDF Pages - 90°, 180°, 270°',
       metaDescription: 'Rotate PDF pages online for free. Select pages or rotate all at once. Preview rotation before saving. private by design browser processing.',
       h1: 'Rotate PDF Pages - Visual Editor',
       features: [
@@ -1696,7 +1696,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Edit PDF Metadata - Title, Author, Keywords | Free Online Tool',
+      title: 'Edit PDF Metadata - Title, Author, Keywords',
       metaDescription: 'Edit PDF metadata online for free. Change title, author, subject, keywords and more. View document dates. private by design browser processing.',
       h1: 'Edit PDF Metadata & Properties',
       features: [
@@ -1753,7 +1753,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Add Watermark to PDF - Text & Image Watermarks | Free Online Tool',
+      title: 'Add Watermark to PDF - Text & Image Watermarks',
       metaDescription: 'Add watermarks to PDF files online for free. Insert text or image watermarks with custom positioning and opacity. private by design browser processing.',
       h1: 'Add Watermark to PDF Documents',
       features: [
@@ -1810,7 +1810,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Delete PDF Pages - Remove Pages from PDF | Free Online Tool',
+      title: 'Delete PDF Pages - Remove Pages from PDF',
       metaDescription: 'Delete pages from PDF files online for free. Visual page selection with thumbnails. Remove unwanted pages easily. private by design browser processing.',
       h1: 'Delete Pages from PDF Documents',
       features: [
@@ -1867,7 +1867,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'PDF to Text - Extract Text from PDF | Free Online Converter',
+      title: 'PDF to Text - Extract Text from PDF',
       metaDescription: 'Extract text from PDF files online for free. Convert PDF to plain text with word and character count. Download as TXT. private by design browser processing.',
       h1: 'Extract Text from PDF Documents',
       features: [
@@ -1923,7 +1923,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.jpg', '.jpeg', '.png', '.webp', '.gif', '.bmp'],
     maxFileSize: 50,
     seo: {
-      title: 'Images to PDF - Combine Photos into PDF | Free Online Converter',
+      title: 'Images to PDF - Combine Photos into PDF',
       metaDescription: 'Convert images to PDF online for free. Combine multiple JPG, PNG, WebP photos into a single PDF. Drag to reorder. private by design browser processing.',
       h1: 'Convert Images to PDF Document',
       features: [
@@ -2037,7 +2037,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Sign PDF - Add Signature to PDF | Free Online Tool',
+      title: 'Sign PDF - Add Signature to PDF',
       metaDescription: 'Add signature to PDF online for free. Upload your signature image and place it on documents. Adjust size and position. private by design browser processing.',
       h1: 'Add Signature to PDF Documents',
       features: [
@@ -2094,7 +2094,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Add Header & Footer to PDF - Page Numbers | Free Online Tool',
+      title: 'Add Header & Footer to PDF - Page Numbers',
       metaDescription: 'Add headers and footers to PDF online for free. Include page numbers, custom text, and positioning options. private by design browser processing.',
       h1: 'Add Header & Footer to PDF',
       features: [
@@ -2151,7 +2151,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Flatten PDF - Lock Form Fields | Free Online Tool',
+      title: 'Flatten PDF - Lock Form Fields',
       metaDescription: 'Flatten PDF forms online for free. Convert form fields to static content. Make PDFs uneditable and reduce file size. private by design browser processing.',
       h1: 'Flatten PDF Form Fields',
       features: [
@@ -2208,7 +2208,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.pdf'],
     maxFileSize: 100,
     seo: {
-      title: 'Crop PDF Pages - Trim Margins | Free Online Tool',
+      title: 'Crop PDF Pages - Trim Margins',
       metaDescription: 'Crop PDF pages online for free. Remove unwanted margins and borders. Uniform or custom cropping options. private by design browser processing.',
       h1: 'Crop PDF Page Margins',
       features: [
@@ -2314,7 +2314,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.txt'],
     maxFileSize: 10,
     seo: {
-      title: 'Case Converter - Convert Text Case Online | Free & Private',
+      title: 'Case Converter - Convert Text Case Online',
       metaDescription: 'Convert text case instantly online. Support for Uppercase, Lowercase, Title Case, camelCase, snake_case and more. free and private.',
       h1: 'Case Converter - Transform Text Case',
       features: [
@@ -2365,7 +2365,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 10,
     seo: {
-      title: 'Text Diff/Compare - Side-by-Side Comparison | Free Online Tool',
+      title: 'Text Diff/Compare - Side-by-Side Comparison',
       metaDescription: 'Compare two texts online for free. Line-by-line diff with highlighted changes. See additions, deletions, and modifications. private by design browser processing.',
       h1: 'Text Diff & Comparison Tool',
       features: [
@@ -2417,7 +2417,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 10,
     seo: {
-      title: 'Find & Replace Tool - Bulk Text Replacement | Fre Online',
+      title: 'Find & Replace Tool - Bulk Text Replacement',
       metaDescription: 'Bulk find and replace text online for free. Support for Regex, case sensitivity, and whole word matching. Instant results with match statistics. private by design.',
       h1: 'Bulk Find & Replace Tool with Regex',
       features: [
@@ -2529,7 +2529,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Text to Slug Converter - SEO URL Generator | Free Online',
+      title: 'Text to Slug Converter - SEO URL Generator',
       metaDescription: 'Convert text to URL slugs online for free. SEO-friendly formatting, custom separators, and stop word removal. Instant preview and copy.',
       h1: 'Text to URL Slug Converter',
       features: [
@@ -2634,7 +2634,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Unix Timestamp Converter - Epoch Time Tool | Free Online',
+      title: 'Unix Timestamp Converter - Epoch Time Tool',
       metaDescription: 'Convert Unix timestamps to human-readable dates and vice versa. Support for seconds and milliseconds. View current epoch time live.',
       h1: 'Unix Timestamp Converter & Epoch Time',
       features: [
@@ -2686,7 +2686,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Time Difference Calculator - Calculate Duration | Free Tool',
+      title: 'Time Difference Calculator - Calculate Duration',
       metaDescription: 'Calculate the difference between two dates and times online. Get exact duration in years, months, days, hours, and minutes. free and accurate.',
       h1: 'Time Difference & Duration Calculator',
       features: [
@@ -2737,7 +2737,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Time Zone Converter - Global Meeting Planner | Free Tool',
+      title: 'Time Zone Converter - Global Meeting Planner',
       metaDescription: 'Convert time across multiple international time zones instantly. Interactive slider for meeting planning. Compare local times for unlimited cities.',
       h1: 'Time Zone Converter & World Clock',
       features: [
@@ -2789,7 +2789,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Date Format Converter - ISO, UTC, Local | Free Tool',
+      title: 'Date Format Converter - ISO, UTC, Local',
       metaDescription: 'Convert any date to standard formats like ISO 8601, UTC, and locale strings. Parse natural language dates instantly. Developer friendly.',
       h1: 'Date Format Converter & Parser',
       features: [
@@ -2841,7 +2841,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Week Number Calculator - Current ISO Level | Free Tool',
+      title: 'Week Number Calculator - Current ISO Level',
       metaDescription: 'Find the current week number or calculate the ISO week number for any date. Useful for planning and business schedules.',
       h1: 'ISO Week Number Calculator',
       features: [
@@ -2881,7 +2881,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Age Calculator - Exact Age & Birthday | Free Tool',
+      title: 'Age Calculator - Exact Age & Birthday',
       metaDescription: 'Calculate your exact age in years, months, and days. See how long until your next birthday and total days lived.',
       h1: 'Age Calculator & Birthday Countdown',
       features: [
@@ -2921,7 +2921,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'Business Days Calculator - Working Days | Free Tool',
+      title: 'Business Days Calculator - Working Days',
       metaDescription: 'Calculate the number of working days between two dates. Option to exclude weekends and add custom holidays.',
       h1: 'Business Days Calculator',
       features: [
@@ -2961,7 +2961,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.json', '.txt'],
     maxFileSize: 5,
     seo: {
-      title: 'JSON Formatter & Validator - Beautify & Minify | Free Tool',
+      title: 'JSON Formatter & Validator - Beautify & Minify',
       h1: 'Online JSON Formatter & Validator',
       metaDescription: "Paste text into the editor or pull a .json / .txt file from disk with Load File. The editing surface is Monaco running in JSON mode, with line numbers...",
       features: [
@@ -3674,7 +3674,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: ['.json', '.txt'],
     maxFileSize: 5,
     seo: {
-      title: 'JSON Sorter - Alphabetize JSON Keys Online | Free Tool',
+      title: 'JSON Sorter - Alphabetize JSON Keys Online',
       metaDescription: 'Sort and alphabetize JSON keys online recursively. Ascending (A-Z) or descending (Z-A) sorting, pin primary keys, and sort arrays for clean Git diffs.',
       h1: 'Online JSON Sorter & Key Alphabetizer',
       features: [
@@ -4079,7 +4079,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'URL Encoder & Decoder - Online Tool | Free & Private',
+      title: 'URL Encoder & Decoder - Online Tool',
       metaDescription: 'Encode and decode URLs and URI components online for free. Percent-encoding for safe transmission. private by design and secure.',
       h1: 'Online URL Encoder & Decoder',
       features: [
@@ -4119,7 +4119,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'URL Parser - Break Down URLs Online | Free & Private',
+      title: 'URL Parser - Break Down URLs Online',
       metaDescription: 'Break down any URL into its component parts online for free. Inspect protocols, hostnames, paths, and query parameters. private by design.',
       h1: 'Online URL Parser & Structure Viewer',
       features: [
@@ -4159,7 +4159,7 @@ export const toolsConfig: Tool[] = [
     acceptedFormats: [],
     maxFileSize: 0,
     seo: {
-      title: 'User Agent Parser - Browser & Device Detection | Free Online',
+      title: 'User Agent Parser - Browser & Device Detection',
       metaDescription: 'Analyze User Agent strings online for free. Identify browsers, OS, and devices instantly. private by design and secure.',
       h1: 'Online User Agent Parser',
       features: [
