@@ -55,7 +55,10 @@ function generateStructuredData() {
   return {
     '@context': 'https://schema.org',
     '@type': 'WebSite',
-    name: TITLE,
+    // Google uses WebSite.name for the site name shown above a result, so it
+    // must be the brand alone; the page title carries the marketing tail.
+    name: SITE_NAME,
+    alternateName: ['Leyunke', 'leyunke'],
     description: DESCRIPTION,
     url: SITE_URL,
     potentialAction: {

@@ -54,7 +54,7 @@ function generateItemListSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Free Leyunke Tools Online Tools Collection',
+    name: 'Free Online Tools Collection | Leyunke Tools',
     description: 'A comprehensive collection of free browser-based tools for image, PDF, text, and data manipulation',
     numberOfItems: toolsConfig.length,
     itemListElement: toolsConfig.map((tool, index) => ({
