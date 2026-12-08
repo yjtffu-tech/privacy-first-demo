@@ -129,7 +129,7 @@ export async function GET(req: NextRequest) {
                             </svg>
                         </div>
                         <div style={{ display: 'flex', flexDirection: 'column' }}>
-                            <span style={{ fontSize: '32px', fontWeight: 'bold', letterSpacing: '-0.025em' }}>leyunke Tools</span>
+                            <span style={{ fontSize: '32px', fontWeight: 'bold', letterSpacing: '-0.025em' }}>Leyunke Tools</span>
                             <div style={{ display: 'flex', alignItems: 'center', marginTop: '2px' }}>
                                 <div style={{ width: '8px', height: '8px', borderRadius: '50%', backgroundColor: '#22c55e', marginRight: '8px' }} />
                                 <span style={{ fontSize: '18px', color: '#94a3b8', fontWeight: '500' }}>Browser-Based • Secure</span>

@@ -18,16 +18,16 @@ import { toolsConfig } from '@/lib/tools-config';
 
 export const metadata: Metadata = {
     title: 'About Us',
-    description: 'Learn about leyunke Tools - our mission to provide free, privacy-respecting online tools that process your files entirely in your browser.',
+    description: 'Learn about Leyunke Tools - our mission to provide free, privacy-respecting online tools that process your files entirely in your browser.',
     alternates: { canonical: '/about' },
     openGraph: {
-        title: 'About Us | leyunke Tools',
-        description: 'Learn about leyunke Tools - our mission to provide free, privacy-respecting online tools.',
+        title: 'About Us | Leyunke Tools',
+        description: 'Learn about Leyunke Tools - our mission to provide free, privacy-respecting online tools.',
         images: [{
             url: `/api/og?title=${encodeURIComponent('About Us')}&description=${encodeURIComponent('Free, privacy-respecting online tools that process files in your browser.')}&category=web`,
             width: 1200,
             height: 630,
-            alt: 'About Us | leyunke Tools',
+            alt: 'About Us | Leyunke Tools',
         }],
     },
 };
@@ -80,7 +80,7 @@ export default function AboutPage() {
                     </div>
 
                     <h1 className="text-4xl font-bold tracking-tight sm:text-6xl bg-gradient-to-r from-foreground to-foreground/70 bg-clip-text">
-                        About leyunke Tools
+                        About Leyunke Tools
                     </h1>
 
                     <p className="mt-6 text-xl text-muted-foreground max-w-2xl mx-auto leading-relaxed">

@@ -18,16 +18,16 @@ import {
 
 export const metadata: Metadata = {
     title: 'Credits & Attributions',
-    description: 'Open source libraries, packages, and technologies that power leyunke Tools. We are grateful to the amazing open source community.',
+    description: 'Open source libraries, packages, and technologies that power Leyunke Tools. We are grateful to the amazing open source community.',
     alternates: { canonical: '/credits' },
     openGraph: {
-        title: 'Credits & Attributions | leyunke Tools',
-        description: 'Open source libraries, packages, and technologies that power leyunke Tools.',
+        title: 'Credits & Attributions | Leyunke Tools',
+        description: 'Open source libraries, packages, and technologies that power Leyunke Tools.',
         images: [{
-            url: `/api/og?title=${encodeURIComponent('Credits & Attributions')}&description=${encodeURIComponent('Open source libraries, packages, and technologies that power leyunke Tools.')}&category=web`,
+            url: `/api/og?title=${encodeURIComponent('Credits & Attributions')}&description=${encodeURIComponent('Open source libraries, packages, and technologies that power Leyunke Tools.')}&category=web`,
             width: 1200,
             height: 630,
-            alt: 'Credits & Attributions | leyunke Tools',
+            alt: 'Credits & Attributions | Leyunke Tools',
         }],
     },
 };
@@ -333,7 +333,7 @@ export default function CreditsPage() {
                             Credits & Attributions
                         </h1>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            leyunke Tools is built on the shoulders of giants. We are deeply grateful
+                            Leyunke Tools is built on the shoulders of giants. We are deeply grateful
                             to the amazing open source community for creating these incredible tools.
                         </p>
                     </div>
@@ -347,7 +347,7 @@ export default function CreditsPage() {
                     <div className="mb-12 p-6 rounded-2xl bg-gradient-to-r from-brand-500/10 to-blue-500/10 border">
                         <h2 className="text-xl font-semibold mb-3">Open Source Philosophy</h2>
                         <p className="text-muted-foreground">
-                            Most tools on leyunke Tools run in the browser after the page loads thanks to these open source libraries. File processing does not upload your files to our servers.
+                            Most tools on Leyunke Tools run in the browser after the page loads thanks to these open source libraries. File processing does not upload your files to our servers.
                             We believe in giving back to the community that makes this possible.
                         </p>
                     </div>
@@ -402,7 +402,7 @@ export default function CreditsPage() {
                         <h2 className="text-2xl font-bold mb-3">Thank You</h2>
                         <p className="text-muted-foreground max-w-2xl mx-auto">
                             A heartfelt thank you to all the maintainers, contributors, and sponsors of these
-                            projects. Your dedication to open source makes tools like leyunke Tools possible.
+                            projects. Your dedication to open source makes tools like Leyunke Tools possible.
                         </p>
                         <div className="mt-6 flex flex-wrap justify-center gap-4">
                             <Link

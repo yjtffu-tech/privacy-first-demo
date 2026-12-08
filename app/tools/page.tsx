@@ -23,10 +23,10 @@ export const metadata: Metadata = {
   ].join(', '),
 
   openGraph: {
-    title: `All Free Online Tools (${toolsConfig.length}+) | leyunke Tools`,
+    title: `All Free Online Tools (${toolsConfig.length}+) | Leyunke Tools`,
     description: `Browse our complete catalog of ${toolsConfig.length}+ free browser-based tools that process files entirely in your browser.`,
     type: 'website',
-    siteName: 'leyunke Tools',
+    siteName: 'Leyunke Tools',
     images: [
       {
         url: `${BASE_URL}/api/og?title=${encodeURIComponent(`All ${toolsConfig.length}+ Free Online Tools`)}&description=${encodeURIComponent('Browse our complete collection of free browser-based tools with files not uploaded to our servers.')}&category=web`,
@@ -39,7 +39,7 @@ export const metadata: Metadata = {
 
   twitter: {
     card: 'summary_large_image',
-    title: `All Free Online Tools (${toolsConfig.length}+) | leyunke Tools`,
+    title: `All Free Online Tools (${toolsConfig.length}+) | Leyunke Tools`,
     description: `Browse our complete catalog of ${toolsConfig.length}+ free browser-based tools.`,
     images: [`${BASE_URL}/api/og?title=${encodeURIComponent(`All ${toolsConfig.length}+ Free Online Tools`)}&description=${encodeURIComponent('Browse our complete collection of free browser-based tools with files not uploaded to our servers.')}&category=web`],
   },
@@ -54,7 +54,7 @@ function generateItemListSchema() {
   return {
     '@context': 'https://schema.org',
     '@type': 'ItemList',
-    name: 'Free leyunke Tools Online Tools Collection',
+    name: 'Free Leyunke Tools Online Tools Collection',
     description: 'A comprehensive collection of free browser-based tools for image, PDF, text, and data manipulation',
     numberOfItems: toolsConfig.length,
     itemListElement: toolsConfig.map((tool, index) => ({

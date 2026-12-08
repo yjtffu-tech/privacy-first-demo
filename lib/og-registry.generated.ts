@@ -37,8 +37,8 @@ export const OG_ENTRIES: Record<string, OgEntry> = {
   "Color Converter": {"description":"Convert between HEX, RGB, HSL, and CMYK formats","category":"web","label":"Web Tools"},
   "Compress Image Size": {"description":"Drop a PNG, JPEG, or WebP onto the page and the file is decoded into an offscreen canvas inside the tab.","category":"image","label":"Image Tools"},
   "Contact Us": {"description":"Report issues, request features, or send us your feedback.","category":"web","label":""},
-  "Cookie Policy": {"description":"Cookies and local storage used by leyunke Tools.","category":"web","label":""},
-  "Credits & Attributions": {"description":"Open source libraries, packages, and technologies that power leyunke Tools.","category":"web","label":""},
+  "Cookie Policy": {"description":"Cookies and local storage used by Leyunke Tools.","category":"web","label":""},
+  "Credits & Attributions": {"description":"Open source libraries, packages, and technologies that power Leyunke Tools.","category":"web","label":""},
   "Crop PDF": {"description":"Trim margins and borders from PDF pages","category":"pdf","label":"PDF Tools"},
   "Crop Video": {"description":"Crop a video to a pixel region and export MP4.","category":"video","label":"Video Tools"},
   "Crypto & Security": {"description":"Hash generators, encryption, and encoding","category":"crypto","label":"Crypto & Security"},
@@ -88,7 +88,7 @@ export const OG_ENTRIES: Record<string, OgEntry> = {
   "JSON Viewer": {"description":"Interactive JSON Tree Visualizer & Explorer","category":"json","label":"JSON Tools"},
   "JSONPath Tester": {"description":"Test and evaluate JSONPath expressions online","category":"json","label":"JSON Tools"},
   "JWT Debugger": {"description":"Decode, Verify and Debug JWTs","category":"crypto","label":"Crypto & Security"},
-  "Licenses & Third-Party Notices": {"description":"Open source notices and dependency licenses for leyunke Tools.","category":"web","label":""},
+  "Licenses & Third-Party Notices": {"description":"Open source notices and dependency licenses for Leyunke Tools.","category":"web","label":""},
   "Loop Video": {"description":"Repeat a video a set number of times and export it.","category":"video","label":"Video Tools"},
   "Lorem Ipsum Generator": {"description":"Generate placeholder text for designs and mockups","category":"text","label":"Text Tools"},
   "Markdown to HTML": {"description":"Render Markdown as clean HTML you can preview, copy or download","category":"pdf","label":"Document Tools"},
@@ -106,7 +106,7 @@ export const OG_ENTRIES: Record<string, OgEntry> = {
   "PDF to Text": {"description":"Extract text content from PDF files","category":"pdf","label":"PDF Tools"},
   "PNG to JPG": {"description":"Convert PNG images to JPG format for smaller file sizes","category":"image","label":"Image Tools"},
   "PNG to WebP": {"description":"Convert PNG to WebP for optimized web images with transparency","category":"image","label":"Image Tools"},
-  "Privacy Policy": {"description":"How leyunke Tools handles data.","category":"web","label":""},
+  "Privacy Policy": {"description":"How Leyunke Tools handles data.","category":"web","label":""},
   "Protect PDF": {"description":"A PDF can be locked so that a reader asks for a password before showing any page.","category":"pdf","label":"PDF Tools"},
   "QR Code Generator": {"description":"Type a link, a short note, or any string of characters and a QR code appears beside the controls, redrawn on every keystroke.","category":"web","label":"Web Tools"},
   "Remove Duplicate Lines": {"description":"Remove duplicate lines from text lists","category":"text","label":"Text Tools"},
@@ -122,7 +122,7 @@ export const OG_ENTRIES: Record<string, OgEntry> = {
   "SVG to JPG": {"description":"Convert SVG vector graphics to JPG for universal sharing","category":"image","label":"Image Tools"},
   "SVG to PNG": {"description":"Convert SVG vector graphics to PNG bitmap images","category":"image","label":"Image Tools"},
   "SVG to WebP": {"description":"Convert SVG vector graphics to modern WebP format","category":"image","label":"Image Tools"},
-  "Terms of Service": {"description":"Read the Terms of Service for leyunke Tools.","category":"web","label":""},
+  "Terms of Service": {"description":"Read the Terms of Service for Leyunke Tools.","category":"web","label":""},
   "Text Diff/Compare": {"description":"Compare two texts side-by-side and highlight differences","category":"text","label":"Text Tools"},
   "Text to Slug": {"description":"Convert text to SEO-friendly URL slugs","category":"text","label":"Text Tools"},
   "Text Tools": {"description":"Text formatting, conversion, and analysis","category":"text","label":"Text Tools"},
@@ -152,6 +152,6 @@ export const OG_ENTRIES: Record<string, OgEntry> = {
 
 // Headings with a live tool count cannot be a fixed key.
 export const OG_DYNAMIC: { pattern: string; description: string; category: string; label: string; home: boolean }[] = [
-  { pattern: "^leyunke Tools \\(\\d+\\+ Tools\\)$", description: "Free browser-based tools for images, PDFs, text and more. Your files are processed in your browser and are not uploaded to our servers.", category: 'web', label: '', home: true },
+  { pattern: "^Leyunke Tools \\(\\d+\\+ Tools\\)$", description: "Free browser-based tools for images, PDFs, text and more. Your files are processed in your browser and are not uploaded to our servers.", category: 'web', label: '', home: true },
   { pattern: "^All \\d+\\+ Free Online Tools$", description: "Browse our complete collection of free browser-based tools with files not uploaded to our servers.", category: 'web', label: '', home: false },
 ]

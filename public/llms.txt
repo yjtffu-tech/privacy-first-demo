@@ -1,8 +1,8 @@
-# leyunke Tools
+# Leyunke Tools
 > Canonical URL: https://leyunke.com
 > Your files are processed in your browser and are not uploaded to our servers.
 
-leyunke Tools is a collection of browser-based file, text and developer tools. Your files are processed in your browser and are not uploaded to our servers.
+Leyunke Tools is a collection of browser-based file, text and developer tools. Your files are processed in your browser and are not uploaded to our servers.
 The page needs an internet connection to load. File processing itself runs locally in the browser.
 
 ## Tool Categories

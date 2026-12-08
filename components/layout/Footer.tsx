@@ -193,7 +193,7 @@ export function Footer() {
         <div className="mx-auto max-w-7xl px-4 py-6 sm:px-6">
           <div className="flex flex-col items-center justify-between gap-4 md:flex-row">
             <p className="text-sm text-muted-foreground">
-              © {new Date().getFullYear()} leyunke Tools. All rights reserved.
+              © {new Date().getFullYear()} Leyunke Tools. All rights reserved.
             </p>
 
             {/* Legal Links */}

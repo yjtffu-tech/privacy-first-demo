@@ -102,9 +102,9 @@ function clean(text) {
     .replace(/100% client-side/gi, 'browser-based')
     .replace(/completely free\b/gi, 'free')
     .replace(/FreeTools tool/gi, 'tool')
-    .replace(/\bFreeTools\b/gi, 'leyunke Tools')
-    .replace(/\bPrivacy-First Toolbox\b/gi, 'leyunke Tools')
-    .replace(/\bPrivacy-First\b/gi, 'leyunke Tools')
+    .replace(/\bFreeTools\b/gi, 'Leyunke Tools')
+    .replace(/\bPrivacy-First Toolbox\b/gi, 'Leyunke Tools')
+    .replace(/\bPrivacy-First\b/gi, 'Leyunke Tools')
     .replace(/\bprivacy-first\b/gi, 'browser-based')
     .replace(/no account(?:,)? no watermark,? and no sign-up required/gi, 'no account or sign-up required')
     .replace(/\s{2,}/g, ' ')
@@ -140,7 +140,7 @@ for (const slug of SLUGS) {
   const useCases = (c.useCases || []).map(clean)
   const faq = (c.faqs || []).map((f) => ({ question: clean(f.q), answer: clean(f.a) }))
   const kws = info.keywords.map(clean)
-  // layout.tsx applies a `%s | leyunke Tools` title template; do not repeat the suffix.
+  // layout.tsx applies a `%s | Leyunke Tools` title template; do not repeat the suffix.
   const seoTitle = `${info.name} - ${shortDesc.replace(/\.$/, '')}`
   entries.push(`  {
     id: '${slug}',

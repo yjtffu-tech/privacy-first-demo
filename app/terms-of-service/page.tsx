@@ -3,16 +3,16 @@ import { FileText, AlertCircle, CheckCircle, Scale } from 'lucide-react';
 
 export const metadata: Metadata = {
     title: 'Terms of Service',
-    description: 'Read the Terms of Service for leyunke Tools. Understand your rights and responsibilities when using our free online tools.',
+    description: 'Read the Terms of Service for Leyunke Tools. Understand your rights and responsibilities when using our free online tools.',
     alternates: { canonical: '/terms-of-service' },
     openGraph: {
-        title: 'Terms of Service | leyunke Tools',
-        description: 'Read the Terms of Service for leyunke Tools.',
+        title: 'Terms of Service | Leyunke Tools',
+        description: 'Read the Terms of Service for Leyunke Tools.',
         images: [{
-            url: `/api/og?title=${encodeURIComponent('Terms of Service')}&description=${encodeURIComponent('Read the Terms of Service for leyunke Tools.')}&category=web`,
+            url: `/api/og?title=${encodeURIComponent('Terms of Service')}&description=${encodeURIComponent('Read the Terms of Service for Leyunke Tools.')}&category=web`,
             width: 1200,
             height: 630,
-            alt: 'Terms of Service | leyunke Tools',
+            alt: 'Terms of Service | Leyunke Tools',
         }],
     },
 };
@@ -31,7 +31,7 @@ export default function TermsOfServicePage() {
                             Terms of Service
                         </h1>
                         <p className="mt-4 text-lg text-muted-foreground max-w-2xl mx-auto">
-                            Please read these terms carefully before using leyunke Tools.
+                            Please read these terms carefully before using Leyunke Tools.
                         </p>
                         <p className="mt-4 text-sm text-muted-foreground">
                             Last updated: November 28, 2026
@@ -75,7 +75,7 @@ export default function TermsOfServicePage() {
 
                         <h2>1. Acceptance of Terms</h2>
                         <p>
-                            By accessing or using leyunke Tools (the &quot;Service&quot;), you agree to be bound by
+                            By accessing or using Leyunke Tools (the &quot;Service&quot;), you agree to be bound by
                             these Terms of Service (&quot;Terms&quot;). If you do not agree to these Terms, please do not
                             use our Service.
                         </p>
@@ -86,7 +86,7 @@ export default function TermsOfServicePage() {
 
                         <h2>2. Description of Service</h2>
                         <p>
-                            leyunke Tools provides free online tools for file conversion and manipulation,
+                            Leyunke Tools provides free online tools for file conversion and manipulation,
                             including but not limited to:
                         </p>
                         <ul>
@@ -127,7 +127,7 @@ export default function TermsOfServicePage() {
 
                         <h3>Our Content</h3>
                         <p>
-                            The Service, including its design, code, and branding, is owned by leyunke Tools
+                            The Service, including its design, code, and branding, is owned by Leyunke Tools
                             and protected by intellectual property laws. You may not copy, modify, or distribute
                             our Service without permission.
                         </p>
@@ -163,7 +163,7 @@ export default function TermsOfServicePage() {
 
                         <h2>7. Indemnification</h2>
                         <p>
-                            You agree to indemnify and hold harmless leyunke Tools, its operators, and
+                            You agree to indemnify and hold harmless Leyunke Tools, its operators, and
                             affiliates from any claims, damages, or expenses arising from:
                         </p>
                         <ul>

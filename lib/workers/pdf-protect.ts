@@ -85,7 +85,7 @@ export async function protectPdf(
 
         // Add metadata to indicate protection intent
         // Note: This doesn't actually encrypt the PDF
-        pdfDoc.setCreator('leyunke Tools PDF Tools');
+        pdfDoc.setCreator('Leyunke Tools PDF Tools');
         pdfDoc.setProducer('Multi-Tool Platform');
 
         onProgress?.({

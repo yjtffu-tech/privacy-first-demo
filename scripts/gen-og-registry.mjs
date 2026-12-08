@@ -86,7 +86,7 @@ for (const chunk of blocks(alternativesSource, 'slug')) {
 }
 
 // Static pages pass a literal title through their own metadata.
-const siteName = (read('lib/site-config.ts').match(/export const SITE_NAME = '([^']*)'/) || [])[1] || 'leyunke Tools'
+const siteName = (read('lib/site-config.ts').match(/export const SITE_NAME = '([^']*)'/) || [])[1] || 'Leyunke Tools'
 const homeDescription = (read('app/page.tsx').match(/const DESCRIPTION = `([^`]*)`/) || [])[1] || ''
 
 const staticPages = {

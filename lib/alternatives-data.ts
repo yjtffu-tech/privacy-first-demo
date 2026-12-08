@@ -108,12 +108,12 @@ export const competitorsData: Record<string, CompetitorData> = {
     ],
     faqs: [
       {
-        question: 'Why choose leyunke Tools over iLovePDF?',
+        question: 'Why choose Leyunke Tools over iLovePDF?',
         answer:
-          'iLovePDF processes files on its cloud servers and limits free-tier tools and batch sizes. leyunke Tools runs PDF operations in your browser, so the document is not uploaded and there is no daily task counter.',
+          'iLovePDF processes files on its cloud servers and limits free-tier tools and batch sizes. Leyunke Tools runs PDF operations in your browser, so the document is not uploaded and there is no daily task counter.',
       },
       {
-        question: 'Is leyunke Tools free without daily limits?',
+        question: 'Is Leyunke Tools free without daily limits?',
         answer:
           'Yes. Every tool is available without a subscription, and we do not apply a per-day counter to merges, splits or compressions.',
       },
@@ -190,9 +190,9 @@ export const competitorsData: Record<string, CompetitorData> = {
     ],
     faqs: [
       {
-        question: 'How does leyunke Tools compare to the Smallpdf free tier?',
+        question: 'How does Leyunke Tools compare to the Smallpdf free tier?',
         answer:
-          'Smallpdf limits how many documents free users can download each day. leyunke Tools applies no daily download counter and does not require a subscription.',
+          'Smallpdf limits how many documents free users can download each day. Leyunke Tools applies no daily download counter and does not require a subscription.',
       },
       {
         question: 'Why are these tools free when Smallpdf has a paid plan?',
@@ -266,9 +266,9 @@ export const competitorsData: Record<string, CompetitorData> = {
     ],
     faqs: [
       {
-        question: 'Why switch from CloudConvert to leyunke Tools?',
+        question: 'Why switch from CloudConvert to Leyunke Tools?',
         answer:
-          'CloudConvert gives free users 10 conversion credits per day. leyunke Tools has no credit system, and conversions run in your browser rather than in a server queue.',
+          'CloudConvert gives free users 10 conversion credits per day. Leyunke Tools has no credit system, and conversions run in your browser rather than in a server queue.',
       },
       {
         question: 'Does in-browser conversion change the output quality?',
@@ -338,7 +338,7 @@ export const competitorsData: Record<string, CompetitorData> = {
       {
         question: 'How is this different from TinyPNG?',
         answer:
-          'TinyPNG uploads images to Tinify servers and limits the free web tier to 20 images per session at 5 MB each. leyunke Tools processes images in your browser, with a 50 MB cap on common image formats.',
+          'TinyPNG uploads images to Tinify servers and limits the free web tier to 20 images per session at 5 MB each. Leyunke Tools processes images in your browser, with a 50 MB cap on common image formats.',
       },
       {
         question: 'Can I compress files larger than 5 MB?',
