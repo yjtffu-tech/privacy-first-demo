@@ -157,7 +157,7 @@ export async function generateMetadata(props: CategoryPageProps): Promise<Metada
       description,
       type: 'website',
       url: `${BASE_URL}/tools/${category.id}`,
-      siteName: 'Leyun Tools',
+      siteName: 'leyunke Tools',
       images: [
         {
           url: `${BASE_URL}/api/og?title=${encodeURIComponent(category.label)}&description=${encodeURIComponent(category.description)}&category=${category.id}`,

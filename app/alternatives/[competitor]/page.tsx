@@ -63,7 +63,7 @@ export async function generateMetadata(props: PageProps): Promise<Metadata> {
       description: data.metaDescription,
       type: 'article',
       url: `${BASE_URL}/alternatives/${data.slug}`,
-      siteName: 'Leyun Tools',
+      siteName: 'leyunke Tools',
       images: [
         {
           url: `${BASE_URL}/api/og?title=${encodeURIComponent(`${data.name} Alternative`)}&description=${encodeURIComponent(data.tagline)}&category=web`,
@@ -203,7 +203,7 @@ export default async function AlternativePage(props: PageProps) {
           <section className="space-y-6">
             <div className="space-y-2">
               <h2 className="text-2xl font-bold tracking-tight">
-                Leyun Tools vs {data.name} At-A-Glance
+                leyunke Tools vs {data.name} At-A-Glance
               </h2>
               <p className="text-muted-foreground">
                 Compare file processing location, quotas, and plan requirements.
@@ -217,7 +217,7 @@ export default async function AlternativePage(props: PageProps) {
                     <tr>
                       <th className="py-4 px-6">Capability / Feature</th>
                       <th className="py-4 px-6 text-primary bg-primary/5 font-bold">
-                        Leyun Tools
+                        leyunke Tools
                       </th>
                       <th className="py-4 px-6">{data.name}</th>
                     </tr>
@@ -271,7 +271,7 @@ export default async function AlternativePage(props: PageProps) {
             <Card className="p-6 space-y-4 border-primary/30 bg-primary/5">
               <div className="flex items-center gap-2 text-primary font-bold text-lg">
                 <Check className="h-5 w-5" />
-                <h3>Why Switch to Leyun Tools?</h3>
+                <h3>Why Switch to leyunke Tools?</h3>
               </div>
               <ul className="space-y-3 text-sm">
                 {data.ourAdvantages.map((adv, i) => (

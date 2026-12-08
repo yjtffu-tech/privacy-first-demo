@@ -42,7 +42,7 @@ export const viewport: Viewport = {
 
 export const metadata: Metadata = {
   title: {
-    default: `${SITE_NAME} | Free Online Tools`,
+    default: `${SITE_NAME}: Free Online Tools`,
     template: `%s | ${SITE_NAME}`,
   },
   description: 'Free browser-based tools. Your files are processed in your browser and are not uploaded to our servers.',
@@ -83,7 +83,7 @@ export const metadata: Metadata = {
       : {}),
   },
   openGraph: {
-    title: `${SITE_NAME} | Free Online Tools`,
+    title: `${SITE_NAME}: Free Online Tools`,
     description: 'Free browser-based tools. Your files are processed in your browser and are not uploaded to our servers.',
     type: 'website',
     siteName: SITE_NAME,

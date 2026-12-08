@@ -10,7 +10,7 @@ import { competitorsData } from '@/lib/alternatives-data';
 const BASE_URL = SITE_URL
 
 export const metadata: Metadata = {
-  // The root layout template appends "| Leyun Tools"; repeating the brand here
+  // The root layout template appends "| leyunke Tools"; repeating the brand here
   // produced a double suffix in the SERP title.
   title: 'Free Alternatives to iLovePDF, Smallpdf & More',
   description:
@@ -26,7 +26,7 @@ export const metadata: Metadata = {
       'Compare browser-based alternatives to iLovePDF, Smallpdf, CloudConvert, and TinyPNG.',
     type: 'website',
     url: `${BASE_URL}/alternatives`,
-    siteName: 'Leyun Tools',
+    siteName: 'leyunke Tools',
   },
 };
 
@@ -62,7 +62,7 @@ export default function AlternativesIndexPage() {
             </h1>
 
             <p className="text-lg text-muted-foreground leading-relaxed text-balance">
-              Many online conversion tools process files on remote servers. Leyun Tools offers browser-based alternatives that keep file processing on your device, with no daily usage cap.
+              Many online conversion tools process files on remote servers. leyunke Tools offers browser-based alternatives that keep file processing on your device, with no daily usage cap.
             </p>
           </div>
         </div>

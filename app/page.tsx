@@ -5,7 +5,7 @@ import { SITE_NAME, SITE_URL, SHOULD_NOINDEX } from '@/lib/site-config';
 import { HomeClient } from './home-client';
 import { HeroSection } from './hero-section';
 
-const TITLE = `Free Online Tools — Files Not Uploaded | ${SITE_NAME}`
+const TITLE = `${SITE_NAME}: Free Online Tools — Files Not Uploaded`
 const DESCRIPTION = `Free browser-based tools for images, PDFs, text and more. Your files are processed in your browser and are not uploaded to our servers.`
 
 function Loading() {

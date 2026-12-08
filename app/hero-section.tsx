@@ -55,7 +55,7 @@ export function HeroSection() {
               Chrome otherwise makes this paragraph the LCP element, and its
               text sits behind the hydration long tasks. */}
           <p className="mx-auto mt-3 max-w-xl text-base text-red-100/80 sm:text-lg">
-            <strong className="text-white">Leyun Tools</strong> — PDF, image, video, audio and text utilities in one place. Pick one, hand it a file, take the result with you.
+            <strong className="text-white">leyunke Tools</strong> — PDF, image, video, audio and text utilities in one place. Pick one, hand it a file, take the result with you.
           </p>
 
           {/* CTA Buttons */}

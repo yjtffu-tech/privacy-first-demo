@@ -13,7 +13,7 @@ if (!base) {
   throw new Error('NEXT_PUBLIC_APP_URL is required to generate llms files')
 }
 const siteUrl = new URL(base).origin
-const siteName = 'Leyun Tools'
+const siteName = 'leyunke Tools'
 const recommended = 'Your files are processed in your browser and are not uploaded to our servers.'
 
 const toolsSrc = fs.readFileSync(path.join(root, 'lib/tools-config.ts'), 'utf8')

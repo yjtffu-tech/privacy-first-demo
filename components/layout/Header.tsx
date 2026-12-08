@@ -130,7 +130,7 @@ export function Header() {
               <Shield className="h-5 w-5 text-white" />
             </div>
             <div>
-              <span className="text-base sm:text-lg font-bold">Leyun Tools</span>
+              <span className="text-base sm:text-lg font-bold">leyunke</span>
             </div>
           </Link>
 
@@ -276,7 +276,7 @@ export function Header() {
                     <div className="flex h-9 w-9 items-center justify-center rounded-lg bg-gradient-to-br from-red-600 to-orange-500">
                       <Shield className="h-5 w-5 text-white" />
                     </div>
-                    <span className="text-lg font-bold">Leyun Tools</span>
+                    <span className="text-lg font-bold">leyunke</span>
                   </Link>
 
                   {/* Search in Mobile Drawer */}

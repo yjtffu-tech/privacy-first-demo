@@ -143,7 +143,7 @@ export function ToolHeader({
 
           {/* AI SEO Extractable Definition Block */}
           <div className="rounded-lg border bg-muted/40 p-4 text-xs sm:text-sm text-muted-foreground leading-relaxed">
-            <span className="font-semibold text-foreground">{title}</span> by Leyun Tools is a free, client-side browser utility. It processes your files locally on your computer or smartphone using HTML5 and Web Workers—zero bytes of your files or data are ever uploaded to any external server.
+            <span className="font-semibold text-foreground">{title}</span> by leyunke Tools is a free, client-side browser utility. It processes your files locally on your computer or smartphone using HTML5 and Web Workers—zero bytes of your files or data are ever uploaded to any external server.
           </div>
         </div>
       </div>

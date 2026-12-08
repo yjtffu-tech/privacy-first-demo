@@ -22,7 +22,7 @@ if (appUrl.protocol !== 'https:' && appUrl.hostname !== 'localhost') {
 }
 
 export const SITE_URL = appUrl.origin
-export const SITE_NAME = 'Leyun Tools'
+export const SITE_NAME = 'leyunke Tools'
 export const CONTACT_EMAIL = 'tool@leyunke.com'
 
 /**
