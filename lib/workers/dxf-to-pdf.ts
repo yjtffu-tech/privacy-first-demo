@@ -9,9 +9,10 @@
  * byte-sniffing parser and is offered as experimental, with tighter size and
  * entity limits to keep the browser responsive.
  *
- * Known limitation: text is drawn with a standard PDF font (Helvetica), so
- * non-Latin glyphs such as Chinese characters are not embedded and may not
- * render. Latin text is preserved.
+ * Text is drawn with Helvetica by default. When the drawing contains non-Latin
+ * characters (e.g. Chinese), a bundled OFL subset font is loaded on demand and
+ * embedded as a true subset, so those labels render. Latin-only drawings never
+ * download the font.
  */
 
 import type { ProgressUpdate } from './types';
@@ -109,6 +110,36 @@ function quantile(sorted: number[], p: number): number {
   return sorted[idx];
 }
 
+/**
+ * The standard PDF font (Helvetica) uses WinAnsi encoding. Feeding it a
+ * character it cannot encode (e.g. Chinese) makes pdf-lib throw and aborts the
+ * entire conversion. Keep only characters WinAnsi can represent: printable
+ * ASCII plus the Latin-1 supplement. Non-Latin glyphs are dropped instead of
+ * failing the whole drawing.
+ */
+function sanitizeForWinAnsi(text: string): string {
+  let out = '';
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)!;
+    if ((cp >= 0x20 && cp <= 0x7e) || (cp >= 0xa0 && cp <= 0xff)) out += ch;
+  }
+  return out;
+}
+
+/**
+ * True only when Helvetica (WinAnsi) cannot encode the text. Degree signs and
+ * accented Latin-1 letters are representable, so they must not trigger the
+ * ~1.2 MB CJK font download — CAD drawings are full of "90°" and "Façade".
+ */
+function needsEmbeddedFont(text: string): boolean {
+  for (const ch of text) {
+    const cp = ch.codePointAt(0)!;
+    if (cp === 0x09 || cp === 0x0a || cp === 0x0d) continue;
+    if (cp < 0x20 || (cp > 0x7e && cp < 0xa0) || cp > 0xff) return true;
+  }
+  return false;
+}
+
 /** Robust bbox: quantiles discard stray entities that would otherwise blow up the page. */
 function robustBBox(items: CadDrawing['sheets'][number]['items'], lo: number, hi: number) {
   const xs: number[] = [];
@@ -178,7 +209,7 @@ export async function convertDxfToPdf(
     onProgress?.({ percent: 0, stage: 'loading', message: 'Loading CAD parser...' });
     const [{ openCad, CadOpenError }, { PDFDocument, StandardFonts, rgb: pdfRgb }] = await Promise.all([
       import('ezpzfile-cad'),
-      import('pdf-lib'),
+      import('@cantoo/pdf-lib'),
     ]);
 
     if (file.size > sizeLimitMB * 1024 * 1024) {
@@ -258,7 +289,37 @@ export async function convertDxfToPdf(
 
     onProgress?.({ percent: 55, stage: 'processing', message: 'Drawing entities to PDF...' });
     const pdf = await PDFDocument.create();
-    const font = await pdf.embedFont(StandardFonts.Helvetica);
+
+    // Decide up front whether a CJK font is needed, so Latin-only drawings pay
+    // zero cost (no fontkit, no font download). The subset font also covers
+    // ASCII, so when loaded it is used for all text.
+    const needsCjkFont = items.some(
+      (it) => it.kind === 'text' && needsEmbeddedFont(String(it.text ?? '')),
+    );
+    let font = await pdf.embedFont(StandardFonts.Helvetica);
+    let usingCjkFont = false;
+    if (needsCjkFont) {
+      try {
+        onProgress?.({ percent: 58, stage: 'loading', message: 'Loading CJK font for labels...' });
+        const [fontkitModule, fontRes] = await Promise.all([
+          import('fontkit'),
+          fetch('/fonts/noto-sans-sc-subset.ttf'),
+        ]);
+        if (!fontRes.ok) throw new Error(`font HTTP ${fontRes.status}`);
+        const fontBytes = await fontRes.arrayBuffer();
+        const fontkit = (fontkitModule.default ?? fontkitModule) as Parameters<typeof pdf.registerFontkit>[0];
+        pdf.registerFontkit(fontkit);
+        font = await pdf.embedFont(fontBytes, { subset: true });
+        usingCjkFont = true;
+      } catch {
+        // Font is optional: fall back to Helvetica. usingCjkFont stays false so
+        // the text branch sanitizes to WinAnsi instead of throwing and killing
+        // the whole conversion.
+        font = await pdf.embedFont(StandardFonts.Helvetica);
+        usingCjkFont = false;
+      }
+    }
+
     const page = pdf.addPage([A4_W, A4_H]);
     const tx = (x: number) => x * scale + offsetX;
     const ty = (y: number) => offsetY - y * scale;
@@ -269,7 +330,6 @@ export async function convertDxfToPdf(
 
     const chunk = Math.max(1, Math.floor(items.length / 10));
     let drawn = 0;
-    let hasNonLatinText = false;
 
     for (let i = 0; i < items.length; i++) {
       const it = items[i];
@@ -284,20 +344,42 @@ export async function convertDxfToPdf(
           });
         }
       } else if (it.kind === 'arc' && Number.isFinite(it.cx) && Number.isFinite(it.cy) && Number.isFinite(it.r)) {
-        page.drawEllipse({
-          x: tx(it.cx!), y: ty(it.cy!),
-          xScale: it.r! * scale, yScale: it.r! * scale,
-          color, borderWidth: 0.5,
-        });
+        // Draw as a stroked arc (never filled). CAD arcs carry a start/end
+        // angle (a0/a1); drawing a filled ellipse here produced solid discs
+        // in the output. Sample the arc into short line segments instead.
+        // a0/a1 exist at runtime but are missing from the library's .d.ts.
+        const arcIt = it as typeof it & { a0?: number; a1?: number };
+        const a0 = Number.isFinite(arcIt.a0) ? arcIt.a0! : 0;
+        let a1 = Number.isFinite(arcIt.a1) ? arcIt.a1! : Math.PI * 2;
+        while (a1 < a0) a1 += Math.PI * 2;
+        const span = a1 - a0;
+        const steps = Math.max(2, Math.ceil((span / (Math.PI * 2)) * 64));
+        let px = tx(it.cx! + it.r! * Math.cos(a0));
+        let py = ty(it.cy! + it.r! * Math.sin(a0));
+        for (let s = 1; s <= steps; s++) {
+          const ang = a0 + (span * s) / steps;
+          const nx = tx(it.cx! + it.r! * Math.cos(ang));
+          const ny = ty(it.cy! + it.r! * Math.sin(ang));
+          page.drawLine({ start: { x: px, y: py }, end: { x: nx, y: ny }, color, thickness: 0.5 });
+          px = nx; py = ny;
+        }
       } else if (it.kind === 'text') {
-        const text = String(it.text ?? '').slice(0, 200);
-        if (/[^\x00-\x7F]/.test(text)) hasNonLatinText = true;
+        const rawText = String(it.text ?? '').slice(0, 200);
+        // The embedded font can draw the original text (Chinese included); the
+        // Helvetica fallback must be sanitized, or pdf-lib throws a WinAnsi
+        // error and aborts the entire drawing.
+        const text = usingCjkFont ? rawText : sanitizeForWinAnsi(rawText);
         if (text && Number.isFinite(it.x) && Number.isFinite(it.y)) {
-          page.drawText(text, {
-            x: tx(it.x!), y: ty(it.y!),
-            size: Math.max(4, Math.min(14, (it.size || 5) * scale)),
-            font, color,
-          });
+          try {
+            page.drawText(text, {
+              x: tx(it.x!), y: ty(it.y!),
+              size: Math.max(4, Math.min(14, (it.size || 5) * scale)),
+              font, color,
+            });
+          } catch {
+            // A glyph missing from the embedded subset can make pdf-lib throw.
+            // Skip that one label rather than failing the whole drawing.
+          }
         }
       } else if (it.kind === 'fill' && Array.isArray(it.pts)) {
         const pts: Array<{ x: number; y: number }> = [];
@@ -331,7 +413,7 @@ export async function convertDxfToPdf(
       fileName: `${baseName}.pdf`,
       entityCount: drawn,
       trimmed: bbox.trimmed,
-      hasNonLatinText,
+      hasNonLatinText: needsCjkFont,
       format,
     };
   } catch (err) {

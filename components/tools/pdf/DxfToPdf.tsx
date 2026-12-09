@@ -118,9 +118,9 @@ export function DxfToPdf({ file, onReset }: DxfToPdfProps) {
               </p>
             )}
             {result.hasNonLatinText && (
-              <p className="mt-2 text-xs text-amber-600 dark:text-amber-400 flex items-start gap-2">
+              <p className="mt-2 text-xs text-muted-foreground flex items-start gap-2">
                 <Info className="h-4 w-4 flex-shrink-0 mt-0.5" />
-                This drawing contains non-Latin text (e.g. Chinese). Such labels may not appear in the PDF because standard PDF fonts are used.
+                This drawing contains non-Latin text (e.g. Chinese). A bundled font subset is used to embed these labels; a label is omitted only if the font cannot load or a glyph is outside the subset.
               </p>
             )}
           </div>
@@ -171,8 +171,8 @@ export function DxfToPdf({ file, onReset }: DxfToPdfProps) {
           <ul className="text-sm text-muted-foreground space-y-1">
             <li>• DXF (ASCII &amp; binary, R12–R2018) recommended; DWG experimental</li>
             <li>• Output is a vector PDF, scalable without quality loss</li>
-            <li>• Lines, arcs, fills and Latin text are preserved</li>
-            <li>• Chinese and other non-Latin labels may not render</li>
+            <li>• Lines, arcs, fills and text are preserved</li>
+            <li>• Chinese and other common CJK labels are embedded on demand</li>
             <li>• Your file stays on your device during conversion</li>
           </ul>
         </div>

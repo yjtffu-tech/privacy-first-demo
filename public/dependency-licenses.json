@@ -472,6 +472,11 @@
     "repository": "sindresorhus/find-up",
     "publisher": "Sindre Sorhus"
   },
+  "fontkit@3.0.0": {
+    "licenses": "MIT",
+    "repository": "git://github.com/foliojs/fontkit",
+    "publisher": "Devon Govett"
+  },
   "foreground-child@3.3.1": {
     "licenses": "ISC",
     "repository": "https://github.com/tapjs/foreground-child",
