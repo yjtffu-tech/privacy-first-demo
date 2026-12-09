@@ -457,6 +457,11 @@
     "repository": "git://github.com/primus/eventemitter3",
     "publisher": "Arnout Kazemier"
   },
+  "ezpzfile-cad@0.1.0": {
+    "licenses": "MIT",
+    "repository": "https://github.com/ezpzfile/ezpzfile-cad",
+    "publisher": "EZPZ File (https://ezpzfile.com)"
+  },
   "fast-xml-parser@5.12.1": {
     "licenses": "MIT",
     "repository": "https://github.com/NaturalIntelligence/fast-xml-parser",

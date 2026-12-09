@@ -49,6 +49,7 @@ export const OG_ENTRIES: Record<string, OgEntry> = {
   "Date Format Converter": {"description":"Parse and format dates into standard strings","category":"date","label":"Date & Time"},
   "Delete PDF Pages": {"description":"Remove unwanted pages from PDF documents","category":"pdf","label":"PDF Tools"},
   "Document Tools": {"description":"PDF, Word, Excel and Markdown files, handled in the browser","category":"pdf","label":"Document Tools"},
+  "DXF / DWG to PDF": {"description":"Convert a DXF or DWG CAD drawing into a vector PDF, right in your browser.","category":"pdf","label":"PDF Tools"},
   "Edit PDF Metadata": {"description":"View and edit PDF document metadata","category":"pdf","label":"PDF Tools"},
   "Equalizer": {"description":"Five fixed sliders shape the tone: 60 Hz labeled Sub, 230 Hz Bass, 910 Hz Low mid, 3.6 kHz Presence, and 14 kHz Air.","category":"audio","label":"Audio Tools"},
   "Excel to CSV": {"description":"Export any sheet of an xlsx or xls workbook as a CSV file","category":"pdf","label":"Document Tools"},

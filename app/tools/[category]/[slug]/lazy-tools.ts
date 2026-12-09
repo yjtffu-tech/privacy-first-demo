@@ -21,6 +21,7 @@ export const SvgToPngConverter = dynamic(() => import('@/components/tools/image/
 export const SvgToWebpConverter = dynamic(() => import('@/components/tools/image/SvgToWebpConverter').then((m) => m.SvgToWebpConverter))
 export const WebpToJpgConverter = dynamic(() => import('@/components/tools/image/WebpToJpgConverter').then((m) => m.WebpToJpgConverter))
 export const WebpToPngConverter = dynamic(() => import('@/components/tools/image/WebpToPngConverter').then((m) => m.WebpToPngConverter))
+export const DxfToPdf = dynamic(() => import('@/components/tools/pdf/DxfToPdf').then((m) => m.DxfToPdf))
 export const ImagesToPdfConverter = dynamic(() => import('@/components/tools/pdf/ImagesToPdfConverter').then((m) => m.ImagesToPdfConverter))
 export const PdfCompressor = dynamic(() => import('@/components/tools/pdf/PdfCompressor').then((m) => m.PdfCompressor))
 export const PdfCrop = dynamic(() => import('@/components/tools/pdf/PdfCrop').then((m) => m.PdfCrop))

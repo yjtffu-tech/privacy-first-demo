@@ -177,6 +177,9 @@ importers:
       embla-carousel-react:
         specifier: 8.5.1
         version: 8.5.1(react@19.2.9)
+      ezpzfile-cad:
+        specifier: 0.1.0
+        version: 0.1.0
       fast-xml-parser:
         specifier: ^5.12.1
         version: 5.12.1
@@ -2791,6 +2794,10 @@ packages:
 
   exifr@7.1.3:
     resolution: {integrity: sha512-g/aje2noHivrRSLbAUtBPWFbxKdKhgj/xr1vATDdUXPOFYJlQ62Ft0oy+72V6XLIpDJfHs6gXLbBLAolqOXYRw==}
+
+  ezpzfile-cad@0.1.0:
+    resolution: {integrity: sha512-pa5t/lyR90WT5law7k7dTYbixvkSwSDi2sDq6e4zutgJ/DhaBnbSJ/7kzNmBX9w9poz0AnhRuJG0dzqcOw1TXA==}
+    engines: {node: '>=20'}
 
   fast-deep-equal@3.1.3:
     resolution: {integrity: sha512-f3qQ9oQy9j2AhBe/H9VC91wLmKBCCU/gDOnKNAYG5hswO7BLKj09Hc5HYNz9cGI++xlpDCIgDaitVs03ATR84Q==}
@@ -6644,6 +6651,8 @@ snapshots:
   eventemitter3@4.0.7: {}
 
   exifr@7.1.3: {}
+
+  ezpzfile-cad@0.1.0: {}
 
   fast-deep-equal@3.1.3: {}
 

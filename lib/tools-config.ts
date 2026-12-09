@@ -5919,8 +5919,53 @@ export const toolsConfig: Tool[] = [
         { title: 'Download the GIF', body: 'Save the looping animation.' },
       ],
     },
-  }
+  },
 // END GENERATED MIGRATED TOOLS
+  {
+    id: 'dxf-to-pdf',
+    name: 'DXF / DWG to PDF',
+    slug: 'dxf-to-pdf',
+    category: 'pdf',
+    categoryLabel: 'PDF Tools',
+    description: 'Convert a DXF or DWG CAD drawing into a vector PDF, right in your browser.',
+    longDescription: 'Free online CAD to PDF converter. Turn AutoCAD DXF and DWG drawings into a clean vector PDF that stays sharp at any zoom. Lines, arcs, fills and Latin text are preserved, and stray entities far from the main drawing are trimmed so the page fits neatly. DXF (ASCII and binary, R12 through R2018) is recommended; DWG support is experimental with a 5 MB / 20,000-entity limit. The file is parsed and rendered in your browser; it stays on your device throughout. Chinese and other non-Latin labels use a standard PDF font and may not render.',
+    keywords: ['dxf to pdf', 'dwg to pdf', 'cad to pdf', 'autocad converter', 'dxf converter', 'drawing to pdf'],
+    icon: 'FileType',
+    acceptedFormats: ['.dxf', '.dwg'],
+    maxFileSize: 25,
+    seo: {
+      title: 'DXF / DWG to PDF - Convert CAD Drawings Online',
+      h1: 'DXF / DWG to PDF Converter',
+      metaDescription: 'Convert AutoCAD DXF and DWG drawings to vector PDF online for free. ASCII and binary DXF supported; DWG experimental. Files stay on your device.',
+      features: [
+        'DXF (ASCII & binary, R12 to R2018) recommended',
+        'Experimental DWG support (up to 5 MB)',
+        'Vector output, sharp at any zoom',
+        'Lines, arcs, fills and Latin text preserved',
+        'Stray entities trimmed for a clean page',
+        'Files stay on your device',
+      ],
+      useCases: [
+        'Share a CAD drawing with people who have no CAD software',
+        'Print a DXF or DWG floor plan or technical drawing',
+        'Embed a drawing in a report or presentation',
+        'Archive drawings in a widely readable format',
+      ],
+      faq: [
+        { question: 'Which file formats are supported?', answer: 'DXF (ASCII and binary, R12 to R2018) is recommended. DWG is supported experimentally with a 5 MB and 20,000-entity limit.' },
+        { question: 'Is the output a vector PDF?', answer: 'Yes. Lines, arcs and fills are drawn as vector paths, so the result stays sharp when zoomed or printed.' },
+        { question: 'Will Chinese text appear in the PDF?', answer: 'Text is drawn with a standard PDF font, so non-Latin labels such as Chinese characters may not render. Latin text is preserved.' },
+        { question: 'Why does the drawing look smaller than in CAD?', answer: 'Entities far from the main drawing are trimmed to keep the page readable. Most geometry is preserved.' },
+        { question: 'Is my file uploaded?', answer: 'No. Parsing and rendering run in your browser; the file stays on your device.' },
+      ],
+      howTo: [
+        { title: 'Add a CAD file', body: 'Drop in a DXF drawing (recommended) or a DWG file up to 5 MB.' },
+        { title: 'Convert to PDF', body: 'Press Convert to PDF. The drawing is parsed and drawn as vector paths in your browser.' },
+        { title: 'Review the result', body: 'Check the entity count and any notes about trimmed outliers or non-Latin text.' },
+        { title: 'Download', body: 'Save the vector PDF, or choose another file to start again.' },
+      ],
+    },
+  },
 ];
 
 // ============================================

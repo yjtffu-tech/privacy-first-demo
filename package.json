@@ -69,6 +69,7 @@
     "diff": "^8.0.3",
     "dompurify": "3.5.0",
     "embla-carousel-react": "8.5.1",
+    "ezpzfile-cad": "0.1.0",
     "fast-xml-parser": "^5.12.1",
     "gifenc": "^1.0.3",
     "gifuct-js": "^2.1.2",

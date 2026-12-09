@@ -92,6 +92,7 @@ import {
   JwtDebugger,
   LoremIpsumGenerator,
   Md5Generator,
+  DxfToPdf,
   PdfCompressor,
   PdfCrop,
   PdfDeletePages,
@@ -467,6 +468,7 @@ export function ToolPageClient({
             case 'pdf-header-footer': return <PdfHeaderFooter file={file} onReset={onReset} />;
             case 'pdf-flatten': return <PdfFlatten file={file} onReset={onReset} />;
             case 'pdf-crop': return <PdfCrop file={file} onReset={onReset} />;
+            case 'dxf-to-pdf': return <DxfToPdf file={file} onReset={onReset} />;
             case 'excel-to-csv': return <ExcelToCsv file={file} onReset={onReset} />;
             case 'word-to-html': return <WordToHtml file={file} onReset={onReset} />;
             default:
