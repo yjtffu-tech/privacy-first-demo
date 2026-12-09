@@ -289,7 +289,10 @@ export async function convertDxfToPdf(
     const usableH = A4_H - margin * 2;
     const scale = Math.min(usableW / bbox.width, usableH / bbox.height);
     const offsetX = margin + (usableW - bbox.width * scale) / 2 - bbox.box.minX * scale;
-    const offsetY = margin + (usableH - bbox.height * scale) / 2 + bbox.box.maxY * scale;
+    // CAD world coordinates are Y-up, and so is the PDF page, so Y must NOT be
+    // flipped: flipping mirrored the whole drawing, which put dimension text on
+    // the wrong side of its dimension line.
+    const offsetY = margin + (usableH - bbox.height * scale) / 2 - bbox.box.minY * scale;
 
     onProgress?.({ percent: 55, stage: 'processing', message: 'Drawing entities to PDF...' });
     const pdf = await PDFDocument.create();
@@ -326,7 +329,7 @@ export async function convertDxfToPdf(
 
     const page = pdf.addPage([A4_W, A4_H]);
     const tx = (x: number) => x * scale + offsetX;
-    const ty = (y: number) => offsetY - y * scale;
+    const ty = (y: number) => offsetY + y * scale;
     const colorOf = (hex: string | undefined) => {
       const c = hexToRgb(hex);
       return pdfRgb(c.r, c.g, c.b);
@@ -378,19 +381,18 @@ export async function convertDxfToPdf(
             // it.x / it.y is the alignment anchor, not the left edge: centred
             // and right-aligned labels (every dimension number) have to be
             // shifted by half / the full text width, then the shift has to
-            // follow the baseline when the label is rotated. The CAD parser
-            // gives rot in radians; the PDF page has a mirrored Y axis, so the
-            // angle and the Y component of the shift both flip sign.
+            // follow the baseline when the label is rotated. CAD world and the
+            // PDF page are both Y-up, so no sign flips are needed here.
             const sizePt = Math.max(1.5, (it.size || 5) * scale);
             const widthPt = font.widthOfTextAtSize(text, sizePt);
             const shiftPt = it.align === 'center' ? -widthPt / 2 : it.align === 'right' ? -widthPt : 0;
             const rot = typeof it.rot === 'number' && Number.isFinite(it.rot) ? it.rot : 0;
             page.drawText(text, {
               x: tx(it.x!) + shiftPt * Math.cos(rot),
-              y: ty(it.y!) - shiftPt * Math.sin(rot),
+              y: ty(it.y!) + shiftPt * Math.sin(rot),
               size: sizePt,
               font, color,
-              rotate: degrees((-rot * 180) / Math.PI),
+              rotate: degrees((rot * 180) / Math.PI),
             });
           } catch {
             // A glyph missing from the embedded subset can make pdf-lib throw.
