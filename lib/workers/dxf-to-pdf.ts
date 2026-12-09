@@ -93,6 +93,10 @@ type CadDrawing = {
       text?: string;
       size?: number;
       color?: string;
+      /** Horizontal alignment of the text anchor (defaults to left). */
+      align?: 'left' | 'center' | 'right';
+      /** Text rotation in radians, matching the library's SVG renderer. */
+      rot?: number;
     }>;
   }>;
 };
@@ -207,7 +211,7 @@ export async function convertDxfToPdf(
     }
 
     onProgress?.({ percent: 0, stage: 'loading', message: 'Loading CAD parser...' });
-    const [{ openCad, CadOpenError }, { PDFDocument, StandardFonts, rgb: pdfRgb }] = await Promise.all([
+    const [{ openCad, CadOpenError }, { PDFDocument, StandardFonts, rgb: pdfRgb, degrees }] = await Promise.all([
       import('ezpzfile-cad'),
       import('@cantoo/pdf-lib'),
     ]);
@@ -371,10 +375,22 @@ export async function convertDxfToPdf(
         const text = usingCjkFont ? rawText : sanitizeForWinAnsi(rawText);
         if (text && Number.isFinite(it.x) && Number.isFinite(it.y)) {
           try {
+            // it.x / it.y is the alignment anchor, not the left edge: centred
+            // and right-aligned labels (every dimension number) have to be
+            // shifted by half / the full text width, then the shift has to
+            // follow the baseline when the label is rotated. The CAD parser
+            // gives rot in radians; the PDF page has a mirrored Y axis, so the
+            // angle and the Y component of the shift both flip sign.
+            const sizePt = Math.max(1.5, (it.size || 5) * scale);
+            const widthPt = font.widthOfTextAtSize(text, sizePt);
+            const shiftPt = it.align === 'center' ? -widthPt / 2 : it.align === 'right' ? -widthPt : 0;
+            const rot = typeof it.rot === 'number' && Number.isFinite(it.rot) ? it.rot : 0;
             page.drawText(text, {
-              x: tx(it.x!), y: ty(it.y!),
-              size: Math.max(4, Math.min(14, (it.size || 5) * scale)),
+              x: tx(it.x!) + shiftPt * Math.cos(rot),
+              y: ty(it.y!) - shiftPt * Math.sin(rot),
+              size: sizePt,
               font, color,
+              rotate: degrees((-rot * 180) / Math.PI),
             });
           } catch {
             // A glyph missing from the embedded subset can make pdf-lib throw.
