@@ -105,6 +105,7 @@ export const A_LAYER_MIGRATED_SLUGS = [
   'pdf-header-footer',
   'pdf-flatten',
   'pdf-crop',
+  'dxf-to-pdf',
 
   // Text tools (6)
   'case-converter',

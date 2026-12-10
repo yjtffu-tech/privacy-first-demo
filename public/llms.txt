@@ -7,7 +7,7 @@ The page needs an internet connection to load. File processing itself runs local
 
 ## Tool Categories
 - [Image Tools](https://leyunke.com/tools/image): Image Resizer, JPG to PNG, JPG to WebP, PNG to JPG, PNG to WebP, WebP to PNG, WebP to JPG, BMP to PNG, GIF to PNG, GIF to JPG, GIF to WebP, BMP to JPG, BMP to WebP, SVG to PNG, SVG to JPG, SVG to WebP, ICO to PNG, Image Metadata Viewer, Image to Base64, Base64 to Image, Compress Image Size, Image Cropper, EXIF Remover.
-- [PDF Tools](https://leyunke.com/tools/pdf): PDF to PNG, PDF to JPG, PDF Compressor, Split PDF, Merge PDF, Organize PDF, Unlock PDF, Rotate PDF, Add Page Numbers, Edit PDF Metadata, Add PDF Watermark, Delete PDF Pages, PDF to Text, Images to PDF, PDF to Grayscale, Sign PDF, PDF Header & Footer, Flatten PDF, Crop PDF, Excel to CSV, Markdown to HTML, Word to HTML, Protect PDF, Extract Images from PDF.
+- [PDF Tools](https://leyunke.com/tools/pdf): PDF to PNG, PDF to JPG, PDF Compressor, Split PDF, Merge PDF, Organize PDF, Unlock PDF, Rotate PDF, Add Page Numbers, Edit PDF Metadata, Add PDF Watermark, Delete PDF Pages, PDF to Text, Images to PDF, PDF to Grayscale, Sign PDF, PDF Header & Footer, Flatten PDF, Crop PDF, Excel to CSV, Markdown to HTML, Word to HTML, Protect PDF, Extract Images from PDF, DXF / DWG to PDF.
 - [Text Tools](https://leyunke.com/tools/text): Word Counter, Case Converter, Text Diff/Compare, Find & Replace, Lorem Ipsum Generator, Text to Slug, Remove Duplicate Lines.
 - [Date & Time](https://leyunke.com/tools/date): Unix Timestamp Converter, Time Difference Calculator, Time Zone Converter, Date Format Converter, Week Number Calculator, Age Calculator, Business Days Calculator.
 - [JSON Tools](https://leyunke.com/tools/json): JSON Formatter, JSON Comparison, JSON to CSV, CSV to JSON, JSON to TypeScript, JSON to YAML, YAML to JSON, JSONPath Tester, JSON to XML, XML to JSON, JSON to SQL, JSON Validator & Fixer, JSON to JSON Schema, JSON Viewer, JSON Minifier, JSON Unescape & Stringify, JSON Sorter.
@@ -136,6 +136,7 @@ The page needs an internet connection to load. File processing itself runs local
 - [Add Text to Video](https://leyunke.com/tools/video/add-text-to-video): Draw a line of text onto a video frame.
 - [Video Converter](https://leyunke.com/tools/video/video-converter): Convert a video to MP4, MOV, MKV or WebM in the browser.
 - [Video to GIF](https://leyunke.com/tools/video/video-to-gif): Export a section of a video as a looping GIF.
+- [DXF / DWG to PDF](https://leyunke.com/tools/pdf/dxf-to-pdf): Convert a DXF or DWG CAD drawing into a vector PDF, right in your browser.
 
 ## Output Limitations
 - PDF compression flattens each page into an image: selectable text, bookmarks and links are not preserved. The original is offered instead when compression makes the file larger.

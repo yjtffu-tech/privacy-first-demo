@@ -717,6 +717,12 @@
 - Description: Export a section of a video as a looping GIF.
 - Privacy: Your files are processed in your browser and are not uploaded to our servers.
 
+## DXF / DWG to PDF
+- URL: https://leyunke.com/tools/pdf/dxf-to-pdf
+- Category: pdf
+- Description: Convert a DXF or DWG CAD drawing into a vector PDF, right in your browser.
+- Privacy: Your files are processed in your browser and are not uploaded to our servers.
+
 ## Known Limitations
 - PDF compression rasterizes pages and removes selectable text, bookmarks and links. If the output is larger than the input, the original file is kept.
 - PDF merge and split do not preserve bookmarks.
